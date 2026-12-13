@@ -25,7 +25,9 @@ In Command Prompt, use `npm install` and `npm start`. The app runs at `http://lo
 If startup reports a MongoDB connection error, check that `MONGODB_URI` is correct and that your database is running and reachable. For Atlas, allow your current IP in the cluster's network access settings.
 
 ## Community progress
-The **Community** page includes a leaderboard and selectable bar chart for vocabulary words learned, quiz wins, quizzes completed, quiz accuracy, practice questions and accuracy, study time, and study-plan completion. Quiz wins follow the quiz leaderboard ranking (highest score, then fastest time). All registered users' display names and progress are visible to signed-in users; email addresses and passwords are never shared.
+The dashboard profile card lets users update their display name, profile photo, bio, LinkedIn, GitHub, Instagram, and website, or change their password after confirming the current password. Bio and social links appear to signed-in users on the Community page; profile photos are shown on the user's dashboard. Email addresses and passwords are never shared.
+
+The **Community** page includes a leaderboard and selectable bar chart for vocabulary words learned, quiz wins, quizzes completed, quiz accuracy, practice questions and accuracy, study time, and study-plan completion. Quiz wins follow the quiz leaderboard ranking (highest score, then fastest time). All registered users' display names and progress are visible to signed-in users.
 
 ## All-work dashboard and personal planner
 The main dashboard combines study progress, your account profile, personal goals, daily goals, to-dos, upcoming quizzes, insights, and job application summaries. Its month calendar includes planner items, quiz dates, and job deadlines. Quiz tasks are marked complete when you submit the quiz. Personal planner items remain private to your account.

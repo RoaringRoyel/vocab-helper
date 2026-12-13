@@ -5,14 +5,22 @@ const jwt = require('jsonwebtoken'), path = require('path');
 const { plan, questions, vocab, jobs } = require('./data');
 const SECRET = process.env.JWT_SECRET || 'dev-secret';
 const app = express();
-app.use(express.json());
+app.use(express.json({ limit: '500kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 const S = mongoose.Schema, OID = S.Types.ObjectId;
 const User = mongoose.model('User', new S({
-  name: { type: String, required: true, trim: true },
+  name: { type: String, required: true, trim: true, maxlength: 100 },
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   hash: { type: String, required: true },
+  bio: { type: String, trim: true, maxlength: 400, default: '' },
+  profilePicture: { type: String, maxlength: 420000, default: '' },
+  socials: {
+    linkedin: { type: String, trim: true, maxlength: 300, default: '' },
+    github: { type: String, trim: true, maxlength: 300, default: '' },
+    instagram: { type: String, trim: true, maxlength: 300, default: '' },
+    website: { type: String, trim: true, maxlength: 300, default: '' },
+  },
   vocabKnown: [String],
 }, { timestamps: true }));
 const Question = mongoose.model('Question', new S({ day: Number, section: String, topic: String, text: String, options: [String], answer: Number, explain: String }));
@@ -85,13 +93,25 @@ const auth = (req, res, next) => {
   catch { res.status(401).json({ error: 'Please log in' }); }
 };
 const oid = id => new mongoose.Types.ObjectId(id);
+const socialUrl = (value, allowedHosts) => {
+  if (typeof value !== 'string') return null;
+  const clean = value.trim();
+  if (!clean) return '';
+  if (clean.length > 300) return null;
+  let url;
+  try { url = new URL(clean); } catch { return null; }
+  if (url.protocol !== 'https:' || url.username || url.password) return null;
+  const hostname = url.hostname.toLowerCase();
+  if (allowedHosts && !allowedHosts.some(host => hostname === host || hostname.endsWith(`.${host}`))) return null;
+  return url.href;
+};
 
 app.post('/api/register', h(async (req, res) => {
   const { name, email, password } = req.body;
   const cleanName = typeof name === 'string' ? name.trim() : '';
   const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
-  if (!cleanName || !/^\S+@\S+\.\S+$/.test(cleanEmail) || typeof password !== 'string' || password.length < 6)
-    return res.status(400).json({ error: 'Enter name, valid email and a 6+ character password' });
+  if (!cleanName || cleanName.length > 100 || !/^\S+@\S+\.\S+$/.test(cleanEmail) || typeof password !== 'string' || password.length < 6)
+    return res.status(400).json({ error: 'Enter a name (up to 100 characters), valid email and a 6+ character password' });
   if (await User.findOne({ email: cleanEmail })) return res.status(400).json({ error: 'Email already registered' });
   let u;
   try {
@@ -109,12 +129,69 @@ app.post('/api/login', h(async (req, res) => {
   res.json({ token: sign(u), name: u.name });
 }));
 app.get('/api/me', auth, h(async (req, res) => {
-  const u = await User.findById(req.uid).select('name email');
+  const u = await User.findById(req.uid).select('name email bio profilePicture socials');
   if (!u) return res.status(404).json({ error: 'User not found' });
-  res.json({ id: u._id, name: u.name, email: u.email });
+  res.json({ id: u._id, name: u.name, email: u.email, bio: u.bio || '', profilePicture: u.profilePicture || '', socials: u.socials || {} });
+}));
+app.post('/api/profile', auth, h(async (req, res) => {
+  if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body))
+    return res.status(400).json({ error: 'Enter profile details as an object' });
+  const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
+  const bio = typeof req.body.bio === 'string' ? req.body.bio.trim() : '';
+  if (!name || name.length > 100) return res.status(400).json({ error: 'Enter a name up to 100 characters' });
+  if (typeof req.body.bio !== 'string' || bio.length > 400) return res.status(400).json({ error: 'Bio must be 400 characters or fewer' });
+  const inputSocials = req.body.socials;
+  if (!inputSocials || typeof inputSocials !== 'object' || Array.isArray(inputSocials))
+    return res.status(400).json({ error: 'Enter social links as a profile object' });
+  const socials = {
+    linkedin: socialUrl(inputSocials.linkedin, ['linkedin.com']),
+    github: socialUrl(inputSocials.github, ['github.com']),
+    instagram: socialUrl(inputSocials.instagram, ['instagram.com']),
+    website: socialUrl(inputSocials.website, null),
+  };
+  if (Object.values(socials).some(value => value === null))
+    return res.status(400).json({ error: 'Use valid HTTPS links for your socials and website' });
+
+  const hasPicture = Object.prototype.hasOwnProperty.call(req.body, 'profilePicture');
+  let profilePicture;
+  if (hasPicture) {
+    profilePicture = req.body.profilePicture;
+    if (profilePicture === null || profilePicture === '') profilePicture = '';
+    else {
+      const match = typeof profilePicture === 'string' && /^data:image\/jpeg;base64,([A-Za-z0-9+/]+={0,2})$/.exec(profilePicture);
+      if (!match) return res.status(400).json({ error: 'Profile photo must be a JPEG image' });
+      const image = Buffer.from(match[1], 'base64');
+      if (image.length > 300 * 1024 || image.toString('base64') !== match[1] ||
+          image.length < 4 || image[0] !== 0xff || image[1] !== 0xd8 || image[2] !== 0xff ||
+          image[image.length - 2] !== 0xff || image[image.length - 1] !== 0xd9)
+        return res.status(400).json({ error: 'Profile photo must be a valid JPEG under 300 KB' });
+    }
+  }
+
+  const user = await User.findById(req.uid);
+  if (!user) return res.status(404).json({ error: 'User not found' });
+  const currentPassword = req.body.currentPassword;
+  const newPassword = req.body.newPassword;
+  if (currentPassword !== undefined || newPassword !== undefined) {
+    if (typeof currentPassword !== 'string' || typeof newPassword !== 'string' ||
+        newPassword.length < 8 || Buffer.byteLength(newPassword, 'utf8') > 72)
+      return res.status(400).json({ error: 'Enter your current password and a new password of 8-72 characters' });
+    if (!(await bcrypt.compare(currentPassword, user.hash)))
+      return res.status(400).json({ error: 'Current password is incorrect' });
+    user.hash = await bcrypt.hash(newPassword, 10);
+  }
+  user.name = name;
+  user.bio = bio;
+  user.socials = socials;
+  if (hasPicture) user.profilePicture = profilePicture;
+  await user.save();
+  res.json({
+    id: user._id, name: user.name, email: user.email,
+    bio: user.bio || '', profilePicture: user.profilePicture || '', socials: user.socials || {},
+  });
 }));
 app.get('/api/community', auth, h(async (req, res) => {
-  const members = await User.find().select('_id name vocabKnown').lean();
+  const members = await User.find().select('_id name vocabKnown bio socials').lean();
   if (!members.length) return res.json([]);
   const userIds = members.map(member => member._id);
   const [questionCounts, sectionStats, questionProgress, studyTimes, quizStats, quizWinners] = await Promise.all([
@@ -197,6 +274,8 @@ app.get('/api/community', auth, h(async (req, res) => {
     return {
       name: member.name,
       isMe: member._id.toString() === req.uid,
+      bio: member.bio || '',
+      socials: member.socials || {},
       vocabulary: { wordsCompleted: (member.vocabKnown || []).length },
       quizzes: {
         completed: stats.quizzesCompleted,

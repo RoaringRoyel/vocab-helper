@@ -66,7 +66,9 @@ textarea{min-height:76px;resize:vertical}
 .concept-formula{border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent);padding:13px 15px;margin:14px 0;font-weight:700}.concept-points{line-height:1.75}.remember-box{border-radius:8px;background:color-mix(in srgb,var(--ink) 5%,transparent);padding:12px}
 .check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.check-card{border:1px solid var(--line);border-radius:9px;padding:12px}.check-card h3{font-size:15px}.check-card label{display:flex;gap:8px;margin:8px 0;color:var(--mute);font-size:14px}.check-card input{width:auto;margin:2px 0}
 .practice-head{display:flex;justify-content:space-between;gap:10px;color:var(--mute)}.practice-question{font-size:21px;margin:18px 0}.practice-options{display:grid;gap:8px}.practice-feedback{min-height:52px;margin-top:12px}.practice-actions{display:flex;justify-content:space-between;margin-top:12px}
-.profile-card{display:flex;align-items:center;gap:14px}.profile-avatar{width:54px;height:54px;display:grid;place-items:center;flex:none;border-radius:50%;background:var(--acc);color:#fff;font:800 22px Fraunces,serif}.profile-card h3{margin:0}.profile-card p{margin:2px 0;color:var(--mute)}
+.profile-card{display:flex;align-items:center;gap:14px}.profile-avatar{width:54px;height:54px;display:grid;place-items:center;flex:none;border-radius:50%;background:var(--acc);color:#fff;font:800 22px Fraunces,serif;overflow:hidden}.profile-avatar img{width:100%;height:100%;object-fit:cover}.profile-card h3{margin:0}.profile-card p{margin:2px 0;color:var(--mute)}
+.profile-social-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.profile-social-links a{font-size:12px;font-weight:600;color:var(--acc);text-decoration:none}.profile-social-links a:hover{text-decoration:underline}
+.profile-edit{width:100%;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.profile-edit summary{cursor:pointer;list-style:none}.profile-edit summary::-webkit-details-marker{display:none}.profile-edit-form{display:grid;gap:8px;margin-top:10px}.profile-edit-form label{font-size:12px;font-weight:600}.profile-edit-form input,.profile-edit-form textarea{padding:8px;margin:4px 0}.profile-edit-form textarea{min-height:84px}.profile-photo-editor{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:10px}.profile-photo-editor .profile-avatar{width:52px;height:52px;font-size:18px}.profile-photo-actions{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.profile-photo-actions label{min-width:0;flex:1}.profile-photo-actions .btn{font-size:12px;padding:7px 9px;margin:0}.profile-password-block{border-top:1px solid var(--line);padding-top:8px}.profile-password-block h4{margin:0;font-size:14px}.profile-status{min-height:20px;overflow-wrap:anywhere}
 .planner-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);gap:14px}.calendar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.calendar-head h3{margin:0}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.calendar-weekday{text-align:center;color:var(--mute);font-size:12px;font-weight:700;padding:5px 0}.calendar-day{position:relative;min-height:54px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.calendar-day.muted{opacity:.42}.calendar-day.today{border-color:var(--acc)}.calendar-day.selected{background:color-mix(in srgb,var(--acc) 13%,var(--card));border-color:var(--acc);font-weight:700}.calendar-day.has-items:after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;border-radius:50%;background:var(--acc2);transform:translateX(-50%)}.calendar-side{min-width:0}.item-list{display:grid;gap:8px}.planner-item{display:flex;gap:9px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.planner-item input{width:auto;margin:4px 0;accent-color:var(--ok)}.planner-item-main{min-width:0;flex:1}.planner-item-main.done{text-decoration:line-through;color:var(--mute)}.planner-item small{display:block}.planner-delete{border:0;background:transparent;color:var(--mute);cursor:pointer;font-size:18px;line-height:1}.progress-track{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.progress-track i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--analytical));border-radius:inherit}.planner-form{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:8px;align-items:end}.planner-form label{font-size:13px;font-weight:600}.planner-form input,.planner-form select{margin:4px 0}.dashboard-section{margin-top:22px}.dashboard-section>h2{font-size:25px}.job-deadline-list{display:grid;gap:8px}.job-deadline{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.job-deadline:last-child{border-bottom:0}
 main.dashboard-main{width:100%;max-width:none;margin:0;padding:18px clamp(16px,2.2vw,36px) 36px}
 .dashboard-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:0 0 16px}.dashboard-heading h1{font-size:32px;margin:0}.dashboard-heading p{margin:3px 0;color:var(--mute)}.dashboard-kicker{font-size:11px!important;font-weight:700;letter-spacing:.14em;color:var(--acc)!important}.dashboard-date{padding:9px 13px;border:1px solid var(--line);border-radius:99px;background:var(--card);white-space:nowrap;font-size:13px}
@@ -93,7 +95,7 @@ main.community-main{width:100%;max-width:none;margin:0;padding:clamp(16px,2.4vw,
 .community-section{min-width:0}.community-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:0 0 12px}.community-section-head h2{font-size:27px;margin:0}.community-section-head p{margin:3px 0 0;color:var(--mute)}.community-section-head label{min-width:220px;font-size:13px;font-weight:600}
 .community-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.community-panel{min-width:0;margin:0;border-radius:15px;box-shadow:0 7px 22px color-mix(in srgb,var(--ink) 5%,transparent)}.community-panel h3{margin:0;font-size:18px}.community-panel>p{margin:3px 0 16px;color:var(--mute);font-size:13px}
 .community-chart{display:grid;gap:12px}.community-chart-row{display:grid;grid-template-columns:minmax(90px,170px) minmax(60px,1fr) minmax(78px,115px);align-items:center;gap:10px}.community-chart-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.community-chart-bar{height:13px;border-radius:99px;background:var(--line);overflow:hidden}.community-chart-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--acc),var(--analytical));transition:width .45s ease}.community-chart-value{text-align:right;font-size:13px;font-weight:600}.community-table{min-width:1120px}.community-self{font-weight:700;color:var(--acc)}
-.community-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.community-podium-card{margin:0;text-align:center;border-radius:15px;background:linear-gradient(145deg,var(--card),color-mix(in srgb,var(--acc) 6%,var(--card)))}.community-podium-card.rank-1{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 8px 24px color-mix(in srgb,var(--acc) 12%,transparent)}.community-podium-medal{font-size:25px}.community-podium-card h3{margin:5px 0;font-size:19px}.community-podium-card p{margin:3px 0;color:var(--mute);font-size:13px}.community-podium-score{font:800 21px Fraunces,Georgia,serif;color:var(--acc)}
+.community-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.community-podium-card{margin:0;text-align:center;border-radius:15px;background:linear-gradient(145deg,var(--card),color-mix(in srgb,var(--acc) 6%,var(--card)))}.community-podium-card.rank-1{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 8px 24px color-mix(in srgb,var(--acc) 12%,transparent)}.community-podium-medal{font-size:25px}.community-podium-card h3{margin:5px 0;font-size:19px}.community-podium-card p{margin:3px 0;color:var(--mute);font-size:13px}.community-podium-score{font:800 21px Fraunces,Georgia,serif;color:var(--acc)}.community-member-cell{min-width:240px}.community-member-row{display:flex;align-items:flex-start;gap:9px}.community-member-avatar{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:50%;background:color-mix(in srgb,var(--acc) 15%,var(--card));color:var(--acc);font-weight:700}.community-member-info small{display:block;max-width:320px;white-space:normal;font-weight:400}.community-member-info .profile-social-links{margin-top:4px}
 .community-subject-row{display:grid;grid-template-columns:110px minmax(0,1fr) 90px;align-items:center;gap:12px;margin:14px 0}.community-subject-row>span:first-child{text-transform:capitalize;font-weight:600}.community-subject-row small{text-align:right}
 @media(max-width:900px){.community-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){main.community-main{padding:14px}.community-page{gap:15px}.community-hero{padding:22px;align-items:flex-start}.community-trophy{width:58px;height:58px;border-radius:17px;font-size:29px}.community-chart-grid{grid-template-columns:1fr}.community-podium{grid-template-columns:1fr}.community-section-head{align-items:flex-start;flex-direction:column}.community-section-head label{width:100%}.community-chart-row{grid-template-columns:minmax(70px,115px) minmax(45px,1fr) minmax(65px,90px);gap:7px}.community-subject-row{grid-template-columns:85px minmax(0,1fr) 75px;gap:7px}}
@@ -110,6 +112,42 @@ const $=s=>document.querySelector(s);let token=localStorage.getItem('t');
 const SECS=['english','math','analytical'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>{s=Math.round(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}h ${m}m`:m?`${m}m ${s%60}s`:`${s}s`};
+const profileInitials=name=>String(name||'?').trim().split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase()||'?';
+const profileAvatar=(name,picture)=>picture?`<img src="${esc(picture)}" alt="">`:esc(profileInitials(name));
+const socialLinks=(socials,className='profile-social-links')=>{
+  const entries=[['linkedin','LinkedIn'],['github','GitHub'],['instagram','Instagram'],['website','Website']];
+  const links=entries.filter(([key])=>socials?.[key]).map(([key,label])=>`<a href="${esc(socials[key])}" target="_blank" rel="noopener noreferrer">${label}</a>`);
+  return links.length?`<div class="${className}">${links.join('')}</div>`:'';
+};
+const readImageDataUrl=file=>new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>typeof reader.result==='string'?resolve(reader.result):reject(new Error('Could not read the selected image'));
+  reader.onerror=()=>reject(new Error('Could not read the selected image'));
+  reader.readAsDataURL(file);
+});
+const compressProfilePicture=async file=>{
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Choose a JPG, PNG, or WebP image');
+  if(file.size>5*1024*1024)throw new Error('Choose an image smaller than 5 MB');
+  const source=await readImageDataUrl(file);
+  const image=await new Promise((resolve,reject)=>{
+    const preview=new Image();
+    preview.onload=()=>resolve(preview);
+    preview.onerror=()=>reject(new Error('The selected file is not a readable image'));
+    preview.src=source;
+  });
+  if(image.naturalWidth*image.naturalHeight>50000000)throw new Error('Choose an image with fewer than 50 megapixels');
+  const scale=Math.min(1,384/Math.max(image.naturalWidth,image.naturalHeight));
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
+  canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+  const context=canvas.getContext('2d');
+  if(!context)throw new Error('Image processing is unavailable in this browser');
+  context.fillStyle='#fff';context.fillRect(0,0,canvas.width,canvas.height);context.drawImage(image,0,0,canvas.width,canvas.height);
+  const resized=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.82));
+  if(!resized)throw new Error('Could not resize the selected image');
+  if(resized.size>300*1024)throw new Error('Resized image is too large; choose a simpler picture');
+  return readImageDataUrl(resized);
+};
 async function api(p,body){
   const r=await fetch('/api'+p,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body&&JSON.stringify(body)});
   const j=await r.json().catch(()=>({}));
@@ -202,8 +240,29 @@ async function dashboard(){
       </section>
     </section>
     <aside class="profile-sidebar" id="profile-section" aria-label="Profile and dashboard shortcuts">
-      <div class="dashboard-panel profile-card"><div class="profile-avatar">${esc((me.name||'?').trim().split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase())}</div>
-        <div><p class="dashboard-kicker">YOUR PROFILE</p><h3>${esc(me.name)}</h3><p>${esc(me.email||'')}</p><small>IBA MBA Prep member</small></div>
+      <div class="dashboard-panel profile-card"><div class="profile-avatar" id="profile-avatar">${profileAvatar(me.name,me.profilePicture)}</div>
+        <div class="profile-summary"><p class="dashboard-kicker">YOUR PROFILE</p><h3 id="profile-display-name">${esc(me.name)}</h3><p>${esc(me.email||'')}</p>
+          <p id="profile-bio">${me.bio?esc(me.bio):'Add a short bio to introduce yourself.'}</p><div id="profile-social-links">${socialLinks(me.socials)||'<small>Add your social links to share them with the community.</small>'}</div>
+          <small>IBA MBA Prep member</small></div>
+        <details class="profile-edit" id="profile-edit"><summary class="btn alt">Edit profile</summary>
+          <form id="profile-edit-form" class="profile-edit-form">
+            <label>Display name<input name="name" maxlength="100" value="${esc(me.name)}" required></label>
+            <label>Bio<textarea name="bio" maxlength="400" placeholder="A short introduction (up to 400 characters)">${esc(me.bio||'')}</textarea></label>
+            <div class="profile-photo-editor"><div class="profile-avatar" id="profile-preview">${profileAvatar(me.name,me.profilePicture)}</div>
+              <div class="profile-photo-actions"><label>Profile picture<input id="profile-picture" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="btn alt" id="profile-remove-picture" type="button">Remove</button></div></div>
+            <small>JPG, PNG, or WebP; images are resized before saving. Your bio and socials are visible to signed-in Community members.</small>
+            <label>LinkedIn<input name="linkedin" type="url" maxlength="300" placeholder="https://www.linkedin.com/in/you" value="${esc(me.socials?.linkedin||'')}"></label>
+            <label>GitHub<input name="github" type="url" maxlength="300" placeholder="https://github.com/you" value="${esc(me.socials?.github||'')}"></label>
+            <label>Instagram<input name="instagram" type="url" maxlength="300" placeholder="https://www.instagram.com/you" value="${esc(me.socials?.instagram||'')}"></label>
+            <label>Website<input name="website" type="url" maxlength="300" placeholder="https://example.com" value="${esc(me.socials?.website||'')}"></label>
+            <div class="profile-password-block"><h4>Change password</h4>
+              <label>Current password<input name="currentPassword" type="password" autocomplete="current-password"></label>
+              <label>New password<input name="newPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password"></label>
+              <label>Confirm new password<input name="confirmPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password"></label>
+              <small>Leave password fields empty to keep your current password.</small></div>
+            <button class="btn" type="submit">Save profile</button><small id="profile-status" class="profile-status" role="status"></small>
+          </form>
+        </details>
         <nav class="dashboard-nav" aria-label="Dashboard sections"><a href="#planner-section">✓ Calendar &amp; tasks</a><a href="#study-section">▤ Study overview</a><a href="#study-insights">⌁ Study insights</a><a href="#applications-section">↗ Job applications</a></nav>
       </div>
     </aside>
@@ -326,6 +385,56 @@ async function dashboard(){
   renderPlanner();
   renderExamCountdown();
   $('#exam-date').onchange=event=>{examDate=event.currentTarget.value;localStorage.setItem('examDate',examDate);renderExamCountdown()};
+  let selectedProfilePicture=null,removeProfilePicture=false;
+  const profileStatus=$('#profile-status');
+  $('#profile-picture').onchange=async event=>{
+    const file=event.currentTarget.files?.[0];
+    if(!file)return;
+    profileStatus.textContent='';
+    try{
+      selectedProfilePicture=await compressProfilePicture(file);
+      removeProfilePicture=false;
+      $('#profile-preview').innerHTML=profileAvatar(me.name,selectedProfilePicture);
+      profileStatus.textContent='Photo preview ready. Save your profile to apply it.';
+    }catch(error){event.currentTarget.value='';profileStatus.textContent=error.message}
+  };
+  $('#profile-remove-picture').onclick=()=>{
+    selectedProfilePicture=null;removeProfilePicture=true;$('#profile-picture').value='';
+    $('#profile-preview').innerHTML=profileAvatar(me.name,'');
+    profileStatus.textContent='Photo will be removed when you save.';
+  };
+  $('#profile-edit-form').onsubmit=async event=>{
+    event.preventDefault();
+    const form=event.currentTarget,data=new FormData(form),button=form.querySelector('button[type="submit"]');
+    const currentPassword=String(data.get('currentPassword')||''),newPassword=String(data.get('newPassword')||''),confirmPassword=String(data.get('confirmPassword')||'');
+    profileStatus.textContent='';
+    if(currentPassword||newPassword||confirmPassword){
+      if(!currentPassword||!newPassword||!confirmPassword){profileStatus.textContent='Fill in all three password fields to change your password.';return}
+      if(newPassword!==confirmPassword){profileStatus.textContent='New password and confirmation do not match.';return}
+      if(newPassword.length<8||newPassword.length>72){profileStatus.textContent='New password must be 8-72 characters.';return}
+    }
+    const payload={
+      name:String(data.get('name')||''),bio:String(data.get('bio')||''),
+      socials:{linkedin:String(data.get('linkedin')||''),github:String(data.get('github')||''),instagram:String(data.get('instagram')||''),website:String(data.get('website')||'')},
+    };
+    if(selectedProfilePicture!==null)payload.profilePicture=selectedProfilePicture;
+    else if(removeProfilePicture)payload.profilePicture='';
+    if(newPassword){payload.currentPassword=currentPassword;payload.newPassword=newPassword}
+    button.disabled=true;
+    try{
+      const updated=await api('/profile',payload);
+      Object.assign(me,updated);
+      $('#profile-avatar').innerHTML=profileAvatar(me.name,me.profilePicture);
+      $('#profile-preview').innerHTML=profileAvatar(me.name,me.profilePicture);
+      $('#profile-display-name').textContent=me.name;
+      $('#profile-bio').textContent=me.bio||'Add a short bio to introduce yourself.';
+      $('#profile-social-links').innerHTML=socialLinks(me.socials)||'<small>Add your social links to share them with the community.</small>';
+      selectedProfilePicture=null;removeProfilePicture=false;$('#profile-picture').value='';
+      form.elements.currentPassword.value='';form.elements.newPassword.value='';form.elements.confirmPassword.value='';
+      profileStatus.textContent='Profile saved.';
+    }catch(error){profileStatus.textContent=error.message}
+    finally{button.disabled=false}
+  };
 }
 
 async function communityView(){
@@ -416,7 +525,8 @@ async function communityView(){
       <h3>${esc(member.name)}${member.isMe?' (you)':''}</h3><div class="community-podium-score">${esc(metric.format(metric.value(member)))}</div>
       <p>${esc(metric.label)}</p></article>`).join(''):'<div class="card community-podium-card"><p>No community members yet.</p></div>';
     $('#community-rows').innerHTML=ranked.map((member,index)=>`<tr>
-      <td>${index+1}</td><td class="${member.isMe?'community-self':''}">${esc(member.name)}${member.isMe?' (you)':''}</td>
+      <td>${index+1}</td><td class="community-member-cell ${member.isMe?'community-self':''}"><div class="community-member-row"><span class="community-member-avatar" aria-hidden="true">${esc(profileInitials(member.name))}</span>
+        <div class="community-member-info"><b>${esc(member.name)}${member.isMe?' (you)':''}</b>${member.bio?`<small>${esc(member.bio)}</small>`:''}${socialLinks(member.socials)}</div></div></td>
       <td>${member.vocabulary.wordsCompleted}</td><td>${member.quizzes.wins}</td><td>${member.quizzes.completed}</td><td>${member.quizzes.accuracy}%</td>
       <td>${member.questions.attempted}</td><td>${member.questions.accuracy}%</td><td>${fmt(member.studySeconds)}</td><td>${member.planCompletion.completedDays}/10</td></tr>`).join('');
   };
