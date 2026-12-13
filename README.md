@@ -1,6 +1,6 @@
 # IBA MBA Prep
 
-Login · Dashboard · Section-wise scores · 10-day plan · Timed practice · Vocab flashcards. Node + Express + MongoDB.
+Login · Dashboard · Section-wise scores · 10-day plan · Timed practice · Shared vocabulary sheet · Scheduled vocab quizzes. Node + Express + MongoDB.
 
 ## Deploy on Render
 1. Create a free MongoDB Atlas cluster, make a DB user, allow network access `0.0.0.0/0`, copy the connection string.
@@ -26,6 +26,11 @@ If startup reports a MongoDB connection error, check that `MONGODB_URI` is corre
 
 ## Community progress
 Progress sharing is private by default. From the dashboard, users can opt in to show their display name, 10-day plan completion, question accuracy, section scores, and study time to signed-in users. Email addresses and passwords are never shared. Open **Community** in the navigation to see opted-in progress.
+
+## Shared vocabulary and quiz sets
+The **Vocab** section is a shared word bank for all signed-in users. Each entry can include a meaning, practice sentence, memory note, importance rating, and comma-separated tags such as `IBA`, `GRE`, or `High-level vocab`. New entries are available to everyone and duplicate words are rejected regardless of capitalization. Existing seeded words are added to the shared bank automatically on startup.
+
+Open **Quiz sets** to choose 2–30 shared words and schedule a timed quiz. Quiz start times are entered in the creator's local time; participants see the time in their own local timezone. Anyone signed in can open the shared quiz page when it becomes live, submit one attempt before the quiz deadline, and view the leaderboard ranked by score and completion time.
 
 ## Add more questions
 Edit `questions` in `data.js` using `q(day, 'math'|'english'|'analytical', topic, text, [options], correctIndex, explanation)`, then run `node server.js --reseed` once (or set the start command to that for one deploy). Day 10 draws 20 random questions from all days.

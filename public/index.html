@@ -29,6 +29,19 @@ input{width:100%;padding:11px;margin:6px 0;border:1px solid var(--line);border-r
 .good{color:var(--ok);font-weight:600}.bad{color:var(--no);font-weight:600}
 .tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;color:#fff}
 .flash{min-height:170px;text-align:center;display:flex;flex-direction:column;justify-content:center}.flash h2{font-size:34px}
+textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+textarea{min-height:76px;resize:vertical}
+.sheet-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.sheet{width:100%;min-width:920px;border-collapse:collapse;font-size:14px}
+.sheet th,.sheet td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}
+.sheet th{background:color-mix(in srgb,var(--ink) 5%,var(--card));font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.sheet td:first-child{font-weight:600}.sheet .importance{white-space:nowrap;color:var(--acc)}
+.sheet .known-cell{text-align:center}.sheet input[type=checkbox]{width:auto;margin:2px;accent-color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chip{padding:2px 8px;border-radius:20px;background:color-mix(in srgb,var(--analytical) 14%,transparent);color:var(--analytical);font-size:12px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.form-grid label{font-size:13px;font-weight:600}
+.quiz-question{border-bottom:1px solid var(--line);padding:10px 0}.quiz-option{display:flex;gap:8px;align-items:flex-start;font-weight:400!important}
+.quiz-option input{width:auto;margin:4px 0}.quiz-card{display:flex;flex-direction:column;min-height:200px}.quiz-card .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:600px){header{align-items:flex-start;gap:8px;flex-direction:column}nav a{margin:0 12px 0 0}main{padding:14px}.form-grid{grid-template-columns:1fr}}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s);let token=localStorage.getItem('t');
@@ -41,7 +54,7 @@ async function api(p,body){
   if(r.status===401){token=null;localStorage.removeItem('t')}
   if(!r.ok)throw new Error(j.error||'Something went wrong');return j}
 function shell(inner){
-  $('#app').innerHTML=`<header><b>IBA MBA Prep</b><nav><a href="#/">Dashboard</a><a href="#/community">Community</a><a href="#/vocab">Vocab</a><a href="#" id="lo">Logout</a></nav></header><main>${inner}</main>`;
+  $('#app').innerHTML=`<header><b>IBA MBA Prep</b><nav><a href="#/">Dashboard</a><a href="#/community">Community</a><a href="#/vocab">Vocab</a><a href="#/quizzes">Quiz sets</a><a href="#" id="lo">Logout</a></nav></header><main>${inner}</main>`;
   $('#lo').onclick=e=>{e.preventDefault();localStorage.removeItem('t');token=null;route()}}
 
 function authView(mode='login'){
@@ -144,23 +157,160 @@ async function practice(day,section){
   show()}
 
 async function vocabView(){
+  const words=await api('/vocabulary');
+  const renderRows=()=>{
+    const query=($('#vocab-search')?.value||'').trim().toLowerCase();
+    const rows=words.filter(word=>[word.word,word.meaning,word.practiceLine,word.memoryNote,...word.tags].join(' ').toLowerCase().includes(query));
+    $('#vocab-rows').innerHTML=rows.map(word=>`<tr><td>${esc(word.word)}</td><td>${esc(word.meaning)}</td>
+      <td>${esc(word.practiceLine||'—')}</td><td>${esc(word.memoryNote||'—')}</td>
+      <td class="importance">${'★'.repeat(word.importance)}${'☆'.repeat(5-word.importance)}</td>
+      <td><div class="chips">${word.tags.map(tag=>`<span class="chip">${esc(tag)}</span>`).join('')||'—'}</div></td>
+      <td class="known-cell"><input type="checkbox" data-word="${esc(word.word)}" ${word.known?'checked':''} aria-label="Mark ${esc(word.word)} known"></td></tr>`).join('')
+      ||'<tr><td colspan="7">No matching words. Add the first one above.</td></tr>';
+    $('#vocab-count').textContent=`${words.length} shared words · ${words.filter(word=>word.known).length} marked known`;
+    document.querySelectorAll('#vocab-rows input').forEach(box=>box.onchange=async()=>{
+      const word=words.find(entry=>entry.word===box.dataset.word);
+      try{await api('/vocab',{w:word.word,known:box.checked});word.known=box.checked;renderRows()}
+      catch(error){box.checked=!box.checked;$('#vocab-status').textContent=error.message}
+    });
+  };
+  shell(`<h2>Global vocabulary</h2><p>One shared word bank for everyone. Add a clear meaning, an example to practise, a memory note, importance, and exam tags.</p>
+    <div class="card"><h3>Add a word to the shared sheet</h3><form id="vocab-form">
+      <div class="form-grid"><label>Word<input name="word" maxlength="100" required></label>
+      <label>Meaning<input name="meaning" maxlength="500" required></label>
+      <label>Practice line / example<input name="practiceLine" maxlength="500" placeholder="Use the word in a sentence"></label>
+      <label>Memory note<input name="memoryNote" maxlength="500" placeholder="A clue to help remember it"></label>
+      <label>Importance<select name="importance"><option value="1">1 · Low</option><option value="2">2</option><option value="3" selected>3 · Useful</option><option value="4">4</option><option value="5">5 · Essential</option></select></label>
+      <label>Tags<input name="tags" placeholder="IBA, GRE, High-level vocab"></label></div>
+      <button class="btn" type="submit">Add to global sheet</button><small id="vocab-status" role="status"></small>
+    </form></div>
+    <div class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h3>Shared word sheet</h3><a class="btn alt" href="#/review">Study flashcards</a></div>
+      <small id="vocab-count"></small><input id="vocab-search" placeholder="Search words, meanings, examples, notes, or tags">
+      <div class="sheet-wrap"><table class="sheet"><thead><tr><th>Word</th><th>Meaning</th><th>Practice line</th><th>Remember it</th><th>Importance</th><th>Tags</th><th>Known</th></tr></thead><tbody id="vocab-rows"></tbody></table></div></div>`);
+  renderRows();
+  $('#vocab-search').oninput=renderRows;
+  $('#vocab-form').onsubmit=async event=>{
+    event.preventDefault();
+    const form=new FormData(event.currentTarget),status=$('#vocab-status');
+    const payload={
+      word:form.get('word'),meaning:form.get('meaning'),practiceLine:form.get('practiceLine'),
+      memoryNote:form.get('memoryNote'),importance:Number(form.get('importance')),
+      tags:String(form.get('tags')).split(',').map(tag=>tag.trim()).filter(Boolean),
+    };
+    const button=event.currentTarget.querySelector('button');button.disabled=true;status.textContent='';
+    try{await api('/vocabulary',payload);words.push({...payload,id:'',known:false});words.sort((a,b)=>a.word.localeCompare(b.word));event.currentTarget.reset();renderRows();status.textContent='Added to the shared vocabulary.'}
+    catch(error){status.textContent=error.message}
+    finally{button.disabled=false}
+  };
+}
+
+async function reviewVocab(){
   let words=await api('/vocab'),i=0,show=false;
   const queue=()=>words.filter(w=>!w.known);
   const draw=()=>{const q=queue(),known=words.length-q.length;
-    if(!q.length)return shell(`<div class="card"><h2>All ${words.length} words known 🎉</h2><button class="btn" id="rs">Review all again</button></div>`),$('#rs').onclick=()=>{words.forEach(w=>{w.known=false;api('/vocab',{w:w.w,known:false})});i=0;draw()};
+    if(!q.length)return shell(`<div class="card"><h2>All ${words.length} words known</h2><a class="btn" href="#/vocab">Back to vocabulary sheet</a></div>`);
     const w=q[i%q.length];
-    shell(`<h2>Vocab practice</h2><small>${known}/${words.length} known · ${q.length} to go</small><div class="bar"><i style="width:${100*known/words.length}%"></i></div>
-    <div class="card flash"><h2>${esc(w.w)}</h2>${show?`<p><b>${esc(w.m)}</b></p><p><small><i>${esc(w.e)}</i></small></p>`:'<p><small>Recall the meaning, then reveal.</small></p>'}</div>
+    shell(`<h2>Vocab flashcards</h2><a href="#/vocab">← Global vocabulary sheet</a><p><small>${known}/${words.length} known · ${q.length} to go</small></p><div class="bar"><i style="width:${100*known/words.length}%"></i></div>
+    <div class="card flash"><h2>${esc(w.w)}</h2>${show?`<p><b>${esc(w.m)}</b></p><p><small><i>${esc(w.e||'')}</i></small></p>`:'<p><small>Recall the meaning, then reveal.</small></p>'}</div>
     ${show?`<button class="btn" id="k">I know it</button><button class="btn alt" id="r">Review later</button>`:'<button class="btn" id="sh">Show meaning</button>'}`);
     if(show){$('#k').onclick=async()=>{w.known=true;show=false;await api('/vocab',{w:w.w,known:true});draw()};$('#r').onclick=()=>{show=false;i++;draw()}}
     else $('#sh').onclick=()=>{show=true;draw()}};
-  draw()}
+  draw();
+}
+
+const localDateTime=()=>{
+  const now=new Date();
+  const date=new Date(now.getTime()+3600000-now.getTimezoneOffset()*60000);
+  return date.toISOString().slice(0,16);
+};
+const dateLabel=date=>new Date(date).toLocaleString();
+async function quizSetsView(){
+  const [sets,words]=await Promise.all([api('/quiz-sets'),api('/vocabulary')]);
+  const cards=sets.map(quiz=>`<div class="card quiz-card"><small>${quiz.status==='live'?'● LIVE':quiz.status.toUpperCase()} · ${quiz.wordCount} words · ${quiz.durationMinutes} min</small>
+    <h3>${esc(quiz.title)}</h3><p>${esc(quiz.description||'Shared vocabulary challenge')}</p><small>Starts ${esc(dateLabel(quiz.scheduledAt))} · by ${esc(quiz.creator)}</small>
+    ${quiz.myAttempt?`<p>${quiz.myAttempt.submitted?`Your score: ${quiz.myAttempt.score}/${quiz.wordCount}`:'In progress'}</p>`:''}
+    <a class="btn" href="#/quiz/${quiz.id}">${quiz.status==='live'?'Open quiz':'View set & leaderboard'}</a></div>`).join('');
+  shell(`<h2>Shared quiz sets</h2><p>Schedule a vocabulary challenge, share this page with others, and compare scores on its live leaderboard.</p>
+    <div class="grid">${cards||'<div class="card"><p>No quiz sets yet. Create one below.</p></div>'}</div>
+    <div class="card"><h3>Create a scheduled quiz set</h3><form id="quiz-create">
+      <div class="form-grid"><label>Quiz title<input name="title" maxlength="120" required placeholder="Friday GRE vocab"></label>
+      <label>Start time<input type="datetime-local" name="scheduledAt" value="${localDateTime()}" required></label>
+      <label>Duration (minutes)<input type="number" name="durationMinutes" min="1" max="180" value="15" required></label>
+      <label>Description<input name="description" maxlength="500" placeholder="Optional instructions"></label></div>
+      <p><b>Choose 2-30 words</b></p><div class="grid" style="max-height:240px;overflow:auto">${words.map(word=>`<label class="card" style="margin:3px"><input type="checkbox" name="wordIds" value="${word.id}" style="width:auto"> ${esc(word.word)} <small>${esc(word.tags.join(', '))}</small></label>`).join('')}</div>
+      <button class="btn" type="submit">Schedule quiz</button><small id="quiz-create-status" role="status"></small>
+    </form></div>`);
+  $('#quiz-create').onsubmit=async event=>{
+    event.preventDefault();const form=event.currentTarget,data=new FormData(form),button=form.querySelector('button'),status=$('#quiz-create-status');
+    const wordIds=[...form.querySelectorAll('input[name="wordIds"]:checked')].map(input=>input.value);
+    const payload={title:data.get('title'),description:data.get('description'),scheduledAt:new Date(data.get('scheduledAt')).toISOString(),durationMinutes:Number(data.get('durationMinutes')),wordIds};
+    button.disabled=true;status.textContent='';
+    try{const result=await api('/quiz-sets',payload);location.hash=`#/quiz/${result.id}`}
+    catch(error){status.textContent=error.message;button.disabled=false}
+  };
+}
+
+async function quizDetail(id){
+  clearInterval(window.tick);
+  const quiz=await api(`/quiz-sets/${id}`);
+  const leaderboard=quiz.leaderboard.map(row=>`<tr><td>${row.rank}</td><td>${esc(row.name)}</td><td>${row.score}/${row.total}</td><td>${fmt(row.seconds)}</td></tr>`).join('');
+  const canStart=quiz.status==='live';
+  shell(`<a href="#/quizzes">← All quiz sets</a><div class="card"><small>${quiz.status.toUpperCase()} · ${quiz.durationMinutes} minutes</small><h2>${esc(quiz.title)}</h2>
+    <p>${esc(quiz.description||'Shared vocabulary challenge')}</p><p>Starts: <b>${esc(dateLabel(quiz.scheduledAt))}</b><br>Ends: <b>${esc(dateLabel(quiz.endsAt))}</b><br>Words: ${quiz.words.map(esc).join(', ')}</p>
+    ${quiz.myAttempt?.submitted?`<p><b>Your result:</b> ${quiz.myAttempt.score}/${quiz.words.length}</p>`:`<button class="btn" id="start-quiz" ${canStart?'':'disabled'}>${quiz.status==='upcoming'?'Quiz opens at the scheduled time':quiz.status==='ended'?'Quiz closed':quiz.myAttempt?'Resume quiz':'Start quiz'}</button>`}
+    <p class="bad" id="quiz-error"></p></div><div class="card"><h3>Leaderboard</h3>
+    <div class="sheet-wrap"><table class="sheet" style="min-width:500px"><thead><tr><th>Rank</th><th>Name</th><th>Score</th><th>Time</th></tr></thead><tbody>${leaderboard||'<tr><td colspan="4">No completed attempts yet.</td></tr>'}</tbody></table></div></div>`);
+  const startButton=$('#start-quiz');
+  if(startButton)startButton.onclick=async()=>{
+      startButton.disabled=true;$('#quiz-error').textContent='';
+      try{await startQuiz(id)}
+      catch(error){$('#quiz-error').textContent=error.message;startButton.disabled=false}
+    };
+  if(quiz.status!=='ended')window.tick=setInterval(()=>{
+    const boundary=quiz.status==='upcoming'?new Date(quiz.scheduledAt):new Date(quiz.endsAt);
+    if(Date.now()>=boundary.getTime()){clearInterval(window.tick);quizDetail(id)}
+  },1000);
+}
+async function startQuiz(id){
+  const attempt=await api(`/quiz-sets/${id}/start`);
+  if(attempt.submitted)return location.hash=`#/quiz/${id}`;
+  const answers=attempt.questions.map(question=>question.choice>=0?question.choice:null);
+  let quizTitle='Vocabulary quiz';
+  const draw=()=>{
+    const questions=attempt.questions.map((question,index)=>`<div class="quiz-question"><h3>${index+1}. ${esc(question.word)}</h3>
+      ${question.options.map((option,choice)=>`<label class="quiz-option"><input type="radio" name="answer-${index}" value="${choice}" ${answers[index]===choice?'checked':''}>${esc(option)}</label>`).join('')}</div>`).join('');
+    shell(`<div class="top"><span>${esc(quizTitle||'Vocabulary quiz')}</span><span>Time left <b id="quiz-clock"></b></span></div>
+      <form class="card" id="quiz-answers"><h2>${esc(quizTitle||'Quiz')}</h2>${questions}<button class="btn" type="submit">Submit answers</button><p class="bad" id="quiz-error"></p></form>`);
+    attempt.questions.forEach((question,index)=>document.querySelectorAll(`[name="answer-${index}"]`).forEach(input=>input.onchange=()=>{answers[index]=Number(input.value)}));
+    $('#quiz-answers').onsubmit=async event=>{
+      event.preventDefault();
+      if(answers.some(answer=>answer===null))return $('#quiz-error').textContent='Answer every question before submitting.';
+      await finishQuiz(id,answers);
+    };
+  };
+  const detail=await api(`/quiz-sets/${id}`);quizTitle=detail.title;
+  draw();
+  const updateClock=()=>{
+    const left=Math.max(0,Math.ceil((new Date(attempt.endsAt)-Date.now())/1000));
+    const clock=$('#quiz-clock');if(clock)clock.textContent=fmt(left);
+    if(left===0){clearInterval(window.tick);finishQuiz(id,answers.map(answer=>answer===null?0:answer))}
+  };
+  updateClock();window.tick=setInterval(updateClock,1000);
+}
+async function finishQuiz(id,answers){
+  clearInterval(window.tick);
+  try{
+    const result=await api(`/quiz-sets/${id}/submit`,{answers});
+    shell(`<div class="card"><h2>Quiz submitted</h2><p class="stat"><small>Your score</small><b>${result.score}/${result.total}</b></p>
+      <a class="btn" href="#/quiz/${id}">View leaderboard</a><a class="btn alt" href="#/quizzes">All quiz sets</a></div>`);
+  }catch(error){shell(`<div class="card"><h2>Could not submit quiz</h2><p class="bad">${esc(error.message)}</p><a class="btn" href="#/quiz/${id}">Quiz details</a></div>`)}
+}
 
 async function route(){
   clearInterval(window.tick);
   if(!token)return authView();
   const h=location.hash.slice(1).split('/');
-  try{if(h[1]==='day')await dayView(+h[2]);else if(h[1]==='practice')await practice(+h[2],h[3]);else if(h[1]==='vocab')await vocabView();else if(h[1]==='community')await communityView();else await dashboard()}
+  try{if(h[1]==='day')await dayView(+h[2]);else if(h[1]==='practice')await practice(+h[2],h[3]);else if(h[1]==='vocab')await vocabView();else if(h[1]==='review')await reviewVocab();else if(h[1]==='quizzes')await quizSetsView();else if(h[1]==='quiz'&&h[2])await quizDetail(h[2]);else if(h[1]==='community')await communityView();else await dashboard()}
   catch(e){token?shell(`<p class="bad">${esc(e.message)}</p>`):authView()}}
 addEventListener('hashchange',route);route();
 </script></body></html>
