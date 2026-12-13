@@ -7,6 +7,7 @@ const module2Questions = require('./module2-questions.json');
 const SECRET = process.env.JWT_SECRET || 'dev-secret';
 const app = express();
 app.use(express.json({ limit: '500kb' }));
+app.use('/vendor/katex', express.static(path.join(__dirname, 'node_modules', 'katex', 'dist')));
 app.use(express.static(path.join(__dirname, 'public')));
 
 const S = mongoose.Schema, OID = S.Types.ObjectId;
@@ -815,7 +816,7 @@ mongoose.connect(process.env.MONGODB_URI).then(async () => {
   await Question.bulkWrite(module2Questions.map(question => ({
     updateOne: {
       filter: { sourceId: question.sourceId },
-      update: { $setOnInsert: question },
+      update: { $set: question },
       upsert: true,
     },
   })));

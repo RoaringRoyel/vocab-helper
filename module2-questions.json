@@ -7,7 +7,7 @@
     "section": "math",
     "topic": "Fractions: one move, two directions",
     "type": "quantitative-comparison",
-    "text": "Ken ate (1)/(3) of the marbles in a full jar, and Sara ate (1)/(5) of the remaining marbles in the jar.\nQuantity A: The fraction of the marbles in the full jar that were not eaten by either Ken or Sara\nQuantity B: (8)/(15)",
+    "text": "Ken ate \\(\\frac{1}{3}\\) of the marbles in a full jar, and Sara ate \\(\\frac{1}{5}\\) of the remaining marbles in the jar.\nQuantity A: The fraction of the marbles in the full jar that were not eaten by either Ken or Sara\nQuantity B: \\(\\frac{8}{15}\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -15,7 +15,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 2,
-    "explain": "Leftover =(2)/(3)*(4)/(5)=(8)/(15). Quantity B is (8)/(15), so the answer is C."
+    "explain": "Leftover \\(=\\frac{2}{3}\\times\\frac{4}{5}=\\frac{8}{15}\\). Quantity B is \\(\\frac{8}{15}\\), so the answer is C."
   },
   {
     "sourceId": "module2-2",
@@ -25,16 +25,16 @@
     "section": "math",
     "topic": "Fractions: one move, two directions",
     "type": "multiple-choice",
-    "text": "A tank is (2)/(3) full. After (1)/(5) of the water in the tank is used, what fraction of the full tank is still filled with water?",
+    "text": "A tank is \\(\\frac{2}{3}\\) full. After \\(\\frac{1}{5}\\) of the water in the tank is used, what fraction of the full tank is still filled with water?",
     "options": [
-      "(2)/(15)",
-      "(7)/(15)",
-      "(8)/(15)",
-      "(44)/(75)",
-      "(4)/(5)"
+      "\\(\\displaystyle \\frac{2}{15}\\)",
+      "\\(\\displaystyle \\frac{7}{15}\\)",
+      "\\(\\displaystyle \\frac{8}{15}\\)",
+      "\\(\\displaystyle \\frac{44}{75}\\)",
+      "\\(\\displaystyle \\frac{4}{5}\\)"
     ],
     "answer": 2,
-    "explain": "Successive fractions multiply: (2)/(3)*(4)/(5)=(8)/(15)."
+    "explain": "Successive fractions multiply: \\(\\frac{2}{3}\\times\\frac{4}{5}=\\frac{8}{15}\\)."
   },
   {
     "sourceId": "module2-3",
@@ -44,16 +44,16 @@
     "section": "math",
     "topic": "Fractions: one move, two directions",
     "type": "multiple-choice",
-    "text": "What is the value of (5)/(2)/(3)/(3)?",
+    "text": "What is the value of \\(\\frac{5}{2}\\div\\frac{3}{3}\\)?",
     "options": [
-      "(7)/(2)",
-      "(11)/(4)",
-      "(9)/(4)",
-      "(2)/(5)",
-      "(5)/(2)"
+      "\\(\\displaystyle \\frac{7}{2}\\)",
+      "\\(\\displaystyle \\frac{11}{4}\\)",
+      "\\(\\displaystyle \\frac{9}{4}\\)",
+      "\\(\\displaystyle \\frac{2}{5}\\)",
+      "\\(\\displaystyle \\frac{5}{2}\\)"
     ],
     "answer": 4,
-    "explain": "Flip the second fraction and multiply: (5)/(2)*(3)/(3)=(5)/(2)."
+    "explain": "Flip the second fraction and multiply: \\(\\frac{5}{2}\\times\\frac{3}{3}=\\frac{5}{2}\\)."
   },
   {
     "sourceId": "module2-4",
@@ -63,16 +63,16 @@
     "section": "math",
     "topic": "Fractions: one move, two directions",
     "type": "multiple-choice",
-    "text": "What is the value of (6)/(9)+(2)/(7)?",
+    "text": "What is the value of \\(\\frac{6}{9}+\\frac{2}{7}\\)?",
     "options": [
-      "(8)/(63)",
-      "(15)/(4)",
-      "(1)/(2)",
-      "(20)/(21)",
-      "(22)/(21)"
+      "\\(\\displaystyle \\frac{8}{63}\\)",
+      "\\(\\displaystyle \\frac{15}{4}\\)",
+      "\\(\\displaystyle \\frac{1}{2}\\)",
+      "\\(\\displaystyle \\frac{20}{21}\\)",
+      "\\(\\displaystyle \\frac{22}{21}\\)"
     ],
     "answer": 3,
-    "explain": "Common denominator 63: (42)/(63)+(18)/(63)=(60)/(63)=(20)/(21)."
+    "explain": "Common denominator \\(63\\): \\(\\frac{42}{63}+\\frac{18}{63}=\\frac{60}{63}=\\frac{20}{21}\\)."
   },
   {
     "sourceId": "module2-5",
@@ -82,16 +82,16 @@
     "section": "math",
     "topic": "Fractions: one move, two directions",
     "type": "multiple-choice",
-    "text": "If (x)/(8)+(x)/(5)=39, what is the value of x?",
+    "text": "If \\(\\frac{x}{8}+\\frac{x}{5}=39\\), what is the value of \\(x\\)?",
     "options": [
-      "160",
-      "60",
-      "120",
-      "39",
-      "240"
+      "\\(\\displaystyle 160\\)",
+      "\\(\\displaystyle 60\\)",
+      "\\(\\displaystyle 120\\)",
+      "\\(\\displaystyle 39\\)",
+      "\\(\\displaystyle 240\\)"
     ],
     "answer": 2,
-    "explain": "Multiply every term by the LCM 40: 5x+8x=40*39, so x=120."
+    "explain": "Multiply every term by the LCM \\(40\\): \\(5x+8x=40\\cdot39\\), so \\(x=120\\)."
   },
   {
     "sourceId": "module2-6",
@@ -101,16 +101,16 @@
     "section": "math",
     "topic": "Fractions: one move, two directions",
     "type": "multiple-choice",
-    "text": "Of the 30 students in a club, (1)/(3) study math, and (1)/(5) of the remaining students study physics. If no student studies both, how many students study neither?",
+    "text": "Of the 30 students in a club, \\(\\frac{1}{3}\\) study math, and \\(\\frac{1}{5}\\) of the remaining students study physics. If no student studies both, how many students study neither?",
     "options": [
-      "14",
-      "20",
-      "16",
-      "(72)/(5)",
-      "(88)/(5)"
+      "\\(\\displaystyle 14\\)",
+      "\\(\\displaystyle 20\\)",
+      "\\(\\displaystyle 16\\)",
+      "\\(\\displaystyle \\frac{72}{5}\\)",
+      "\\(\\displaystyle \\frac{88}{5}\\)"
     ],
     "answer": 2,
-    "explain": "Math: 10; remaining 20; physics 4; neither =16."
+    "explain": "Math: \\(10\\); remaining \\(20\\); physics \\(4\\); neither \\(=16\\)."
   },
   {
     "sourceId": "module2-7",
@@ -120,7 +120,7 @@
     "section": "math",
     "topic": "Fractions: one move, two directions",
     "type": "quantitative-comparison",
-    "text": "Aisha ate (1)/(3) of the apples in a full jar, and Sara ate (1)/(8) of the remaining apples in the jar.\nQuantity A: The fraction of the apples in the full jar that were not eaten by either Aisha or Sara\nQuantity B: (13)/(24)",
+    "text": "Aisha ate \\(\\frac{1}{3}\\) of the apples in a full jar, and Sara ate \\(\\frac{1}{8}\\) of the remaining apples in the jar.\nQuantity A: The fraction of the apples in the full jar that were not eaten by either Aisha or Sara\nQuantity B: \\(\\frac{13}{24}\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -128,7 +128,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 0,
-    "explain": "Leftover =(2)/(3)*(7)/(8)=(7)/(12). Quantity B is (13)/(24), so the answer is A."
+    "explain": "Leftover \\(=\\frac{2}{3}\\times\\frac{7}{8}=\\frac{7}{12}\\). Quantity B is \\(\\frac{13}{24}\\), so the answer is A."
   },
   {
     "sourceId": "module2-8",
@@ -138,16 +138,16 @@
     "section": "math",
     "topic": "Fractions: one move, two directions",
     "type": "multiple-choice",
-    "text": "A tank is (3)/(4) full. After (1)/(5) of the water in the tank is used, what fraction of the full tank is still filled with water?",
+    "text": "A tank is \\(\\frac{3}{4}\\) full. After \\(\\frac{1}{5}\\) of the water in the tank is used, what fraction of the full tank is still filled with water?",
     "options": [
-      "(3)/(5)",
-      "(11)/(20)",
-      "(3)/(20)",
-      "(33)/(50)",
-      "(4)/(5)"
+      "\\(\\displaystyle \\frac{3}{5}\\)",
+      "\\(\\displaystyle \\frac{11}{20}\\)",
+      "\\(\\displaystyle \\frac{3}{20}\\)",
+      "\\(\\displaystyle \\frac{33}{50}\\)",
+      "\\(\\displaystyle \\frac{4}{5}\\)"
     ],
     "answer": 0,
-    "explain": "Successive fractions multiply: (3)/(4)*(4)/(5)=(3)/(5)."
+    "explain": "Successive fractions multiply: \\(\\frac{3}{4}\\times\\frac{4}{5}=\\frac{3}{5}\\)."
   },
   {
     "sourceId": "module2-9",
@@ -157,16 +157,16 @@
     "section": "math",
     "topic": "Fractions: one move, two directions",
     "type": "multiple-choice",
-    "text": "What is the value of (9)/(8)/(6)/(8)?",
+    "text": "What is the value of \\(\\frac{9}{8}\\div\\frac{6}{8}\\)?",
     "options": [
-      "(32)/(27)",
-      "(27)/(32)",
-      "(3)/(2)",
-      "(33)/(20)",
-      "(59)/(32)"
+      "\\(\\displaystyle \\frac{32}{27}\\)",
+      "\\(\\displaystyle \\frac{27}{32}\\)",
+      "\\(\\displaystyle \\frac{3}{2}\\)",
+      "\\(\\displaystyle \\frac{33}{20}\\)",
+      "\\(\\displaystyle \\frac{59}{32}\\)"
     ],
     "answer": 2,
-    "explain": "Flip the second fraction and multiply: (9)/(8)*(8)/(6)=(3)/(2)."
+    "explain": "Flip the second fraction and multiply: \\(\\frac{9}{8}\\times\\frac{8}{6}=\\frac{3}{2}\\)."
   },
   {
     "sourceId": "module2-10",
@@ -176,16 +176,16 @@
     "section": "math",
     "topic": "Fractions: one move, two directions",
     "type": "multiple-choice",
-    "text": "What is the value of (2)/(5)+(7)/(8)?",
+    "text": "What is the value of \\(\\frac{2}{5}+\\frac{7}{8}\\)?",
     "options": [
-      "(561)/(400)",
-      "(9)/(13)",
-      "(51)/(40)",
-      "(51)/(13)",
-      "(9)/(40)"
+      "\\(\\displaystyle \\frac{561}{400}\\)",
+      "\\(\\displaystyle \\frac{9}{13}\\)",
+      "\\(\\displaystyle \\frac{51}{40}\\)",
+      "\\(\\displaystyle \\frac{51}{13}\\)",
+      "\\(\\displaystyle \\frac{9}{40}\\)"
     ],
     "answer": 2,
-    "explain": "Common denominator 40: (16)/(40)+(35)/(40)=(51)/(40)=(51)/(40)."
+    "explain": "Common denominator \\(40\\): \\(\\frac{16}{40}+\\frac{35}{40}=\\frac{51}{40}=\\frac{51}{40}\\)."
   },
   {
     "sourceId": "module2-11",
@@ -195,16 +195,16 @@
     "section": "math",
     "topic": "Fractions: one move, two directions",
     "type": "multiple-choice",
-    "text": "If (x)/(5)+(x)/(3)=16, what is the value of x?",
+    "text": "If \\(\\frac{x}{5}+\\frac{x}{3}=16\\), what is the value of \\(x\\)?",
     "options": [
-      "45",
-      "60",
-      "30",
-      "15",
-      "16"
+      "\\(\\displaystyle 45\\)",
+      "\\(\\displaystyle 60\\)",
+      "\\(\\displaystyle 30\\)",
+      "\\(\\displaystyle 15\\)",
+      "\\(\\displaystyle 16\\)"
     ],
     "answer": 2,
-    "explain": "Multiply every term by the LCM 15: 3x+5x=15*16, so x=30."
+    "explain": "Multiply every term by the LCM \\(15\\): \\(3x+5x=15\\cdot16\\), so \\(x=30\\)."
   },
   {
     "sourceId": "module2-12",
@@ -214,16 +214,16 @@
     "section": "math",
     "topic": "Fractions: one move, two directions",
     "type": "multiple-choice",
-    "text": "Of the 90 students in a club, (1)/(6) study math, and (1)/(5) of the remaining students study physics. If no student studies both, how many students study neither?",
+    "text": "Of the 90 students in a club, \\(\\frac{1}{6}\\) study math, and \\(\\frac{1}{5}\\) of the remaining students study physics. If no student studies both, how many students study neither?",
     "options": [
-      "33",
-      "57",
-      "75",
-      "60",
-      "66"
+      "\\(\\displaystyle 33\\)",
+      "\\(\\displaystyle 57\\)",
+      "\\(\\displaystyle 75\\)",
+      "\\(\\displaystyle 60\\)",
+      "\\(\\displaystyle 66\\)"
     ],
     "answer": 3,
-    "explain": "Math: 15; remaining 75; physics 15; neither =60."
+    "explain": "Math: \\(15\\); remaining \\(75\\); physics \\(15\\); neither \\(=60\\)."
   },
   {
     "sourceId": "module2-13",
@@ -233,7 +233,7 @@
     "section": "math",
     "topic": "Fractions: one move, two directions",
     "type": "quantitative-comparison",
-    "text": "Tom ate (1)/(9) of the apples in a full jar, and Lena ate (1)/(6) of the remaining apples in the jar.\nQuantity A: The fraction of the apples in the full jar that were not eaten by either Tom or Lena\nQuantity B: (13)/(18)",
+    "text": "Tom ate \\(\\frac{1}{9}\\) of the apples in a full jar, and Lena ate \\(\\frac{1}{6}\\) of the remaining apples in the jar.\nQuantity A: The fraction of the apples in the full jar that were not eaten by either Tom or Lena\nQuantity B: \\(\\frac{13}{18}\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -241,7 +241,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 0,
-    "explain": "Leftover =(8)/(9)*(5)/(6)=(20)/(27). Quantity B is (13)/(18), so the answer is A."
+    "explain": "Leftover \\(=\\frac{8}{9}\\times\\frac{5}{6}=\\frac{20}{27}\\). Quantity B is \\(\\frac{13}{18}\\), so the answer is A."
   },
   {
     "sourceId": "module2-14",
@@ -251,16 +251,16 @@
     "section": "math",
     "topic": "Fractions: one move, two directions",
     "type": "multiple-choice",
-    "text": "A tank is (3)/(4) full. After (1)/(2) of the water in the tank is used, what fraction of the full tank is still filled with water?",
+    "text": "A tank is \\(\\frac{3}{4}\\) full. After \\(\\frac{1}{2}\\) of the water in the tank is used, what fraction of the full tank is still filled with water?",
     "options": [
-      "(1)/(4)",
-      "(1)/(2)",
-      "(3)/(8)",
-      "(33)/(80)",
-      "(27)/(80)"
+      "\\(\\displaystyle \\frac{1}{4}\\)",
+      "\\(\\displaystyle \\frac{1}{2}\\)",
+      "\\(\\displaystyle \\frac{3}{8}\\)",
+      "\\(\\displaystyle \\frac{33}{80}\\)",
+      "\\(\\displaystyle \\frac{27}{80}\\)"
     ],
     "answer": 2,
-    "explain": "Successive fractions multiply: (3)/(4)*(1)/(2)=(3)/(8)."
+    "explain": "Successive fractions multiply: \\(\\frac{3}{4}\\times\\frac{1}{2}=\\frac{3}{8}\\)."
   },
   {
     "sourceId": "module2-15",
@@ -270,16 +270,16 @@
     "section": "math",
     "topic": "Fractions: one move, two directions",
     "type": "multiple-choice",
-    "text": "What is the value of (7)/(5)/(6)/(9)?",
+    "text": "What is the value of \\(\\frac{7}{5}\\div\\frac{6}{9}\\)?",
     "options": [
-      "(29)/(15)",
-      "(14)/(15)",
-      "(15)/(14)",
-      "(231)/(100)",
-      "(21)/(10)"
+      "\\(\\displaystyle \\frac{29}{15}\\)",
+      "\\(\\displaystyle \\frac{14}{15}\\)",
+      "\\(\\displaystyle \\frac{15}{14}\\)",
+      "\\(\\displaystyle \\frac{231}{100}\\)",
+      "\\(\\displaystyle \\frac{21}{10}\\)"
     ],
     "answer": 4,
-    "explain": "Flip the second fraction and multiply: (7)/(5)*(9)/(6)=(21)/(10)."
+    "explain": "Flip the second fraction and multiply: \\(\\frac{7}{5}\\times\\frac{9}{6}=\\frac{21}{10}\\)."
   },
   {
     "sourceId": "module2-16",
@@ -289,7 +289,7 @@
     "section": "math",
     "topic": "Comparing fractions",
     "type": "quantitative-comparison",
-    "text": "Quantity A: (8)/(10)\nQuantity B: (5)/(9)",
+    "text": "Quantity A: \\(\\frac{8}{10}\\)\nQuantity B: \\(\\frac{5}{9}\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -297,7 +297,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 0,
-    "explain": "Cross-multiply: 8*9=72 versus 5*10=50, so the answer is A."
+    "explain": "Cross-multiply: \\(8\\cdot9=72\\) versus \\(5\\cdot10=50\\), so the answer is A."
   },
   {
     "sourceId": "module2-17",
@@ -309,14 +309,14 @@
     "type": "multiple-choice",
     "text": "Which of the following is the greatest?",
     "options": [
-      "(2)/(11)",
-      "(1)/(2)",
-      "(10)/(13)",
-      "(4)/(11)",
-      "(5)/(11)"
+      "\\(\\displaystyle \\frac{2}{11}\\)",
+      "\\(\\displaystyle \\frac{1}{2}\\)",
+      "\\(\\displaystyle \\frac{10}{13}\\)",
+      "\\(\\displaystyle \\frac{4}{11}\\)",
+      "\\(\\displaystyle \\frac{5}{11}\\)"
     ],
     "answer": 2,
-    "explain": "Compare by cross-multiplying or by decimal value: (2)/(11)about0.182, (1)/(2)about0.500, (10)/(13)about0.769, (4)/(11)about0.364, (5)/(11)about0.455."
+    "explain": "Compare by cross-multiplying or by decimal value: \\(\\frac{2}{11}\\approx0.182\\), \\(\\frac{1}{2}\\approx0.500\\), \\(\\frac{10}{13}\\approx0.769\\), \\(\\frac{4}{11}\\approx0.364\\), \\(\\frac{5}{11}\\approx0.455\\)."
   },
   {
     "sourceId": "module2-18",
@@ -326,7 +326,7 @@
     "section": "math",
     "topic": "Comparing fractions",
     "type": "quantitative-comparison",
-    "text": "a and b are positive integers and a<b.\nQuantity A: (1)/((1)/(a)+(1)/(11)+(1)/(13))\nQuantity B: (1)/((1)/(b)+(1)/(11)+(1)/(13))",
+    "text": "\\(a\\) and \\(b\\) are positive integers and \\(a<b\\).\nQuantity A: \\(\\dfrac{1}{\\frac{1}{a}+\\frac{1}{11}+\\frac{1}{13}}\\)\nQuantity B: \\(\\dfrac{1}{\\frac{1}{b}+\\frac{1}{11}+\\frac{1}{13}}\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -334,7 +334,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 1,
-    "explain": "Since a<b, 1a> 1b, so A's denominator is larger; with the same numerator 1, the larger denominator gives the smaller number. B is greater."
+    "explain": "Since \\(a<b\\), \\(\\frac1a>\\frac1b\\), so A's denominator is larger; with the same numerator 1, the larger denominator gives the smaller number. B is greater."
   },
   {
     "sourceId": "module2-19",
@@ -344,7 +344,7 @@
     "section": "math",
     "topic": "Comparing fractions",
     "type": "quantitative-comparison",
-    "text": "0<x<1\nQuantity A: (1)/(x)\nQuantity B: x",
+    "text": "\\(0<x<1\\)\nQuantity A: \\(\\frac{1}{x}\\)\nQuantity B: \\(x\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -352,7 +352,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 0,
-    "explain": "1x>1>x when 0<x<1."
+    "explain": "\\(\\frac1x>1>x\\) when \\(0<x<1\\)."
   },
   {
     "sourceId": "module2-20",
@@ -362,16 +362,16 @@
     "section": "math",
     "topic": "Comparing fractions",
     "type": "multiple-choice",
-    "text": "Which of the following is between (1)/(4) and 1?",
+    "text": "Which of the following is between \\(\\frac{1}{4}\\) and \\(1\\)?",
     "options": [
-      "(21)/(20)",
-      "(3)/(20)",
-      "(11)/(10)",
-      "(1)/(5)",
-      "(5)/(8)"
+      "\\(\\displaystyle \\frac{21}{20}\\)",
+      "\\(\\displaystyle \\frac{3}{20}\\)",
+      "\\(\\displaystyle \\frac{11}{10}\\)",
+      "\\(\\displaystyle \\frac{1}{5}\\)",
+      "\\(\\displaystyle \\frac{5}{8}\\)"
     ],
     "answer": 4,
-    "explain": "The average (5)/(8) always lies strictly between the two; the others fall outside."
+    "explain": "The average \\(\\frac{5}{8}\\) always lies strictly between the two; the others fall outside."
   },
   {
     "sourceId": "module2-21",
@@ -383,14 +383,14 @@
     "type": "multiple-choice",
     "text": "Which of the following fractions is closest to 1?",
     "options": [
-      "(1)/(3)",
-      "(3)/(7)",
-      "(1)/(5)",
-      "(5)/(13)",
-      "(1)/(7)"
+      "\\(\\displaystyle \\frac{1}{3}\\)",
+      "\\(\\displaystyle \\frac{3}{7}\\)",
+      "\\(\\displaystyle \\frac{1}{5}\\)",
+      "\\(\\displaystyle \\frac{5}{13}\\)",
+      "\\(\\displaystyle \\frac{1}{7}\\)"
     ],
     "answer": 1,
-    "explain": "Each fraction is short of 1 by (2)/(3), (4)/(7), (4)/(5), (8)/(13), (6)/(7); the smallest shortfall is the closest."
+    "explain": "Each fraction is short of 1 by \\(\\frac{2}{3}\\), \\(\\frac{4}{7}\\), \\(\\frac{4}{5}\\), \\(\\frac{8}{13}\\), \\(\\frac{6}{7}\\); the smallest shortfall is the closest."
   },
   {
     "sourceId": "module2-22",
@@ -400,7 +400,7 @@
     "section": "math",
     "topic": "Comparing fractions",
     "type": "quantitative-comparison",
-    "text": "Quantity A: (9)/(11)\nQuantity B: (6)/(7)",
+    "text": "Quantity A: \\(\\frac{9}{11}\\)\nQuantity B: \\(\\frac{6}{7}\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -408,7 +408,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 1,
-    "explain": "Cross-multiply: 9*7=63 versus 6*11=66, so the answer is B."
+    "explain": "Cross-multiply: \\(9\\cdot7=63\\) versus \\(6\\cdot11=66\\), so the answer is B."
   },
   {
     "sourceId": "module2-23",
@@ -420,14 +420,14 @@
     "type": "multiple-choice",
     "text": "Which of the following is the greatest?",
     "options": [
-      "(9)/(10)",
-      "(11)/(12)",
-      "(3)/(10)",
-      "(2)/(3)",
-      "(3)/(13)"
+      "\\(\\displaystyle \\frac{9}{10}\\)",
+      "\\(\\displaystyle \\frac{11}{12}\\)",
+      "\\(\\displaystyle \\frac{3}{10}\\)",
+      "\\(\\displaystyle \\frac{2}{3}\\)",
+      "\\(\\displaystyle \\frac{3}{13}\\)"
     ],
     "answer": 1,
-    "explain": "Compare by cross-multiplying or by decimal value: (9)/(10)about0.900, (11)/(12)about0.917, (3)/(10)about0.300, (2)/(3)about0.667, (3)/(13)about0.231."
+    "explain": "Compare by cross-multiplying or by decimal value: \\(\\frac{9}{10}\\approx0.900\\), \\(\\frac{11}{12}\\approx0.917\\), \\(\\frac{3}{10}\\approx0.300\\), \\(\\frac{2}{3}\\approx0.667\\), \\(\\frac{3}{13}\\approx0.231\\)."
   },
   {
     "sourceId": "module2-24",
@@ -437,7 +437,7 @@
     "section": "math",
     "topic": "Comparing fractions",
     "type": "quantitative-comparison",
-    "text": "a and b are positive integers and a<b.\nQuantity A: (1)/((1)/(a)+(1)/(13)+(1)/(11))\nQuantity B: (1)/((1)/(b)+(1)/(13)+(1)/(11))",
+    "text": "\\(a\\) and \\(b\\) are positive integers and \\(a<b\\).\nQuantity A: \\(\\dfrac{1}{\\frac{1}{a}+\\frac{1}{13}+\\frac{1}{11}}\\)\nQuantity B: \\(\\dfrac{1}{\\frac{1}{b}+\\frac{1}{13}+\\frac{1}{11}}\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -445,7 +445,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 1,
-    "explain": "Since a<b, 1a> 1b, so A's denominator is larger; with the same numerator 1, the larger denominator gives the smaller number. B is greater."
+    "explain": "Since \\(a<b\\), \\(\\frac1a>\\frac1b\\), so A's denominator is larger; with the same numerator 1, the larger denominator gives the smaller number. B is greater."
   },
   {
     "sourceId": "module2-25",
@@ -455,7 +455,7 @@
     "section": "math",
     "topic": "Comparing fractions",
     "type": "quantitative-comparison",
-    "text": "x>1\nQuantity A: x^2\nQuantity B: x",
+    "text": "\\(x>1\\)\nQuantity A: \\(x^2\\)\nQuantity B: \\(x\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -463,7 +463,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 0,
-    "explain": "For x>1, squaring makes the number larger."
+    "explain": "For \\(x>1\\), squaring makes the number larger."
   },
   {
     "sourceId": "module2-26",
@@ -473,16 +473,16 @@
     "section": "math",
     "topic": "Comparing fractions",
     "type": "multiple-choice",
-    "text": "Which of the following is between (2)/(5) and 1?",
+    "text": "Which of the following is between \\(\\frac{2}{5}\\) and \\(1\\)?",
     "options": [
-      "(11)/(10)",
-      "(3)/(10)",
-      "(21)/(20)",
-      "(7)/(20)",
-      "(7)/(10)"
+      "\\(\\displaystyle \\frac{11}{10}\\)",
+      "\\(\\displaystyle \\frac{3}{10}\\)",
+      "\\(\\displaystyle \\frac{21}{20}\\)",
+      "\\(\\displaystyle \\frac{7}{20}\\)",
+      "\\(\\displaystyle \\frac{7}{10}\\)"
     ],
     "answer": 4,
-    "explain": "The average (7)/(10) always lies strictly between the two; the others fall outside."
+    "explain": "The average \\(\\frac{7}{10}\\) always lies strictly between the two; the others fall outside."
   },
   {
     "sourceId": "module2-27",
@@ -494,14 +494,14 @@
     "type": "multiple-choice",
     "text": "Which of the following fractions is closest to 1?",
     "options": [
-      "(4)/(5)",
-      "(2)/(3)",
-      "(9)/(10)",
-      "(2)/(5)",
-      "(3)/(5)"
+      "\\(\\displaystyle \\frac{4}{5}\\)",
+      "\\(\\displaystyle \\frac{2}{3}\\)",
+      "\\(\\displaystyle \\frac{9}{10}\\)",
+      "\\(\\displaystyle \\frac{2}{5}\\)",
+      "\\(\\displaystyle \\frac{3}{5}\\)"
     ],
     "answer": 2,
-    "explain": "Each fraction is short of 1 by (1)/(5), (1)/(3), (1)/(10), (3)/(5), (2)/(5); the smallest shortfall is the closest."
+    "explain": "Each fraction is short of 1 by \\(\\frac{1}{5}\\), \\(\\frac{1}{3}\\), \\(\\frac{1}{10}\\), \\(\\frac{3}{5}\\), \\(\\frac{2}{5}\\); the smallest shortfall is the closest."
   },
   {
     "sourceId": "module2-28",
@@ -511,7 +511,7 @@
     "section": "math",
     "topic": "Comparing fractions",
     "type": "quantitative-comparison",
-    "text": "Quantity A: (3)/(4)\nQuantity B: (1)/(3)",
+    "text": "Quantity A: \\(\\frac{3}{4}\\)\nQuantity B: \\(\\frac{1}{3}\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -519,7 +519,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 0,
-    "explain": "Cross-multiply: 3*3=9 versus 1*4=4, so the answer is A."
+    "explain": "Cross-multiply: \\(3\\cdot3=9\\) versus \\(1\\cdot4=4\\), so the answer is A."
   },
   {
     "sourceId": "module2-29",
@@ -531,14 +531,14 @@
     "type": "multiple-choice",
     "text": "Which of the following is the least?",
     "options": [
-      "(5)/(11)",
-      "(5)/(12)",
-      "(2)/(7)",
-      "(8)/(9)",
-      "(1)/(5)"
+      "\\(\\displaystyle \\frac{5}{11}\\)",
+      "\\(\\displaystyle \\frac{5}{12}\\)",
+      "\\(\\displaystyle \\frac{2}{7}\\)",
+      "\\(\\displaystyle \\frac{8}{9}\\)",
+      "\\(\\displaystyle \\frac{1}{5}\\)"
     ],
     "answer": 4,
-    "explain": "Compare by cross-multiplying or by decimal value: (5)/(11)about0.455, (5)/(12)about0.417, (2)/(7)about0.286, (8)/(9)about0.889, (1)/(5)about0.200."
+    "explain": "Compare by cross-multiplying or by decimal value: \\(\\frac{5}{11}\\approx0.455\\), \\(\\frac{5}{12}\\approx0.417\\), \\(\\frac{2}{7}\\approx0.286\\), \\(\\frac{8}{9}\\approx0.889\\), \\(\\frac{1}{5}\\approx0.200\\)."
   },
   {
     "sourceId": "module2-30",
@@ -548,7 +548,7 @@
     "section": "math",
     "topic": "Comparing fractions",
     "type": "quantitative-comparison",
-    "text": "a and b are positive integers and a<b.\nQuantity A: (1)/((1)/(a)+(1)/(15)+(1)/(13))\nQuantity B: (1)/((1)/(b)+(1)/(15)+(1)/(13))",
+    "text": "\\(a\\) and \\(b\\) are positive integers and \\(a<b\\).\nQuantity A: \\(\\dfrac{1}{\\frac{1}{a}+\\frac{1}{15}+\\frac{1}{13}}\\)\nQuantity B: \\(\\dfrac{1}{\\frac{1}{b}+\\frac{1}{15}+\\frac{1}{13}}\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -556,7 +556,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 1,
-    "explain": "Since a<b, 1a> 1b, so A's denominator is larger; with the same numerator 1, the larger denominator gives the smaller number. B is greater."
+    "explain": "Since \\(a<b\\), \\(\\frac1a>\\frac1b\\), so A's denominator is larger; with the same numerator 1, the larger denominator gives the smaller number. B is greater."
   },
   {
     "sourceId": "module2-31",
@@ -566,16 +566,16 @@
     "section": "math",
     "topic": "Decimals",
     "type": "multiple-choice",
-    "text": "What is the value of 2.916889, rounded to the nearest tenth?",
+    "text": "What is the value of \\(2.916889\\), rounded to the nearest tenth?",
     "options": [
-      "3.19",
-      "2.61",
-      "2.9",
-      "2.92",
-      "3"
+      "\\(\\displaystyle 3.19\\)",
+      "\\(\\displaystyle 2.61\\)",
+      "\\(\\displaystyle 2.9\\)",
+      "\\(\\displaystyle 2.92\\)",
+      "\\(\\displaystyle 3\\)"
     ],
     "answer": 2,
-    "explain": "Look at the digit right after the tenth place; round up if it is 5 or more. Result: 2.9."
+    "explain": "Look at the digit right after the tenth place; round up if it is 5 or more. Result: \\(2.9\\)."
   },
   {
     "sourceId": "module2-32",
@@ -585,16 +585,16 @@
     "section": "math",
     "topic": "Decimals",
     "type": "multiple-choice",
-    "text": "Which fraction in lowest terms is equal to 0.332?",
+    "text": "Which fraction in lowest terms is equal to \\(0.332\\)?",
     "options": [
-      "(83)/(250)",
-      "(83)/(2500)",
-      "(331)/(1000)",
-      "(83)/(25)",
-      "(333)/(1000)"
+      "\\(\\displaystyle \\frac{83}{250}\\)",
+      "\\(\\displaystyle \\frac{83}{2500}\\)",
+      "\\(\\displaystyle \\frac{331}{1000}\\)",
+      "\\(\\displaystyle \\frac{83}{25}\\)",
+      "\\(\\displaystyle \\frac{333}{1000}\\)"
     ],
     "answer": 0,
-    "explain": "0.332=(332)/(1000)=(83)/(250)."
+    "explain": "\\(0.332=\\frac{332}{1000}=\\frac{83}{250}\\)."
   },
   {
     "sourceId": "module2-33",
@@ -606,14 +606,14 @@
     "type": "multiple-choice",
     "text": "Which of the following fractions has a terminating decimal representation?",
     "options": [
-      "(7)/(15)",
-      "(9)/(14)",
-      "(13)/(12)",
-      "(11)/(9)",
-      "(7)/(16)"
+      "\\(\\displaystyle \\frac{7}{15}\\)",
+      "\\(\\displaystyle \\frac{9}{14}\\)",
+      "\\(\\displaystyle \\frac{13}{12}\\)",
+      "\\(\\displaystyle \\frac{11}{9}\\)",
+      "\\(\\displaystyle \\frac{7}{16}\\)"
     ],
     "answer": 4,
-    "explain": "In lowest terms a fraction terminates only if its denominator has no prime factors except 2 and 5. Only the denominator 16 qualifies."
+    "explain": "In lowest terms a fraction terminates only if its denominator has no prime factors except 2 and 5. Only the denominator \\(16\\) qualifies."
   },
   {
     "sourceId": "module2-34",
@@ -623,16 +623,16 @@
     "section": "math",
     "topic": "Decimals",
     "type": "multiple-choice",
-    "text": "Which fraction is equal to the repeating decimal 0. 52?",
+    "text": "Which fraction is equal to the repeating decimal \\(0.\\overline{52}\\)?",
     "options": [
-      "(26)/(45)",
-      "(26)/(49)",
-      "(13)/(25)",
-      "(52)/(99)",
-      "(52)/(999)"
+      "\\(\\displaystyle \\frac{26}{45}\\)",
+      "\\(\\displaystyle \\frac{26}{49}\\)",
+      "\\(\\displaystyle \\frac{13}{25}\\)",
+      "\\(\\displaystyle \\frac{52}{99}\\)",
+      "\\(\\displaystyle \\frac{52}{999}\\)"
     ],
     "answer": 3,
-    "explain": "A two-digit repeating block sits over 99: (52)/(99)=(52)/(99)."
+    "explain": "A two-digit repeating block sits over \\(99\\): \\(\\frac{52}{99}=\\frac{52}{99}\\)."
   },
   {
     "sourceId": "module2-35",
@@ -642,16 +642,16 @@
     "section": "math",
     "topic": "Decimals",
     "type": "multiple-choice",
-    "text": "What is the value of 0.6* 0.4?",
+    "text": "What is the value of \\(0.6\\times 0.4\\)?",
     "options": [
-      "2.4",
-      "0.24",
-      "0.024",
-      "0.0024",
-      "24"
+      "\\(\\displaystyle 2.4\\)",
+      "\\(\\displaystyle 0.24\\)",
+      "\\(\\displaystyle 0.024\\)",
+      "\\(\\displaystyle 0.0024\\)",
+      "\\(\\displaystyle 24\\)"
     ],
     "answer": 1,
-    "explain": "Ignore the points, multiply, then place the point so the answer has as many decimal places as the factors have together: 0.24."
+    "explain": "Ignore the points, multiply, then place the point so the answer has as many decimal places as the factors have together: \\(0.24\\)."
   },
   {
     "sourceId": "module2-36",
@@ -661,16 +661,16 @@
     "section": "math",
     "topic": "Decimals",
     "type": "multiple-choice",
-    "text": "What is the value of 2.52/ 0.09?",
+    "text": "What is the value of \\(2.52\\div 0.09\\)?",
     "options": [
-      "2800",
-      "2.8",
-      "280",
-      "28",
-      "0.28"
+      "\\(\\displaystyle 2800\\)",
+      "\\(\\displaystyle 2.8\\)",
+      "\\(\\displaystyle 280\\)",
+      "\\(\\displaystyle 28\\)",
+      "\\(\\displaystyle 0.28\\)"
     ],
     "answer": 3,
-    "explain": "Shift the point the same number of places in both numbers until the divisor is whole; the quotient is 28."
+    "explain": "Shift the point the same number of places in both numbers until the divisor is whole; the quotient is \\(28\\)."
   },
   {
     "sourceId": "module2-37",
@@ -680,16 +680,16 @@
     "section": "math",
     "topic": "Decimals",
     "type": "multiple-choice",
-    "text": "What is the value of 8.199621, rounded to the nearest hundredth?",
+    "text": "What is the value of \\(8.199621\\), rounded to the nearest hundredth?",
     "options": [
-      "7.38",
-      "8.2",
-      "8.21",
-      "8.19",
-      "9.02"
+      "\\(\\displaystyle 7.38\\)",
+      "\\(\\displaystyle 8.2\\)",
+      "\\(\\displaystyle 8.21\\)",
+      "\\(\\displaystyle 8.19\\)",
+      "\\(\\displaystyle 9.02\\)"
     ],
     "answer": 1,
-    "explain": "Look at the digit right after the hundredth place; round up if it is 5 or more. Result: 8.2."
+    "explain": "Look at the digit right after the hundredth place; round up if it is 5 or more. Result: \\(8.2\\)."
   },
   {
     "sourceId": "module2-38",
@@ -699,16 +699,16 @@
     "section": "math",
     "topic": "Decimals",
     "type": "multiple-choice",
-    "text": "Which fraction in lowest terms is equal to 0.574?",
+    "text": "Which fraction in lowest terms is equal to \\(0.574\\)?",
     "options": [
-      "(287)/(5000)",
-      "(287)/(50)",
-      "(23)/(40)",
-      "(573)/(1000)",
-      "(287)/(500)"
+      "\\(\\displaystyle \\frac{287}{5000}\\)",
+      "\\(\\displaystyle \\frac{287}{50}\\)",
+      "\\(\\displaystyle \\frac{23}{40}\\)",
+      "\\(\\displaystyle \\frac{573}{1000}\\)",
+      "\\(\\displaystyle \\frac{287}{500}\\)"
     ],
     "answer": 4,
-    "explain": "0.574=(574)/(1000)=(287)/(500)."
+    "explain": "\\(0.574=\\frac{574}{1000}=\\frac{287}{500}\\)."
   },
   {
     "sourceId": "module2-39",
@@ -720,14 +720,14 @@
     "type": "multiple-choice",
     "text": "Which of the following fractions has a terminating decimal representation?",
     "options": [
-      "(1)/(80)",
-      "(1)/(21)",
-      "(7)/(3)",
-      "(13)/(15)",
-      "(13)/(7)"
+      "\\(\\displaystyle \\frac{1}{80}\\)",
+      "\\(\\displaystyle \\frac{1}{21}\\)",
+      "\\(\\displaystyle \\frac{7}{3}\\)",
+      "\\(\\displaystyle \\frac{13}{15}\\)",
+      "\\(\\displaystyle \\frac{13}{7}\\)"
     ],
     "answer": 0,
-    "explain": "In lowest terms a fraction terminates only if its denominator has no prime factors except 2 and 5. Only the denominator 80 qualifies."
+    "explain": "In lowest terms a fraction terminates only if its denominator has no prime factors except 2 and 5. Only the denominator \\(80\\) qualifies."
   },
   {
     "sourceId": "module2-40",
@@ -737,16 +737,16 @@
     "section": "math",
     "topic": "Decimals",
     "type": "multiple-choice",
-    "text": "Which fraction is equal to the repeating decimal 0. 75?",
+    "text": "Which fraction is equal to the repeating decimal \\(0.\\overline{75}\\)?",
     "options": [
-      "(3)/(4)",
-      "(75)/(98)",
-      "(25)/(333)",
-      "(5)/(6)",
-      "(25)/(33)"
+      "\\(\\displaystyle \\frac{3}{4}\\)",
+      "\\(\\displaystyle \\frac{75}{98}\\)",
+      "\\(\\displaystyle \\frac{25}{333}\\)",
+      "\\(\\displaystyle \\frac{5}{6}\\)",
+      "\\(\\displaystyle \\frac{25}{33}\\)"
     ],
     "answer": 4,
-    "explain": "A two-digit repeating block sits over 99: (75)/(99)=(25)/(33)."
+    "explain": "A two-digit repeating block sits over \\(99\\): \\(\\frac{75}{99}=\\frac{25}{33}\\)."
   },
   {
     "sourceId": "module2-41",
@@ -756,16 +756,16 @@
     "section": "math",
     "topic": "Decimals",
     "type": "multiple-choice",
-    "text": "What is the value of 0.11* 0.15?",
+    "text": "What is the value of \\(0.11\\times 0.15\\)?",
     "options": [
-      "1.65",
-      "0.000165",
-      "0.165",
-      "0.00165",
-      "0.0165"
+      "\\(\\displaystyle 1.65\\)",
+      "\\(\\displaystyle 0.000165\\)",
+      "\\(\\displaystyle 0.165\\)",
+      "\\(\\displaystyle 0.00165\\)",
+      "\\(\\displaystyle 0.0165\\)"
     ],
     "answer": 4,
-    "explain": "Ignore the points, multiply, then place the point so the answer has as many decimal places as the factors have together: 0.0165."
+    "explain": "Ignore the points, multiply, then place the point so the answer has as many decimal places as the factors have together: \\(0.0165\\)."
   },
   {
     "sourceId": "module2-42",
@@ -775,16 +775,16 @@
     "section": "math",
     "topic": "Decimals",
     "type": "multiple-choice",
-    "text": "What is the value of 0.32/ 0.04?",
+    "text": "What is the value of \\(0.32\\div 0.04\\)?",
     "options": [
-      "0.8",
-      "0.08",
-      "8",
-      "80",
-      "800"
+      "\\(\\displaystyle 0.8\\)",
+      "\\(\\displaystyle 0.08\\)",
+      "\\(\\displaystyle 8\\)",
+      "\\(\\displaystyle 80\\)",
+      "\\(\\displaystyle 800\\)"
     ],
     "answer": 2,
-    "explain": "Shift the point the same number of places in both numbers until the divisor is whole; the quotient is 8."
+    "explain": "Shift the point the same number of places in both numbers until the divisor is whole; the quotient is \\(8\\)."
   },
   {
     "sourceId": "module2-43",
@@ -794,16 +794,16 @@
     "section": "math",
     "topic": "Decimals",
     "type": "multiple-choice",
-    "text": "What is the value of 5.129679, rounded to the nearest tenth?",
+    "text": "What is the value of \\(5.129679\\), rounded to the nearest tenth?",
     "options": [
-      "5.1",
-      "5.13",
-      "5.61",
-      "5",
-      "5.2"
+      "\\(\\displaystyle 5.1\\)",
+      "\\(\\displaystyle 5.13\\)",
+      "\\(\\displaystyle 5.61\\)",
+      "\\(\\displaystyle 5\\)",
+      "\\(\\displaystyle 5.2\\)"
     ],
     "answer": 0,
-    "explain": "Look at the digit right after the tenth place; round up if it is 5 or more. Result: 5.1."
+    "explain": "Look at the digit right after the tenth place; round up if it is 5 or more. Result: \\(5.1\\)."
   },
   {
     "sourceId": "module2-44",
@@ -813,16 +813,16 @@
     "section": "math",
     "topic": "Decimals",
     "type": "multiple-choice",
-    "text": "Which fraction in lowest terms is equal to 0.675?",
+    "text": "Which fraction in lowest terms is equal to \\(0.675\\)?",
     "options": [
-      "(27)/(400)",
-      "(169)/(250)",
-      "(337)/(500)",
-      "(27)/(4)",
-      "(27)/(40)"
+      "\\(\\displaystyle \\frac{27}{400}\\)",
+      "\\(\\displaystyle \\frac{169}{250}\\)",
+      "\\(\\displaystyle \\frac{337}{500}\\)",
+      "\\(\\displaystyle \\frac{27}{4}\\)",
+      "\\(\\displaystyle \\frac{27}{40}\\)"
     ],
     "answer": 4,
-    "explain": "0.675=(675)/(1000)=(27)/(40)."
+    "explain": "\\(0.675=\\frac{675}{1000}=\\frac{27}{40}\\)."
   },
   {
     "sourceId": "module2-45",
@@ -834,14 +834,14 @@
     "type": "multiple-choice",
     "text": "Which of the following fractions has a terminating decimal representation?",
     "options": [
-      "(9)/(7)",
-      "(1)/(15)",
-      "(13)/(11)",
-      "(7)/(40)",
-      "(1)/(9)"
+      "\\(\\displaystyle \\frac{9}{7}\\)",
+      "\\(\\displaystyle \\frac{1}{15}\\)",
+      "\\(\\displaystyle \\frac{13}{11}\\)",
+      "\\(\\displaystyle \\frac{7}{40}\\)",
+      "\\(\\displaystyle \\frac{1}{9}\\)"
     ],
     "answer": 3,
-    "explain": "In lowest terms a fraction terminates only if its denominator has no prime factors except 2 and 5. Only the denominator 40 qualifies."
+    "explain": "In lowest terms a fraction terminates only if its denominator has no prime factors except 2 and 5. Only the denominator \\(40\\) qualifies."
   },
   {
     "sourceId": "module2-46",
@@ -853,14 +853,14 @@
     "type": "multiple-choice",
     "text": "What is 25 percent of 80 percent of 500?",
     "options": [
-      "110",
-      "10000",
-      "100",
-      "525",
-      "1000"
+      "\\(\\displaystyle 110\\)",
+      "\\(\\displaystyle 10000\\)",
+      "\\(\\displaystyle 100\\)",
+      "\\(\\displaystyle 525\\)",
+      "\\(\\displaystyle 1000\\)"
     ],
     "answer": 2,
-    "explain": "(25)/(100)*(80)/(100)* 500=100."
+    "explain": "\\(\\frac{25}{100}\\times\\frac{80}{100}\\times 500=100\\)."
   },
   {
     "sourceId": "module2-47",
@@ -872,14 +872,14 @@
     "type": "multiple-choice",
     "text": "What is 18 percent of 750?",
     "options": [
-      "148.5",
-      "1350",
-      "41.67",
-      "135",
-      "13.5"
+      "\\(\\displaystyle 148.5\\)",
+      "\\(\\displaystyle 1350\\)",
+      "\\(\\displaystyle 41.67\\)",
+      "\\(\\displaystyle 135\\)",
+      "\\(\\displaystyle 13.5\\)"
     ],
     "answer": 3,
-    "explain": "18% of 750=(18)/(100)*750=135."
+    "explain": "\\(18\\%\\) of \\(750=\\frac{18}{100}\\times750=135\\)."
   },
   {
     "sourceId": "module2-48",
@@ -891,14 +891,14 @@
     "type": "multiple-choice",
     "text": "30 is 15 percent of what number?",
     "options": [
-      "4.5",
-      "300",
-      "45",
-      "200",
-      "2800"
+      "\\(\\displaystyle 4.5\\)",
+      "\\(\\displaystyle 300\\)",
+      "\\(\\displaystyle 45\\)",
+      "\\(\\displaystyle 200\\)",
+      "\\(\\displaystyle 2800\\)"
     ],
     "answer": 3,
-    "explain": "30=(15)/(100)x x=30*(100)/(15)=200."
+    "explain": "\\(30=\\frac{15}{100}x\\Rightarrow x=30\\times\\frac{100}{15}=200\\)."
   },
   {
     "sourceId": "module2-49",
@@ -910,14 +910,14 @@
     "type": "multiple-choice",
     "text": "49 is what percent of 140?",
     "options": [
-      "350",
-      "285.71",
-      "65",
-      "3.5",
-      "35"
+      "\\(\\displaystyle 350\\)",
+      "\\(\\displaystyle 285.71\\)",
+      "\\(\\displaystyle 65\\)",
+      "\\(\\displaystyle 3.5\\)",
+      "\\(\\displaystyle 35\\)"
     ],
     "answer": 4,
-    "explain": "(49)/(140)*100=35%."
+    "explain": "\\(\\frac{49}{140}\\times100=35\\%\\)."
   },
   {
     "sourceId": "module2-50",
@@ -927,7 +927,7 @@
     "section": "math",
     "topic": "A percent is a multiplier",
     "type": "quantitative-comparison",
-    "text": "Quantity A: 60% of 35\nQuantity B: 35% of 60",
+    "text": "Quantity A: \\(60\\%\\) of \\(35\\)\nQuantity B: \\(35\\%\\) of \\(60\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -935,7 +935,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 2,
-    "explain": "p% of q=(pq)/(100)=q% of p. They are equal."
+    "explain": "\\(p\\%\\) of \\(q=\\frac{pq}{100}=q\\%\\) of \\(p\\). They are equal."
   },
   {
     "sourceId": "module2-51",
@@ -945,16 +945,16 @@
     "section": "math",
     "topic": "A percent is a multiplier",
     "type": "multiple-choice",
-    "text": "If r and s are positive integers, which of the following is equal to r percent of s percent of 1000?",
+    "text": "If \\(r\\) and \\(s\\) are positive integers, which of the following is equal to \\(r\\) percent of \\(s\\) percent of 1000?",
     "options": [
-      "rs",
-      "(rs)/(5)",
-      "(rs)/(10)",
-      "(rs)/(25)",
-      "(rs)/(50)"
+      "\\(\\displaystyle rs\\)",
+      "\\(\\displaystyle \\frac{rs}{5}\\)",
+      "\\(\\displaystyle \\frac{rs}{10}\\)",
+      "\\(\\displaystyle \\frac{rs}{25}\\)",
+      "\\(\\displaystyle \\frac{rs}{50}\\)"
     ],
     "answer": 2,
-    "explain": "(r)/(100)*(s)/(100)*1000=(1000 rs)/(10000)=(rs)/(10)."
+    "explain": "\\(\\frac{r}{100}\\times\\frac{s}{100}\\times1000=\\frac{1000\\,rs}{10000}=\\frac{rs}{10}\\)."
   },
   {
     "sourceId": "module2-52",
@@ -966,14 +966,14 @@
     "type": "multiple-choice",
     "text": "What is 40 percent of 20 percent of 200?",
     "options": [
-      "1600",
-      "16",
-      "120",
-      "17.6",
-      "160"
+      "\\(\\displaystyle 1600\\)",
+      "\\(\\displaystyle 16\\)",
+      "\\(\\displaystyle 120\\)",
+      "\\(\\displaystyle 17.6\\)",
+      "\\(\\displaystyle 160\\)"
     ],
     "answer": 1,
-    "explain": "(40)/(100)*(20)/(100)* 200=16."
+    "explain": "\\(\\frac{40}{100}\\times\\frac{20}{100}\\times 200=16\\)."
   },
   {
     "sourceId": "module2-53",
@@ -985,14 +985,14 @@
     "type": "multiple-choice",
     "text": "What is 18 percent of 500?",
     "options": [
-      "9",
-      "900",
-      "90",
-      "27.78",
-      "99"
+      "\\(\\displaystyle 9\\)",
+      "\\(\\displaystyle 900\\)",
+      "\\(\\displaystyle 90\\)",
+      "\\(\\displaystyle 27.78\\)",
+      "\\(\\displaystyle 99\\)"
     ],
     "answer": 2,
-    "explain": "18% of 500=(18)/(100)*500=90."
+    "explain": "\\(18\\%\\) of \\(500=\\frac{18}{100}\\times500=90\\)."
   },
   {
     "sourceId": "module2-54",
@@ -1004,14 +1004,14 @@
     "type": "multiple-choice",
     "text": "84 is 35 percent of what number?",
     "options": [
-      "8160",
-      "240",
-      "29.4",
-      "119",
-      "840"
+      "\\(\\displaystyle 8160\\)",
+      "\\(\\displaystyle 240\\)",
+      "\\(\\displaystyle 29.4\\)",
+      "\\(\\displaystyle 119\\)",
+      "\\(\\displaystyle 840\\)"
     ],
     "answer": 1,
-    "explain": "84=(35)/(100)x x=84*(100)/(35)=240."
+    "explain": "\\(84=\\frac{35}{100}x\\Rightarrow x=84\\times\\frac{100}{35}=240\\)."
   },
   {
     "sourceId": "module2-55",
@@ -1023,14 +1023,14 @@
     "type": "multiple-choice",
     "text": "12 is what percent of 80?",
     "options": [
-      "15",
-      "150",
-      "85",
-      "1.5",
-      "666.67"
+      "\\(\\displaystyle 15\\)",
+      "\\(\\displaystyle 150\\)",
+      "\\(\\displaystyle 85\\)",
+      "\\(\\displaystyle 1.5\\)",
+      "\\(\\displaystyle 666.67\\)"
     ],
     "answer": 0,
-    "explain": "(12)/(80)*100=15%."
+    "explain": "\\(\\frac{12}{80}\\times100=15\\%\\)."
   },
   {
     "sourceId": "module2-56",
@@ -1040,7 +1040,7 @@
     "section": "math",
     "topic": "A percent is a multiplier",
     "type": "quantitative-comparison",
-    "text": "Quantity A: 60% of 18\nQuantity B: 18% of 60",
+    "text": "Quantity A: \\(60\\%\\) of \\(18\\)\nQuantity B: \\(18\\%\\) of \\(60\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -1048,7 +1048,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 2,
-    "explain": "p% of q=(pq)/(100)=q% of p. They are equal."
+    "explain": "\\(p\\%\\) of \\(q=\\frac{pq}{100}=q\\%\\) of \\(p\\). They are equal."
   },
   {
     "sourceId": "module2-57",
@@ -1058,16 +1058,16 @@
     "section": "math",
     "topic": "A percent is a multiplier",
     "type": "multiple-choice",
-    "text": "If r and s are positive integers, which of the following is equal to r percent of s percent of 200?",
+    "text": "If \\(r\\) and \\(s\\) are positive integers, which of the following is equal to \\(r\\) percent of \\(s\\) percent of 200?",
     "options": [
-      "rs",
-      "(rs)/(5)",
-      "(rs)/(10)",
-      "(rs)/(25)",
-      "(rs)/(50)"
+      "\\(\\displaystyle rs\\)",
+      "\\(\\displaystyle \\frac{rs}{5}\\)",
+      "\\(\\displaystyle \\frac{rs}{10}\\)",
+      "\\(\\displaystyle \\frac{rs}{25}\\)",
+      "\\(\\displaystyle \\frac{rs}{50}\\)"
     ],
     "answer": 4,
-    "explain": "(r)/(100)*(s)/(100)*200=(200 rs)/(10000)=(rs)/(50)."
+    "explain": "\\(\\frac{r}{100}\\times\\frac{s}{100}\\times200=\\frac{200\\,rs}{10000}=\\frac{rs}{50}\\)."
   },
   {
     "sourceId": "module2-58",
@@ -1079,14 +1079,14 @@
     "type": "multiple-choice",
     "text": "What is 40 percent of 20 percent of 200?",
     "options": [
-      "160",
-      "1600",
-      "120",
-      "17.6",
-      "16"
+      "\\(\\displaystyle 160\\)",
+      "\\(\\displaystyle 1600\\)",
+      "\\(\\displaystyle 120\\)",
+      "\\(\\displaystyle 17.6\\)",
+      "\\(\\displaystyle 16\\)"
     ],
     "answer": 4,
-    "explain": "(40)/(100)*(20)/(100)* 200=16."
+    "explain": "\\(\\frac{40}{100}\\times\\frac{20}{100}\\times 200=16\\)."
   },
   {
     "sourceId": "module2-59",
@@ -1098,14 +1098,14 @@
     "type": "multiple-choice",
     "text": "What is 45 percent of 340?",
     "options": [
-      "153",
-      "168.3",
-      "15.3",
-      "7.56",
-      "1530"
+      "\\(\\displaystyle 153\\)",
+      "\\(\\displaystyle 168.3\\)",
+      "\\(\\displaystyle 15.3\\)",
+      "\\(\\displaystyle 7.56\\)",
+      "\\(\\displaystyle 1530\\)"
     ],
     "answer": 0,
-    "explain": "45% of 340=(45)/(100)*340=153."
+    "explain": "\\(45\\%\\) of \\(340=\\frac{45}{100}\\times340=153\\)."
   },
   {
     "sourceId": "module2-60",
@@ -1117,14 +1117,14 @@
     "type": "multiple-choice",
     "text": "21 is 60 percent of what number?",
     "options": [
-      "210",
-      "81",
-      "35",
-      "12.6",
-      "2065"
+      "\\(\\displaystyle 210\\)",
+      "\\(\\displaystyle 81\\)",
+      "\\(\\displaystyle 35\\)",
+      "\\(\\displaystyle 12.6\\)",
+      "\\(\\displaystyle 2065\\)"
     ],
     "answer": 2,
-    "explain": "21=(60)/(100)x x=21*(100)/(60)=35."
+    "explain": "\\(21=\\frac{60}{100}x\\Rightarrow x=21\\times\\frac{100}{60}=35\\)."
   },
   {
     "sourceId": "module2-61",
@@ -1134,16 +1134,16 @@
     "section": "math",
     "topic": "Percent change, forwards and backwards",
     "type": "multiple-choice",
-    "text": "Sales at a store rose from $260 million last year to $325 million this year. What was the percent increase in sales?",
+    "text": "Sales at a store rose from \\$260 million last year to \\$325 million this year. What was the percent increase in sales?",
     "options": [
-      "27.5%",
-      "30%",
-      "125%",
-      "20%",
-      "25%"
+      "\\(\\displaystyle 27.5\\%\\)",
+      "\\(\\displaystyle 30\\%\\)",
+      "\\(\\displaystyle 125\\%\\)",
+      "\\(\\displaystyle 20\\%\\)",
+      "\\(\\displaystyle 25\\%\\)"
     ],
     "answer": 4,
-    "explain": "Change is measured against the original: (65)/(260)*100=25%."
+    "explain": "Change is measured against the original: \\(\\frac{65}{260}\\times100=25\\%\\)."
   },
   {
     "sourceId": "module2-62",
@@ -1155,14 +1155,14 @@
     "type": "multiple-choice",
     "text": "The number of employees at a firm fell from 120 to 108. What was the percent decrease?",
     "options": [
-      "15%",
-      "5%",
-      "10%",
-      "90%",
-      "11.11%"
+      "\\(\\displaystyle 15\\%\\)",
+      "\\(\\displaystyle 5\\%\\)",
+      "\\(\\displaystyle 10\\%\\)",
+      "\\(\\displaystyle 90\\%\\)",
+      "\\(\\displaystyle 11.11\\%\\)"
     ],
     "answer": 2,
-    "explain": "(12)/(120)*100=10% (base = old value)."
+    "explain": "\\(\\frac{12}{120}\\times100=10\\%\\) (base = old value)."
   },
   {
     "sourceId": "module2-63",
@@ -1172,16 +1172,16 @@
     "section": "math",
     "topic": "Percent change, forwards and backwards",
     "type": "multiple-choice",
-    "text": "After a 20% discount, a jacket costs $320. What was the price before the discount?",
+    "text": "After a 20% discount, a jacket costs \\$320. What was the price before the discount?",
     "options": [
-      "$640",
-      "$340",
-      "$384",
-      "$400",
-      "$266.67"
+      "\\(\\displaystyle \\$640\\)",
+      "\\(\\displaystyle \\$340\\)",
+      "\\(\\displaystyle \\$384\\)",
+      "\\(\\displaystyle \\$400\\)",
+      "\\(\\displaystyle \\$266.67\\)"
     ],
     "answer": 3,
-    "explain": "Divide by the multiplier: 320/0.8=400 (do not add 20% back)."
+    "explain": "Divide by the multiplier: \\(320\\div0.8=400\\) (do not add 20% back)."
   },
   {
     "sourceId": "module2-64",
@@ -1193,14 +1193,14 @@
     "type": "multiple-choice",
     "text": "A number is increased by 25% and the result is 375. What was the original number?",
     "options": [
-      "325",
-      "350",
-      "281",
-      "400",
-      "300"
+      "\\(\\displaystyle 325\\)",
+      "\\(\\displaystyle 350\\)",
+      "\\(\\displaystyle 281\\)",
+      "\\(\\displaystyle 400\\)",
+      "\\(\\displaystyle 300\\)"
     ],
     "answer": 4,
-    "explain": "old=(375)/(1.25)=300."
+    "explain": "\\(\\text{old}=\\frac{375}{1.25}=300\\)."
   },
   {
     "sourceId": "module2-65",
@@ -1210,7 +1210,7 @@
     "section": "math",
     "topic": "Percent change, forwards and backwards",
     "type": "quantitative-comparison",
-    "text": "A town's population grew from 380 to 454.\nQuantity A: The percent increase in the population\nQuantity B: 20%",
+    "text": "A town's population grew from 380 to 454.\nQuantity A: The percent increase in the population\nQuantity B: \\(20\\%\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -1218,7 +1218,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 1,
-    "explain": "Percent increase =(74)/(380)*100about19.47%, compared with 20: answer B."
+    "explain": "Percent increase \\(=\\frac{74}{380}\\times100\\approx19.47\\%\\), compared with 20: answer B."
   },
   {
     "sourceId": "module2-66",
@@ -1230,14 +1230,14 @@
     "type": "multiple-choice",
     "text": "A price is cut by 75%. By what percent must the new price be increased to return to the original price?",
     "options": [
-      "75%",
-      "25%",
-      "37.5%",
-      "310%",
-      "300%"
+      "\\(\\displaystyle 75\\%\\)",
+      "\\(\\displaystyle 25\\%\\)",
+      "\\(\\displaystyle 37.5\\%\\)",
+      "\\(\\displaystyle 310\\%\\)",
+      "\\(\\displaystyle 300\\%\\)"
     ],
     "answer": 4,
-    "explain": "New price =0.25 of the original; need (1)/(0.25)-1=3, i.e. 300% increase."
+    "explain": "New price \\(=0.25\\) of the original; need \\(\\frac{1}{0.25}-1=3\\), i.e. \\(300\\%\\) increase."
   },
   {
     "sourceId": "module2-67",
@@ -1247,16 +1247,16 @@
     "section": "math",
     "topic": "Percent change, forwards and backwards",
     "type": "multiple-choice",
-    "text": "Sales at a store rose from $340 million last year to $476 million this year. What was the percent increase in sales?",
+    "text": "Sales at a store rose from \\$340 million last year to \\$476 million this year. What was the percent increase in sales?",
     "options": [
-      "35%",
-      "40%",
-      "28.57%",
-      "45%",
-      "140%"
+      "\\(\\displaystyle 35\\%\\)",
+      "\\(\\displaystyle 40\\%\\)",
+      "\\(\\displaystyle 28.57\\%\\)",
+      "\\(\\displaystyle 45\\%\\)",
+      "\\(\\displaystyle 140\\%\\)"
     ],
     "answer": 1,
-    "explain": "Change is measured against the original: (136)/(340)*100=40%."
+    "explain": "Change is measured against the original: \\(\\frac{136}{340}\\times100=40\\%\\)."
   },
   {
     "sourceId": "module2-68",
@@ -1268,14 +1268,14 @@
     "type": "multiple-choice",
     "text": "The number of employees at a firm fell from 120 to 84. What was the percent decrease?",
     "options": [
-      "30%",
-      "70%",
-      "42.86%",
-      "35%",
-      "25%"
+      "\\(\\displaystyle 30\\%\\)",
+      "\\(\\displaystyle 70\\%\\)",
+      "\\(\\displaystyle 42.86\\%\\)",
+      "\\(\\displaystyle 35\\%\\)",
+      "\\(\\displaystyle 25\\%\\)"
     ],
     "answer": 0,
-    "explain": "(36)/(120)*100=30% (base = old value)."
+    "explain": "\\(\\frac{36}{120}\\times100=30\\%\\) (base = old value)."
   },
   {
     "sourceId": "module2-69",
@@ -1285,16 +1285,16 @@
     "section": "math",
     "topic": "Percent change, forwards and backwards",
     "type": "multiple-choice",
-    "text": "After a 10% discount, a jacket costs $270. What was the price before the discount?",
+    "text": "After a 10% discount, a jacket costs \\$270. What was the price before the discount?",
     "options": [
-      "$297",
-      "$540",
-      "$245.45",
-      "$300",
-      "$280"
+      "\\(\\displaystyle \\$297\\)",
+      "\\(\\displaystyle \\$540\\)",
+      "\\(\\displaystyle \\$245.45\\)",
+      "\\(\\displaystyle \\$300\\)",
+      "\\(\\displaystyle \\$280\\)"
     ],
     "answer": 3,
-    "explain": "Divide by the multiplier: 270/0.9=300 (do not add 10% back)."
+    "explain": "Divide by the multiplier: \\(270\\div0.9=300\\) (do not add 10% back)."
   },
   {
     "sourceId": "module2-70",
@@ -1306,14 +1306,14 @@
     "type": "multiple-choice",
     "text": "A number is increased by 20% and the result is 240. What was the original number?",
     "options": [
-      "180",
-      "220",
-      "260",
-      "200",
-      "192"
+      "\\(\\displaystyle 180\\)",
+      "\\(\\displaystyle 220\\)",
+      "\\(\\displaystyle 260\\)",
+      "\\(\\displaystyle 200\\)",
+      "\\(\\displaystyle 192\\)"
     ],
     "answer": 3,
-    "explain": "old=(240)/(1.2)=200."
+    "explain": "\\(\\text{old}=\\frac{240}{1.2}=200\\)."
   },
   {
     "sourceId": "module2-71",
@@ -1323,7 +1323,7 @@
     "section": "math",
     "topic": "Percent change, forwards and backwards",
     "type": "quantitative-comparison",
-    "text": "A town's population grew from 160 to 211.\nQuantity A: The percent increase in the population\nQuantity B: 32%",
+    "text": "A town's population grew from 160 to 211.\nQuantity A: The percent increase in the population\nQuantity B: \\(32\\%\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -1331,7 +1331,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 1,
-    "explain": "Percent increase =(51)/(160)*100about31.88%, compared with 32: answer B."
+    "explain": "Percent increase \\(=\\frac{51}{160}\\times100\\approx31.88\\%\\), compared with 32: answer B."
   },
   {
     "sourceId": "module2-72",
@@ -1343,14 +1343,14 @@
     "type": "multiple-choice",
     "text": "A price is cut by 75%. By what percent must the new price be increased to return to the original price?",
     "options": [
-      "300%",
-      "25%",
-      "37.5%",
-      "310%",
-      "75%"
+      "\\(\\displaystyle 300\\%\\)",
+      "\\(\\displaystyle 25\\%\\)",
+      "\\(\\displaystyle 37.5\\%\\)",
+      "\\(\\displaystyle 310\\%\\)",
+      "\\(\\displaystyle 75\\%\\)"
     ],
     "answer": 0,
-    "explain": "New price =0.25 of the original; need (1)/(0.25)-1=3, i.e. 300% increase."
+    "explain": "New price \\(=0.25\\) of the original; need \\(\\frac{1}{0.25}-1=3\\), i.e. \\(300\\%\\) increase."
   },
   {
     "sourceId": "module2-73",
@@ -1360,16 +1360,16 @@
     "section": "math",
     "topic": "Percent change, forwards and backwards",
     "type": "multiple-choice",
-    "text": "Sales at a store rose from $140 million last year to $168 million this year. What was the percent increase in sales?",
+    "text": "Sales at a store rose from \\$140 million last year to \\$168 million this year. What was the percent increase in sales?",
     "options": [
-      "15%",
-      "20%",
-      "25%",
-      "16.67%",
-      "120%"
+      "\\(\\displaystyle 15\\%\\)",
+      "\\(\\displaystyle 20\\%\\)",
+      "\\(\\displaystyle 25\\%\\)",
+      "\\(\\displaystyle 16.67\\%\\)",
+      "\\(\\displaystyle 120\\%\\)"
     ],
     "answer": 1,
-    "explain": "Change is measured against the original: (28)/(140)*100=20%."
+    "explain": "Change is measured against the original: \\(\\frac{28}{140}\\times100=20\\%\\)."
   },
   {
     "sourceId": "module2-74",
@@ -1381,14 +1381,14 @@
     "type": "multiple-choice",
     "text": "The number of employees at a firm fell from 80 to 32. What was the percent decrease?",
     "options": [
-      "65%",
-      "40%",
-      "55%",
-      "60%",
-      "150%"
+      "\\(\\displaystyle 65\\%\\)",
+      "\\(\\displaystyle 40\\%\\)",
+      "\\(\\displaystyle 55\\%\\)",
+      "\\(\\displaystyle 60\\%\\)",
+      "\\(\\displaystyle 150\\%\\)"
     ],
     "answer": 3,
-    "explain": "(48)/(80)*100=60% (base = old value)."
+    "explain": "\\(\\frac{48}{80}\\times100=60\\%\\) (base = old value)."
   },
   {
     "sourceId": "module2-75",
@@ -1398,16 +1398,16 @@
     "section": "math",
     "topic": "Percent of, more than, less than",
     "type": "multiple-choice",
-    "text": "If b is 150% more than a, then a is what percent less than b?",
+    "text": "If \\(b\\) is 150% more than \\(a\\), then \\(a\\) is what percent less than \\(b\\)?",
     "options": [
-      "100%",
-      "75%",
-      "70%",
-      "60%",
-      "150%"
+      "\\(\\displaystyle 100\\%\\)",
+      "\\(\\displaystyle 75\\%\\)",
+      "\\(\\displaystyle 70\\%\\)",
+      "\\(\\displaystyle 60\\%\\)",
+      "\\(\\displaystyle 150\\%\\)"
     ],
     "answer": 3,
-    "explain": "Let a=100, b=250; a is 150 less than b, so (150)/(250)*100=60%."
+    "explain": "Let \\(a=100\\), \\(b=250\\); \\(a\\) is 150 less than \\(b\\), so \\(\\frac{150}{250}\\times100=60\\%\\)."
   },
   {
     "sourceId": "module2-76",
@@ -1417,16 +1417,16 @@
     "section": "math",
     "topic": "Percent of, more than, less than",
     "type": "multiple-choice",
-    "text": "If p is 20% of q (with q!=0), then q is what percent of p?",
+    "text": "If \\(p\\) is 20% of \\(q\\) (with \\(q\\neq0\\)), then \\(q\\) is what percent of \\(p\\)?",
     "options": [
-      "80%",
-      "20%",
-      "450%",
-      "500%",
-      "10%"
+      "\\(\\displaystyle 80\\%\\)",
+      "\\(\\displaystyle 20\\%\\)",
+      "\\(\\displaystyle 450\\%\\)",
+      "\\(\\displaystyle 500\\%\\)",
+      "\\(\\displaystyle 10\\%\\)"
     ],
     "answer": 3,
-    "explain": "q=(100)/(20)p, so q is 500% of p."
+    "explain": "\\(q=\\frac{100}{20}p\\), so \\(q\\) is \\(500\\%\\) of \\(p\\)."
   },
   {
     "sourceId": "module2-77",
@@ -1436,7 +1436,7 @@
     "section": "math",
     "topic": "Percent of, more than, less than",
     "type": "quantitative-comparison",
-    "text": "The acreage of Elm Park, a district in Dale County, is equal to 50 percent of the acreage of the region that is in Dale County but not in Elm Park.\nQuantity A: The acreage of Elm Park as a percent of the entire acreage of Dale County\nQuantity B: 32%",
+    "text": "The acreage of Elm Park, a district in Dale County, is equal to 50 percent of the acreage of the region that is in Dale County but not in Elm Park.\nQuantity A: The acreage of Elm Park as a percent of the entire acreage of Dale County\nQuantity B: \\(32\\%\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -1444,7 +1444,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 0,
-    "explain": "Let the rest be 100; Elm Park is 50 and the whole is 150: (50)/(150)about33.33% versus 32, so A."
+    "explain": "Let the rest be \\(100\\); Elm Park is \\(50\\) and the whole is \\(150\\): \\(\\frac{50}{150}\\approx33.33\\%\\) versus 32, so A."
   },
   {
     "sourceId": "module2-78",
@@ -1454,16 +1454,16 @@
     "section": "math",
     "topic": "Percent of, more than, less than",
     "type": "multiple-choice",
-    "text": "If x is 50 percent more than y, and z is 30 percent less than x, then z is what percent of y?",
+    "text": "If \\(x\\) is 50 percent more than \\(y\\), and \\(z\\) is 30 percent less than \\(x\\), then \\(z\\) is what percent of \\(y\\)?",
     "options": [
-      "105%",
-      "100%",
-      "120%",
-      "70%",
-      "150%"
+      "\\(\\displaystyle 105\\%\\)",
+      "\\(\\displaystyle 100\\%\\)",
+      "\\(\\displaystyle 120\\%\\)",
+      "\\(\\displaystyle 70\\%\\)",
+      "\\(\\displaystyle 150\\%\\)"
     ],
     "answer": 0,
-    "explain": "z=1.5*0.7 y=1.05 y, so z is 105% of y."
+    "explain": "\\(z=1.5\\times0.7\\,y=1.05\\,y\\), so \\(z\\) is \\(105\\%\\) of \\(y\\)."
   },
   {
     "sourceId": "module2-79",
@@ -1475,14 +1475,14 @@
     "type": "multiple-choice",
     "text": "A number increased by 25% equals 150. What is 10% less than the original number?",
     "options": [
-      "120",
-      "118.8",
-      "140",
-      "108",
-      "135"
+      "\\(\\displaystyle 120\\)",
+      "\\(\\displaystyle 118.8\\)",
+      "\\(\\displaystyle 140\\)",
+      "\\(\\displaystyle 108\\)",
+      "\\(\\displaystyle 135\\)"
     ],
     "answer": 3,
-    "explain": "Original =(150)/(1.25)=120; 10% less gives 120*0.9=108."
+    "explain": "Original \\(=\\frac{150}{1.25}=120\\); 10% less gives \\(120\\times0.9=108\\)."
   },
   {
     "sourceId": "module2-80",
@@ -1494,14 +1494,14 @@
     "type": "multiple-choice",
     "text": "A sales-tax rate fell from 8% to 4%. By what percent did the tax rate fall?",
     "options": [
-      "55%",
-      "45%",
-      "50%",
-      "100%",
-      "4%"
+      "\\(\\displaystyle 55\\%\\)",
+      "\\(\\displaystyle 45\\%\\)",
+      "\\(\\displaystyle 50\\%\\)",
+      "\\(\\displaystyle 100\\%\\)",
+      "\\(\\displaystyle 4\\%\\)"
     ],
     "answer": 2,
-    "explain": "The rate fell 4 percentage points; as a percent of the old rate: (4)/(8)*100=50%."
+    "explain": "The rate fell \\(4\\) percentage points; as a percent of the old rate: \\(\\frac{4}{8}\\times100=50\\%\\)."
   },
   {
     "sourceId": "module2-81",
@@ -1511,16 +1511,16 @@
     "section": "math",
     "topic": "Percent of, more than, less than",
     "type": "multiple-choice",
-    "text": "If b is 60% less than a, then a is what percent more than b?",
+    "text": "If \\(b\\) is 60% less than \\(a\\), then \\(a\\) is what percent more than \\(b\\)?",
     "options": [
-      "30%",
-      "60%",
-      "150%",
-      "40%",
-      "140%"
+      "\\(\\displaystyle 30\\%\\)",
+      "\\(\\displaystyle 60\\%\\)",
+      "\\(\\displaystyle 150\\%\\)",
+      "\\(\\displaystyle 40\\%\\)",
+      "\\(\\displaystyle 140\\%\\)"
     ],
     "answer": 2,
-    "explain": "Let a=100, b=40; a is 60 more than b, so (60)/(40)*100=150%."
+    "explain": "Let \\(a=100\\), \\(b=40\\); \\(a\\) is 60 more than \\(b\\), so \\(\\frac{60}{40}\\times100=150\\%\\)."
   },
   {
     "sourceId": "module2-82",
@@ -1530,16 +1530,16 @@
     "section": "math",
     "topic": "Percent of, more than, less than",
     "type": "multiple-choice",
-    "text": "If p is 25% of q (with q!=0), then q is what percent of p?",
+    "text": "If \\(p\\) is 25% of \\(q\\) (with \\(q\\neq0\\)), then \\(q\\) is what percent of \\(p\\)?",
     "options": [
-      "12.5%",
-      "400%",
-      "75%",
-      "25%",
-      "350%"
+      "\\(\\displaystyle 12.5\\%\\)",
+      "\\(\\displaystyle 400\\%\\)",
+      "\\(\\displaystyle 75\\%\\)",
+      "\\(\\displaystyle 25\\%\\)",
+      "\\(\\displaystyle 350\\%\\)"
     ],
     "answer": 1,
-    "explain": "q=(100)/(25)p, so q is 400% of p."
+    "explain": "\\(q=\\frac{100}{25}p\\), so \\(q\\) is \\(400\\%\\) of \\(p\\)."
   },
   {
     "sourceId": "module2-83",
@@ -1549,7 +1549,7 @@
     "section": "math",
     "topic": "Percent of, more than, less than",
     "type": "quantitative-comparison",
-    "text": "The acreage of Hopetown, a town in Lewis County, is equal to 40 percent of the acreage of the region that is in Lewis County but not in Hopetown.\nQuantity A: The acreage of Hopetown as a percent of the entire acreage of Lewis County\nQuantity B: 27%",
+    "text": "The acreage of Hopetown, a town in Lewis County, is equal to 40 percent of the acreage of the region that is in Lewis County but not in Hopetown.\nQuantity A: The acreage of Hopetown as a percent of the entire acreage of Lewis County\nQuantity B: \\(27\\%\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -1557,7 +1557,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 0,
-    "explain": "Let the rest be 100; Hopetown is 40 and the whole is 140: (40)/(140)about28.57% versus 27, so A."
+    "explain": "Let the rest be \\(100\\); Hopetown is \\(40\\) and the whole is \\(140\\): \\(\\frac{40}{140}\\approx28.57\\%\\) versus 27, so A."
   },
   {
     "sourceId": "module2-84",
@@ -1567,16 +1567,16 @@
     "section": "math",
     "topic": "Percent of, more than, less than",
     "type": "multiple-choice",
-    "text": "If x is 50 percent more than y, and z is 20 percent less than x, then z is what percent of y?",
+    "text": "If \\(x\\) is 50 percent more than \\(y\\), and \\(z\\) is 20 percent less than \\(x\\), then \\(z\\) is what percent of \\(y\\)?",
     "options": [
-      "130%",
-      "150%",
-      "120%",
-      "80%",
-      "100%"
+      "\\(\\displaystyle 130\\%\\)",
+      "\\(\\displaystyle 150\\%\\)",
+      "\\(\\displaystyle 120\\%\\)",
+      "\\(\\displaystyle 80\\%\\)",
+      "\\(\\displaystyle 100\\%\\)"
     ],
     "answer": 2,
-    "explain": "z=1.5*0.8 y=1.2 y, so z is 120% of y."
+    "explain": "\\(z=1.5\\times0.8\\,y=1.2\\,y\\), so \\(z\\) is \\(120\\%\\) of \\(y\\)."
   },
   {
     "sourceId": "module2-85",
@@ -1588,14 +1588,14 @@
     "type": "multiple-choice",
     "text": "A number increased by 50% equals 540. What is 40% less than the original number?",
     "options": [
-      "329",
-      "360",
-      "324",
-      "216",
-      "500"
+      "\\(\\displaystyle 329\\)",
+      "\\(\\displaystyle 360\\)",
+      "\\(\\displaystyle 324\\)",
+      "\\(\\displaystyle 216\\)",
+      "\\(\\displaystyle 500\\)"
     ],
     "answer": 3,
-    "explain": "Original =(540)/(1.5)=360; 40% less gives 360*0.6=216."
+    "explain": "Original \\(=\\frac{540}{1.5}=360\\); 40% less gives \\(360\\times0.6=216\\)."
   },
   {
     "sourceId": "module2-86",
@@ -1607,14 +1607,14 @@
     "type": "multiple-choice",
     "text": "A sales-tax rate fell from 40% to 4%. By what percent did the tax rate fall?",
     "options": [
-      "90%",
-      "36%",
-      "10%",
-      "95%",
-      "900%"
+      "\\(\\displaystyle 90\\%\\)",
+      "\\(\\displaystyle 36\\%\\)",
+      "\\(\\displaystyle 10\\%\\)",
+      "\\(\\displaystyle 95\\%\\)",
+      "\\(\\displaystyle 900\\%\\)"
     ],
     "answer": 0,
-    "explain": "The rate fell 36 percentage points; as a percent of the old rate: (36)/(40)*100=90%."
+    "explain": "The rate fell \\(36\\) percentage points; as a percent of the old rate: \\(\\frac{36}{40}\\times100=90\\%\\)."
   },
   {
     "sourceId": "module2-87",
@@ -1624,16 +1624,16 @@
     "section": "math",
     "topic": "Percent of, more than, less than",
     "type": "multiple-choice",
-    "text": "If b is 400% more than a, then a is what percent less than b?",
+    "text": "If \\(b\\) is 400% more than \\(a\\), then \\(a\\) is what percent less than \\(b\\)?",
     "options": [
-      "350%",
-      "80%",
-      "90%",
-      "400%",
-      "200%"
+      "\\(\\displaystyle 350\\%\\)",
+      "\\(\\displaystyle 80\\%\\)",
+      "\\(\\displaystyle 90\\%\\)",
+      "\\(\\displaystyle 400\\%\\)",
+      "\\(\\displaystyle 200\\%\\)"
     ],
     "answer": 1,
-    "explain": "Let a=100, b=500; a is 400 less than b, so (400)/(500)*100=80%."
+    "explain": "Let \\(a=100\\), \\(b=500\\); \\(a\\) is 400 less than \\(b\\), so \\(\\frac{400}{500}\\times100=80\\%\\)."
   },
   {
     "sourceId": "module2-88",
@@ -1643,16 +1643,16 @@
     "section": "math",
     "topic": "Percent of, more than, less than",
     "type": "multiple-choice",
-    "text": "If p is 40% of q (with q!=0), then q is what percent of p?",
+    "text": "If \\(p\\) is 40% of \\(q\\) (with \\(q\\neq0\\)), then \\(q\\) is what percent of \\(p\\)?",
     "options": [
-      "200%",
-      "20%",
-      "60%",
-      "40%",
-      "250%"
+      "\\(\\displaystyle 200\\%\\)",
+      "\\(\\displaystyle 20\\%\\)",
+      "\\(\\displaystyle 60\\%\\)",
+      "\\(\\displaystyle 40\\%\\)",
+      "\\(\\displaystyle 250\\%\\)"
     ],
     "answer": 4,
-    "explain": "q=(100)/(40)p, so q is 250% of p."
+    "explain": "\\(q=\\frac{100}{40}p\\), so \\(q\\) is \\(250\\%\\) of \\(p\\)."
   },
   {
     "sourceId": "module2-89",
@@ -1664,14 +1664,14 @@
     "type": "multiple-choice",
     "text": "A price rises by 40% and then by a further 25%. What is the overall percent increase?",
     "options": [
-      "1000%",
-      "80%",
-      "75%",
-      "60%",
-      "65%"
+      "\\(\\displaystyle 1000\\%\\)",
+      "\\(\\displaystyle 80\\%\\)",
+      "\\(\\displaystyle 75\\%\\)",
+      "\\(\\displaystyle 60\\%\\)",
+      "\\(\\displaystyle 65\\%\\)"
     ],
     "answer": 2,
-    "explain": "1.4*1.25=1.75, an increase of 75%."
+    "explain": "\\(1.4\\times1.25=1.75\\), an increase of \\(75\\%\\)."
   },
   {
     "sourceId": "module2-90",
@@ -1683,14 +1683,14 @@
     "type": "multiple-choice",
     "text": "A store gives a 30% discount and then takes a further 50% off the reduced price. What single discount is equivalent?",
     "options": [
-      "80%",
-      "70%",
-      "65%",
-      "150%",
-      "60%"
+      "\\(\\displaystyle 80\\%\\)",
+      "\\(\\displaystyle 70\\%\\)",
+      "\\(\\displaystyle 65\\%\\)",
+      "\\(\\displaystyle 150\\%\\)",
+      "\\(\\displaystyle 60\\%\\)"
     ],
     "answer": 2,
-    "explain": "0.7*0.5=0.35, i.e. a discount of 65%."
+    "explain": "\\(0.7\\times0.5=0.35\\), i.e. a discount of \\(65\\%\\)."
   },
   {
     "sourceId": "module2-91",
@@ -1702,14 +1702,14 @@
     "type": "multiple-choice",
     "text": "A quantity is increased by 10% and the result is then decreased by 20%. What is the net percent change?",
     "options": [
-      "12% decrease",
-      "17% decrease",
-      "30% decrease",
-      "9% decrease",
-      "11% decrease"
+      "\\(\\displaystyle 12\\%\\text{ decrease}\\)",
+      "\\(\\displaystyle 17\\%\\text{ decrease}\\)",
+      "\\(\\displaystyle 30\\%\\text{ decrease}\\)",
+      "\\(\\displaystyle 9\\%\\text{ decrease}\\)",
+      "\\(\\displaystyle 11\\%\\text{ decrease}\\)"
     ],
     "answer": 0,
-    "explain": "1.1*0.8=0.88: a net decrease of 12%."
+    "explain": "\\(1.1\\times0.8=0.88\\): a net decrease of \\(12\\%\\)."
   },
   {
     "sourceId": "module2-92",
@@ -1719,7 +1719,7 @@
     "section": "math",
     "topic": "Successive percentage changes",
     "type": "quantitative-comparison",
-    "text": "Today a machine is worth 25 percent less than it was worth a year ago, and a year ago it was worth 40 percent less than it was worth two years ago. Today it is worth x percent less than it was worth two years ago.\nQuantity A: x\nQuantity B: 56",
+    "text": "Today a machine is worth 25 percent less than it was worth a year ago, and a year ago it was worth 40 percent less than it was worth two years ago. Today it is worth \\(x\\) percent less than it was worth two years ago.\nQuantity A: \\(x\\)\nQuantity B: \\(56\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -1727,7 +1727,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 1,
-    "explain": "Set the old value to 100: 100 to 60 to 45, so x=55. Compare with 56: answer B."
+    "explain": "Set the old value to \\(100\\): \\(100\\to60\\to45\\), so \\(x=55\\). Compare with 56: answer B."
   },
   {
     "sourceId": "module2-93",
@@ -1739,14 +1739,14 @@
     "type": "multiple-choice",
     "text": "A salary rises by 10% each year for 3 consecutive years. What is the total percent increase over this period?",
     "options": [
-      "33.1%",
-      "40.1%",
-      "24%",
-      "27%",
-      "30%"
+      "\\(\\displaystyle 33.1\\%\\)",
+      "\\(\\displaystyle 40.1\\%\\)",
+      "\\(\\displaystyle 24\\%\\)",
+      "\\(\\displaystyle 27\\%\\)",
+      "\\(\\displaystyle 30\\%\\)"
     ],
     "answer": 0,
-    "explain": "(1.1)^3=1.331, a total increase of 33.1%."
+    "explain": "\\((1.1)^{3}=1.331\\), a total increase of \\(33.1\\%\\)."
   },
   {
     "sourceId": "module2-94",
@@ -1756,16 +1756,16 @@
     "section": "math",
     "topic": "Successive percentage changes",
     "type": "multiple-choice",
-    "text": "A stock is worth $8,000. It gains 50% and then loses 10% of its new value. What is it worth afterwards?",
+    "text": "A stock is worth \\$8,000. It gains 50% and then loses 10% of its new value. What is it worth afterwards?",
     "options": [
-      "$11,200",
-      "$10,900",
-      "$10,800",
-      "$8,000",
-      "$12,000"
+      "\\(\\displaystyle \\$11{,}200\\)",
+      "\\(\\displaystyle \\$10{,}900\\)",
+      "\\(\\displaystyle \\$10{,}800\\)",
+      "\\(\\displaystyle \\$8{,}000\\)",
+      "\\(\\displaystyle \\$12{,}000\\)"
     ],
     "answer": 2,
-    "explain": "8000*1.5*0.9=$10,800."
+    "explain": "\\(8000\\times1.5\\times0.9=\\$10,800\\)."
   },
   {
     "sourceId": "module2-95",
@@ -1777,14 +1777,14 @@
     "type": "multiple-choice",
     "text": "A price rises by 40% and then by a further 10%. What is the overall percent increase?",
     "options": [
-      "54%",
-      "400%",
-      "45%",
-      "59%",
-      "50%"
+      "\\(\\displaystyle 54\\%\\)",
+      "\\(\\displaystyle 400\\%\\)",
+      "\\(\\displaystyle 45\\%\\)",
+      "\\(\\displaystyle 59\\%\\)",
+      "\\(\\displaystyle 50\\%\\)"
     ],
     "answer": 0,
-    "explain": "1.4*1.1=1.54, an increase of 54%."
+    "explain": "\\(1.4\\times1.1=1.54\\), an increase of \\(54\\%\\)."
   },
   {
     "sourceId": "module2-96",
@@ -1796,14 +1796,14 @@
     "type": "multiple-choice",
     "text": "A store gives a 10% discount and then takes a further 20% off the reduced price. What single discount is equivalent?",
     "options": [
-      "23%",
-      "30%",
-      "33%",
-      "28%",
-      "20%"
+      "\\(\\displaystyle 23\\%\\)",
+      "\\(\\displaystyle 30\\%\\)",
+      "\\(\\displaystyle 33\\%\\)",
+      "\\(\\displaystyle 28\\%\\)",
+      "\\(\\displaystyle 20\\%\\)"
     ],
     "answer": 3,
-    "explain": "0.9*0.8=0.72, i.e. a discount of 28%."
+    "explain": "\\(0.9\\times0.8=0.72\\), i.e. a discount of \\(28\\%\\)."
   },
   {
     "sourceId": "module2-97",
@@ -1815,14 +1815,14 @@
     "type": "multiple-choice",
     "text": "A quantity is increased by 25% and the result is then decreased by 40%. What is the net percent change?",
     "options": [
-      "25% decrease",
-      "65% decrease",
-      "16% decrease",
-      "30% decrease",
-      "15.5% decrease"
+      "\\(\\displaystyle 25\\%\\text{ decrease}\\)",
+      "\\(\\displaystyle 65\\%\\text{ decrease}\\)",
+      "\\(\\displaystyle 16\\%\\text{ decrease}\\)",
+      "\\(\\displaystyle 30\\%\\text{ decrease}\\)",
+      "\\(\\displaystyle 15.5\\%\\text{ decrease}\\)"
     ],
     "answer": 0,
-    "explain": "1.25*0.6=0.75: a net decrease of 25%."
+    "explain": "\\(1.25\\times0.6=0.75\\): a net decrease of \\(25\\%\\)."
   },
   {
     "sourceId": "module2-98",
@@ -1832,7 +1832,7 @@
     "section": "math",
     "topic": "Successive percentage changes",
     "type": "quantitative-comparison",
-    "text": "Today a machine is worth 40 percent less than it was worth a year ago, and a year ago it was worth 50 percent less than it was worth two years ago. Today it is worth x percent less than it was worth two years ago.\nQuantity A: x\nQuantity B: 69",
+    "text": "Today a machine is worth 40 percent less than it was worth a year ago, and a year ago it was worth 50 percent less than it was worth two years ago. Today it is worth \\(x\\) percent less than it was worth two years ago.\nQuantity A: \\(x\\)\nQuantity B: \\(69\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -1840,7 +1840,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 0,
-    "explain": "Set the old value to 100: 100 to 50 to 30, so x=70. Compare with 69: answer A."
+    "explain": "Set the old value to \\(100\\): \\(100\\to50\\to30\\), so \\(x=70\\). Compare with 69: answer A."
   },
   {
     "sourceId": "module2-99",
@@ -1852,14 +1852,14 @@
     "type": "multiple-choice",
     "text": "A salary rises by 20% each year for 3 consecutive years. What is the total percent increase over this period?",
     "options": [
-      "79.8%",
-      "57%",
-      "60%",
-      "39%",
-      "72.8%"
+      "\\(\\displaystyle 79.8\\%\\)",
+      "\\(\\displaystyle 57\\%\\)",
+      "\\(\\displaystyle 60\\%\\)",
+      "\\(\\displaystyle 39\\%\\)",
+      "\\(\\displaystyle 72.8\\%\\)"
     ],
     "answer": 4,
-    "explain": "(1.2)^3=1.728, a total increase of 72.8%."
+    "explain": "\\((1.2)^{3}=1.728\\), a total increase of \\(72.8\\%\\)."
   },
   {
     "sourceId": "module2-100",
@@ -1869,16 +1869,16 @@
     "section": "math",
     "topic": "Successive percentage changes",
     "type": "multiple-choice",
-    "text": "A stock is worth $8,000. It gains 20% and then loses 50% of its new value. What is it worth afterwards?",
+    "text": "A stock is worth \\$8,000. It gains 20% and then loses 50% of its new value. What is it worth afterwards?",
     "options": [
-      "$4,900",
-      "$5,600",
-      "$9,600",
-      "$4,800",
-      "$8,000"
+      "\\(\\displaystyle \\$4{,}900\\)",
+      "\\(\\displaystyle \\$5{,}600\\)",
+      "\\(\\displaystyle \\$9{,}600\\)",
+      "\\(\\displaystyle \\$4{,}800\\)",
+      "\\(\\displaystyle \\$8{,}000\\)"
     ],
     "answer": 3,
-    "explain": "8000*1.2*0.5=$4,800."
+    "explain": "\\(8000\\times1.2\\times0.5=\\$4,800\\)."
   },
   {
     "sourceId": "module2-101",
@@ -1890,14 +1890,14 @@
     "type": "multiple-choice",
     "text": "A price rises by 10% and then by a further 30%. What is the overall percent increase?",
     "options": [
-      "43%",
-      "300%",
-      "40%",
-      "35%",
-      "48%"
+      "\\(\\displaystyle 43\\%\\)",
+      "\\(\\displaystyle 300\\%\\)",
+      "\\(\\displaystyle 40\\%\\)",
+      "\\(\\displaystyle 35\\%\\)",
+      "\\(\\displaystyle 48\\%\\)"
     ],
     "answer": 0,
-    "explain": "1.1*1.3=1.43, an increase of 43%."
+    "explain": "\\(1.1\\times1.3=1.43\\), an increase of \\(43\\%\\)."
   },
   {
     "sourceId": "module2-102",
@@ -1909,14 +1909,14 @@
     "type": "multiple-choice",
     "text": "A store gives a 20% discount and then takes a further 50% off the reduced price. What single discount is equivalent?",
     "options": [
-      "55%",
-      "70%",
-      "65%",
-      "100%",
-      "60%"
+      "\\(\\displaystyle 55\\%\\)",
+      "\\(\\displaystyle 70\\%\\)",
+      "\\(\\displaystyle 65\\%\\)",
+      "\\(\\displaystyle 100\\%\\)",
+      "\\(\\displaystyle 60\\%\\)"
     ],
     "answer": 4,
-    "explain": "0.8*0.5=0.4, i.e. a discount of 60%."
+    "explain": "\\(0.8\\times0.5=0.4\\), i.e. a discount of \\(60\\%\\)."
   },
   {
     "sourceId": "module2-103",
@@ -1924,18 +1924,18 @@
     "moduleNumber": 103,
     "day": 0,
     "section": "math",
-    "topic": "Up x percent, then down x percent",
+    "topic": "Up \\(x\\) percent, then down \\(x\\) percent",
     "type": "multiple-choice",
     "text": "The price of an item is raised by 40% and then lowered by 40%. Compared with the original price, the final price is",
     "options": [
-      "40% decrease",
-      "no change",
-      "32% decrease",
-      "16% decrease",
-      "20% decrease"
+      "\\(\\displaystyle 40\\%\\text{ decrease}\\)",
+      "\\(\\displaystyle \\text{no change}\\)",
+      "\\(\\displaystyle 32\\%\\text{ decrease}\\)",
+      "\\(\\displaystyle 16\\%\\text{ decrease}\\)",
+      "\\(\\displaystyle 20\\%\\text{ decrease}\\)"
     ],
     "answer": 3,
-    "explain": "(1+0.4)(1-0.4)=1-0.16: a 16% decrease; it is never a wash."
+    "explain": "\\((1+0.4)(1-0.4)=1-0.16\\): a \\(16\\%\\) decrease; it is never a wash."
   },
   {
     "sourceId": "module2-104",
@@ -1943,18 +1943,18 @@
     "moduleNumber": 104,
     "day": 0,
     "section": "math",
-    "topic": "Up x percent, then down x percent",
+    "topic": "Up \\(x\\) percent, then down \\(x\\) percent",
     "type": "multiple-choice",
-    "text": "A store's sales were $2,000 in 2006. They increased by 10% in 2007 and decreased by 10% in 2008. What were the sales in 2008?",
+    "text": "A store's sales were \\$2,000 in 2006. They increased by 10% in 2007 and decreased by 10% in 2008. What were the sales in 2008?",
     "options": [
-      "$2,080",
-      "$2,200",
-      "$2,000",
-      "$1,980",
-      "$1,800"
+      "\\(\\displaystyle \\$2{,}080\\)",
+      "\\(\\displaystyle \\$2{,}200\\)",
+      "\\(\\displaystyle \\$2{,}000\\)",
+      "\\(\\displaystyle \\$1{,}980\\)",
+      "\\(\\displaystyle \\$1{,}800\\)"
     ],
     "answer": 3,
-    "explain": "2000*1.1*0.9=2000*0.99=$1,980."
+    "explain": "\\(2000\\times1.1\\times0.9=2000\\times0.99=\\$1,980\\)."
   },
   {
     "sourceId": "module2-105",
@@ -1962,9 +1962,9 @@
     "moduleNumber": 105,
     "day": 0,
     "section": "math",
-    "topic": "Up x percent, then down x percent",
+    "topic": "Up \\(x\\) percent, then down \\(x\\) percent",
     "type": "quantitative-comparison",
-    "text": "A value is increased by 40% and then decreased by 40%.\nQuantity A: The net percent decrease\nQuantity B: 5%",
+    "text": "A value is increased by 40% and then decreased by 40%.\nQuantity A: The net percent decrease\nQuantity B: \\(5\\%\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -1972,7 +1972,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 0,
-    "explain": "Net decrease =(40^2)/(100)=16% versus 5%: answer A."
+    "explain": "Net decrease \\(=\\frac{40^2}{100}=16\\%\\) versus \\(5\\%\\): answer A."
   },
   {
     "sourceId": "module2-106",
@@ -1980,18 +1980,18 @@
     "moduleNumber": 106,
     "day": 0,
     "section": "math",
-    "topic": "Up x percent, then down x percent",
+    "topic": "Up \\(x\\) percent, then down \\(x\\) percent",
     "type": "multiple-choice",
-    "text": "An item's price was increased by 20% and then decreased by 20%, leaving a final price of $1,152. What was the original price?",
+    "text": "An item's price was increased by 20% and then decreased by 20%, leaving a final price of \\$1,152. What was the original price?",
     "options": [
-      "$1,382.40",
-      "$1,132",
-      "$1,200",
-      "$1,172",
-      "$1,198.08"
+      "\\(\\displaystyle \\$1{,}382.40\\)",
+      "\\(\\displaystyle \\$1{,}132\\)",
+      "\\(\\displaystyle \\$1{,}200\\)",
+      "\\(\\displaystyle \\$1{,}172\\)",
+      "\\(\\displaystyle \\$1{,}198.08\\)"
     ],
     "answer": 2,
-    "explain": "Multiplier =1-(20^2)/(10000)=0.96, so original =$1,152/0.96=$1,200."
+    "explain": "Multiplier \\(=1-\\frac{20^2}{10000}=0.96\\), so original \\(=\\$1,152\\div0.96=\\$1,200\\)."
   },
   {
     "sourceId": "module2-107",
@@ -1999,18 +1999,18 @@
     "moduleNumber": 107,
     "day": 0,
     "section": "math",
-    "topic": "Up x percent, then down x percent",
+    "topic": "Up \\(x\\) percent, then down \\(x\\) percent",
     "type": "multiple-choice",
     "text": "A stock falls 20% on Monday and then rises 20% on Tuesday. The Tuesday closing price is what percent of the price before Monday?",
     "options": [
-      "96%",
-      "92%",
-      "104%",
-      "100%",
-      "80%"
+      "\\(\\displaystyle 96\\%\\)",
+      "\\(\\displaystyle 92\\%\\)",
+      "\\(\\displaystyle 104\\%\\)",
+      "\\(\\displaystyle 100\\%\\)",
+      "\\(\\displaystyle 80\\%\\)"
     ],
     "answer": 0,
-    "explain": "0.8*1.2=0.96, i.e. 96% of the original."
+    "explain": "\\(0.8\\times1.2=0.96\\), i.e. \\(96\\%\\) of the original."
   },
   {
     "sourceId": "module2-108",
@@ -2018,18 +2018,18 @@
     "moduleNumber": 108,
     "day": 0,
     "section": "math",
-    "topic": "Up x percent, then down x percent",
+    "topic": "Up \\(x\\) percent, then down \\(x\\) percent",
     "type": "multiple-choice",
     "text": "A value is increased by 25% and then decreased by some percent, ending at 100% of its original value. What was the percent decrease?",
     "options": [
-      "10%",
-      "20%",
-      "80%",
-      "22%",
-      "25%"
+      "\\(\\displaystyle 10\\%\\)",
+      "\\(\\displaystyle 20\\%\\)",
+      "\\(\\displaystyle 80\\%\\)",
+      "\\(\\displaystyle 22\\%\\)",
+      "\\(\\displaystyle 25\\%\\)"
     ],
     "answer": 1,
-    "explain": "1.25* m=1 m=0.8, so the decrease was 20%."
+    "explain": "\\(1.25\\times m=1\\Rightarrow m=0.8\\), so the decrease was \\(20\\%\\)."
   },
   {
     "sourceId": "module2-109",
@@ -2037,18 +2037,18 @@
     "moduleNumber": 109,
     "day": 0,
     "section": "math",
-    "topic": "Up x percent, then down x percent",
+    "topic": "Up \\(x\\) percent, then down \\(x\\) percent",
     "type": "multiple-choice",
     "text": "The price of an item is raised by 10% and then lowered by 10%. Compared with the original price, the final price is",
     "options": [
-      "5% decrease",
-      "1% decrease",
-      "2% decrease",
-      "no change",
-      "10% decrease"
+      "\\(\\displaystyle 5\\%\\text{ decrease}\\)",
+      "\\(\\displaystyle 1\\%\\text{ decrease}\\)",
+      "\\(\\displaystyle 2\\%\\text{ decrease}\\)",
+      "\\(\\displaystyle \\text{no change}\\)",
+      "\\(\\displaystyle 10\\%\\text{ decrease}\\)"
     ],
     "answer": 1,
-    "explain": "(1+0.1)(1-0.1)=1-0.01: a 1% decrease; it is never a wash."
+    "explain": "\\((1+0.1)(1-0.1)=1-0.01\\): a \\(1\\%\\) decrease; it is never a wash."
   },
   {
     "sourceId": "module2-110",
@@ -2056,18 +2056,18 @@
     "moduleNumber": 110,
     "day": 0,
     "section": "math",
-    "topic": "Up x percent, then down x percent",
+    "topic": "Up \\(x\\) percent, then down \\(x\\) percent",
     "type": "multiple-choice",
-    "text": "A store's sales were $800 in 2006. They increased by 20% in 2007 and decreased by 20% in 2008. What were the sales in 2008?",
+    "text": "A store's sales were \\$800 in 2006. They increased by 20% in 2007 and decreased by 20% in 2008. What were the sales in 2008?",
     "options": [
-      "$800",
-      "$640",
-      "$960",
-      "$768",
-      "$868"
+      "\\(\\displaystyle \\$800\\)",
+      "\\(\\displaystyle \\$640\\)",
+      "\\(\\displaystyle \\$960\\)",
+      "\\(\\displaystyle \\$768\\)",
+      "\\(\\displaystyle \\$868\\)"
     ],
     "answer": 3,
-    "explain": "800*1.2*0.8=800*0.96=$768."
+    "explain": "\\(800\\times1.2\\times0.8=800\\times0.96=\\$768\\)."
   },
   {
     "sourceId": "module2-111",
@@ -2075,7 +2075,7 @@
     "moduleNumber": 111,
     "day": 0,
     "section": "math",
-    "topic": "Up x percent, then down x percent",
+    "topic": "Up \\(x\\) percent, then down \\(x\\) percent",
     "type": "quantitative-comparison",
     "text": "A price is raised by 10% and then reduced by 10%.\nQuantity A: The final price\nQuantity B: The original price",
     "options": [
@@ -2085,7 +2085,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 1,
-    "explain": "Up x% then down x% (or the reverse) multiplies by 1-(x^2)/(10000)<1. The final price is lower, so B is greater."
+    "explain": "Up \\(x\\%\\) then down \\(x\\%\\) (or the reverse) multiplies by \\(1-\\frac{x^2}{10000}<1\\). The final price is lower, so B is greater."
   },
   {
     "sourceId": "module2-112",
@@ -2093,18 +2093,18 @@
     "moduleNumber": 112,
     "day": 0,
     "section": "math",
-    "topic": "Up x percent, then down x percent",
+    "topic": "Up \\(x\\) percent, then down \\(x\\) percent",
     "type": "multiple-choice",
-    "text": "An item's price was increased by 30% and then decreased by 30%, leaving a final price of $1,183. What was the original price?",
+    "text": "An item's price was increased by 30% and then decreased by 30%, leaving a final price of \\$1,183. What was the original price?",
     "options": [
-      "$1,537.90",
-      "$1,153",
-      "$1,289.47",
-      "$1,300",
-      "$1,213"
+      "\\(\\displaystyle \\$1{,}537.90\\)",
+      "\\(\\displaystyle \\$1{,}153\\)",
+      "\\(\\displaystyle \\$1{,}289.47\\)",
+      "\\(\\displaystyle \\$1{,}300\\)",
+      "\\(\\displaystyle \\$1{,}213\\)"
     ],
     "answer": 3,
-    "explain": "Multiplier =1-(30^2)/(10000)=0.91, so original =$1,183/0.91=$1,300."
+    "explain": "Multiplier \\(=1-\\frac{30^2}{10000}=0.91\\), so original \\(=\\$1,183\\div0.91=\\$1,300\\)."
   },
   {
     "sourceId": "module2-113",
@@ -2112,18 +2112,18 @@
     "moduleNumber": 113,
     "day": 0,
     "section": "math",
-    "topic": "Up x percent, then down x percent",
+    "topic": "Up \\(x\\) percent, then down \\(x\\) percent",
     "type": "multiple-choice",
     "text": "A stock falls 20% on Monday and then rises 20% on Tuesday. The Tuesday closing price is what percent of the price before Monday?",
     "options": [
-      "80%",
-      "104%",
-      "96%",
-      "92%",
-      "100%"
+      "\\(\\displaystyle 80\\%\\)",
+      "\\(\\displaystyle 104\\%\\)",
+      "\\(\\displaystyle 96\\%\\)",
+      "\\(\\displaystyle 92\\%\\)",
+      "\\(\\displaystyle 100\\%\\)"
     ],
     "answer": 2,
-    "explain": "0.8*1.2=0.96, i.e. 96% of the original."
+    "explain": "\\(0.8\\times1.2=0.96\\), i.e. \\(96\\%\\) of the original."
   },
   {
     "sourceId": "module2-114",
@@ -2131,18 +2131,18 @@
     "moduleNumber": 114,
     "day": 0,
     "section": "math",
-    "topic": "Up x percent, then down x percent",
+    "topic": "Up \\(x\\) percent, then down \\(x\\) percent",
     "type": "multiple-choice",
     "text": "A value is increased by 50% and then decreased by some percent, ending at 120% of its original value. What was the percent decrease?",
     "options": [
-      "22%",
-      "50%",
-      "80%",
-      "20%",
-      "10%"
+      "\\(\\displaystyle 22\\%\\)",
+      "\\(\\displaystyle 50\\%\\)",
+      "\\(\\displaystyle 80\\%\\)",
+      "\\(\\displaystyle 20\\%\\)",
+      "\\(\\displaystyle 10\\%\\)"
     ],
     "answer": 3,
-    "explain": "1.5* m=1.2 m=0.8, so the decrease was 20%."
+    "explain": "\\(1.5\\times m=1.2\\Rightarrow m=0.8\\), so the decrease was \\(20\\%\\)."
   },
   {
     "sourceId": "module2-115",
@@ -2150,18 +2150,18 @@
     "moduleNumber": 115,
     "day": 0,
     "section": "math",
-    "topic": "Up x percent, then down x percent",
+    "topic": "Up \\(x\\) percent, then down \\(x\\) percent",
     "type": "multiple-choice",
     "text": "The price of an item is raised by 20% and then lowered by 20%. Compared with the original price, the final price is",
     "options": [
-      "20% decrease",
-      "4% decrease",
-      "no change",
-      "8% decrease",
-      "10% decrease"
+      "\\(\\displaystyle 20\\%\\text{ decrease}\\)",
+      "\\(\\displaystyle 4\\%\\text{ decrease}\\)",
+      "\\(\\displaystyle \\text{no change}\\)",
+      "\\(\\displaystyle 8\\%\\text{ decrease}\\)",
+      "\\(\\displaystyle 10\\%\\text{ decrease}\\)"
     ],
     "answer": 1,
-    "explain": "(1+0.2)(1-0.2)=1-0.04: a 4% decrease; it is never a wash."
+    "explain": "\\((1+0.2)(1-0.2)=1-0.04\\): a \\(4\\%\\) decrease; it is never a wash."
   },
   {
     "sourceId": "module2-116",
@@ -2169,18 +2169,18 @@
     "moduleNumber": 116,
     "day": 0,
     "section": "math",
-    "topic": "Up x percent, then down x percent",
+    "topic": "Up \\(x\\) percent, then down \\(x\\) percent",
     "type": "multiple-choice",
-    "text": "A store's sales were $2,000 in 2006. They increased by 50% in 2007 and decreased by 50% in 2008. What were the sales in 2008?",
+    "text": "A store's sales were \\$2,000 in 2006. They increased by 50% in 2007 and decreased by 50% in 2008. What were the sales in 2008?",
     "options": [
-      "$3,000",
-      "$1,000",
-      "$1,600",
-      "$2,000",
-      "$1,500"
+      "\\(\\displaystyle \\$3{,}000\\)",
+      "\\(\\displaystyle \\$1{,}000\\)",
+      "\\(\\displaystyle \\$1{,}600\\)",
+      "\\(\\displaystyle \\$2{,}000\\)",
+      "\\(\\displaystyle \\$1{,}500\\)"
     ],
     "answer": 4,
-    "explain": "2000*1.5*0.5=2000*0.75=$1,500."
+    "explain": "\\(2000\\times1.5\\times0.5=2000\\times0.75=\\$1,500\\)."
   },
   {
     "sourceId": "module2-117",
@@ -2188,18 +2188,18 @@
     "moduleNumber": 117,
     "day": 0,
     "section": "math",
-    "topic": "Ratios: the multiplier k",
+    "topic": "Ratios: the multiplier \\(k\\)",
     "type": "multiple-choice",
-    "text": "The ratio of wins to draws to losses is 5:7:2. There are 6 wins more than losses. How many games are there in total?",
+    "text": "The ratio of wins to draws to losses is \\(5:7:2\\). There are 6 wins more than losses. How many games are there in total?",
     "options": [
-      "42",
-      "14",
-      "12",
-      "30.8",
-      "28"
+      "\\(\\displaystyle 42\\)",
+      "\\(\\displaystyle 14\\)",
+      "\\(\\displaystyle 12\\)",
+      "\\(\\displaystyle 30.8\\)",
+      "\\(\\displaystyle 28\\)"
     ],
     "answer": 4,
-    "explain": "Parts 5k,7k,2k; |5-2|k=6 k=2; total =14*2=28."
+    "explain": "Parts \\(5k,7k,2k\\); \\(|5-2|k=6\\Rightarrow k=2\\); total \\(=14\\times2=28\\)."
   },
   {
     "sourceId": "module2-118",
@@ -2207,18 +2207,18 @@
     "moduleNumber": 118,
     "day": 0,
     "section": "math",
-    "topic": "Ratios: the multiplier k",
+    "topic": "Ratios: the multiplier \\(k\\)",
     "type": "multiple-choice",
-    "text": "The ratio of boys to girls in a class is 4:5. If there are 81 students in the class, how many are girls?",
+    "text": "The ratio of boys to girls in a class is \\(4:5\\). If there are 81 students in the class, how many are girls?",
     "options": [
-      "9",
-      "54",
-      "36",
-      "76",
-      "45"
+      "\\(\\displaystyle 9\\)",
+      "\\(\\displaystyle 54\\)",
+      "\\(\\displaystyle 36\\)",
+      "\\(\\displaystyle 76\\)",
+      "\\(\\displaystyle 45\\)"
     ],
     "answer": 4,
-    "explain": "k=(81)/(9)=9; girls =5*9=45."
+    "explain": "\\(k=\\frac{81}{9}=9\\); girls \\(=5\\times9=45\\)."
   },
   {
     "sourceId": "module2-119",
@@ -2226,18 +2226,18 @@
     "moduleNumber": 119,
     "day": 0,
     "section": "math",
-    "topic": "Ratios: the multiplier k",
+    "topic": "Ratios: the multiplier \\(k\\)",
     "type": "multiple-choice",
-    "text": "Two partners share profit in the ratio 8:3. What fraction of the total profit does the first partner receive?",
+    "text": "Two partners share profit in the ratio \\(8:3\\). What fraction of the total profit does the first partner receive?",
     "options": [
-      "(8)/(11)",
-      "(8)/(3)",
-      "(1)/(11)",
-      "(3)/(11)",
-      "(2)/(3)"
+      "\\(\\displaystyle \\frac{8}{11}\\)",
+      "\\(\\displaystyle \\frac{8}{3}\\)",
+      "\\(\\displaystyle \\frac{1}{11}\\)",
+      "\\(\\displaystyle \\frac{3}{11}\\)",
+      "\\(\\displaystyle \\frac{2}{3}\\)"
     ],
     "answer": 0,
-    "explain": "A part-to-part ratio hides a part-to-whole one: (8)/(8+3)=(8)/(11)."
+    "explain": "A part-to-part ratio hides a part-to-whole one: \\(\\frac{8}{8+3}=\\frac{8}{11}\\)."
   },
   {
     "sourceId": "module2-120",
@@ -2245,18 +2245,18 @@
     "moduleNumber": 120,
     "day": 0,
     "section": "math",
-    "topic": "Ratios: the multiplier k",
+    "topic": "Ratios: the multiplier \\(k\\)",
     "type": "multiple-choice",
-    "text": "Two numbers are in the ratio 5:3 and their difference is 12. What is the larger number?",
+    "text": "Two numbers are in the ratio \\(5:3\\) and their difference is 12. What is the larger number?",
     "options": [
-      "12",
-      "60",
-      "30",
-      "18",
-      "36"
+      "\\(\\displaystyle 12\\)",
+      "\\(\\displaystyle 60\\)",
+      "\\(\\displaystyle 30\\)",
+      "\\(\\displaystyle 18\\)",
+      "\\(\\displaystyle 36\\)"
     ],
     "answer": 2,
-    "explain": "Numbers 5k and 3k; 2k=12 k=6; larger =30."
+    "explain": "Numbers \\(5k\\) and \\(3k\\); \\(2k=12\\Rightarrow k=6\\); larger \\(=30\\)."
   },
   {
     "sourceId": "module2-121",
@@ -2264,18 +2264,18 @@
     "moduleNumber": 121,
     "day": 0,
     "section": "math",
-    "topic": "Ratios: the multiplier k",
+    "topic": "Ratios: the multiplier \\(k\\)",
     "type": "multiple-choice",
-    "text": "If 4 notebooks cost $2, how much do 10 of the same notebooks cost?",
+    "text": "If 4 notebooks cost \\$2, how much do 10 of the same notebooks cost?",
     "options": [
-      "$4",
-      "$8",
-      "$6",
-      "$5",
-      "$7"
+      "\\(\\displaystyle \\$4\\)",
+      "\\(\\displaystyle \\$8\\)",
+      "\\(\\displaystyle \\$6\\)",
+      "\\(\\displaystyle \\$5\\)",
+      "\\(\\displaystyle \\$7\\)"
     ],
     "answer": 3,
-    "explain": "Unit price =($2)/(4)=$0.50; 10 notebooks cost $5."
+    "explain": "Unit price \\(=\\frac{\\$2}{4}=\\$0.50\\); 10 notebooks cost \\(\\$5\\)."
   },
   {
     "sourceId": "module2-122",
@@ -2283,18 +2283,18 @@
     "moduleNumber": 122,
     "day": 0,
     "section": "math",
-    "topic": "Ratios: the multiplier k",
+    "topic": "Ratios: the multiplier \\(k\\)",
     "type": "multiple-choice",
-    "text": "A basket holds apples, oranges, and pears in the ratio 7:6:5. If it holds 54 pieces of fruit in all, how many fewer oranges than apples are there?",
+    "text": "A basket holds apples, oranges, and pears in the ratio \\(7:6:5\\). If it holds 54 pieces of fruit in all, how many fewer oranges than apples are there?",
     "options": [
-      "1",
-      "3",
-      "39",
-      "6",
-      "51"
+      "\\(\\displaystyle 1\\)",
+      "\\(\\displaystyle 3\\)",
+      "\\(\\displaystyle 39\\)",
+      "\\(\\displaystyle 6\\)",
+      "\\(\\displaystyle 51\\)"
     ],
     "answer": 1,
-    "explain": "k=(54)/(18)=3; |6-7|*3=3."
+    "explain": "\\(k=\\frac{54}{18}=3\\); \\(|6-7|\\times3=3\\)."
   },
   {
     "sourceId": "module2-123",
@@ -2302,18 +2302,18 @@
     "moduleNumber": 123,
     "day": 0,
     "section": "math",
-    "topic": "Ratios: the multiplier k",
+    "topic": "Ratios: the multiplier \\(k\\)",
     "type": "multiple-choice",
-    "text": "The ratio of wins to draws to losses is 9:4:7. There are 10 wins more than losses. How many games are there in total?",
+    "text": "The ratio of wins to draws to losses is \\(9:4:7\\). There are 10 wins more than losses. How many games are there in total?",
     "options": [
-      "120",
-      "110",
-      "20",
-      "100",
-      "80"
+      "\\(\\displaystyle 120\\)",
+      "\\(\\displaystyle 110\\)",
+      "\\(\\displaystyle 20\\)",
+      "\\(\\displaystyle 100\\)",
+      "\\(\\displaystyle 80\\)"
     ],
     "answer": 3,
-    "explain": "Parts 9k,4k,7k; |9-7|k=10 k=5; total =20*5=100."
+    "explain": "Parts \\(9k,4k,7k\\); \\(|9-7|k=10\\Rightarrow k=5\\); total \\(=20\\times5=100\\)."
   },
   {
     "sourceId": "module2-124",
@@ -2321,18 +2321,18 @@
     "moduleNumber": 124,
     "day": 0,
     "section": "math",
-    "topic": "Ratios: the multiplier k",
+    "topic": "Ratios: the multiplier \\(k\\)",
     "type": "multiple-choice",
-    "text": "The ratio of boys to girls in a class is 4:3. If there are 63 students in the class, how many are girls?",
+    "text": "The ratio of boys to girls in a class is \\(4:3\\). If there are 63 students in the class, how many are girls?",
     "options": [
-      "9",
-      "34",
-      "36",
-      "27",
-      "60"
+      "\\(\\displaystyle 9\\)",
+      "\\(\\displaystyle 34\\)",
+      "\\(\\displaystyle 36\\)",
+      "\\(\\displaystyle 27\\)",
+      "\\(\\displaystyle 60\\)"
     ],
     "answer": 3,
-    "explain": "k=(63)/(7)=9; girls =3*9=27."
+    "explain": "\\(k=\\frac{63}{7}=9\\); girls \\(=3\\times9=27\\)."
   },
   {
     "sourceId": "module2-125",
@@ -2340,18 +2340,18 @@
     "moduleNumber": 125,
     "day": 0,
     "section": "math",
-    "topic": "Ratios: the multiplier k",
+    "topic": "Ratios: the multiplier \\(k\\)",
     "type": "multiple-choice",
-    "text": "Two partners share profit in the ratio 8:6. What fraction of the total profit does the first partner receive?",
+    "text": "Two partners share profit in the ratio \\(8:6\\). What fraction of the total profit does the first partner receive?",
     "options": [
-      "(3)/(7)",
-      "(4)/(3)",
-      "(4)/(7)",
-      "(8)/(15)",
-      "(1)/(14)"
+      "\\(\\displaystyle \\frac{3}{7}\\)",
+      "\\(\\displaystyle \\frac{4}{3}\\)",
+      "\\(\\displaystyle \\frac{4}{7}\\)",
+      "\\(\\displaystyle \\frac{8}{15}\\)",
+      "\\(\\displaystyle \\frac{1}{14}\\)"
     ],
     "answer": 2,
-    "explain": "A part-to-part ratio hides a part-to-whole one: (8)/(8+6)=(4)/(7)."
+    "explain": "A part-to-part ratio hides a part-to-whole one: \\(\\frac{8}{8+6}=\\frac{4}{7}\\)."
   },
   {
     "sourceId": "module2-126",
@@ -2359,18 +2359,18 @@
     "moduleNumber": 126,
     "day": 0,
     "section": "math",
-    "topic": "Ratios: the multiplier k",
+    "topic": "Ratios: the multiplier \\(k\\)",
     "type": "multiple-choice",
-    "text": "Two numbers are in the ratio 7:6 and their difference is 6. What is the larger number?",
+    "text": "Two numbers are in the ratio \\(7:6\\) and their difference is 6. What is the larger number?",
     "options": [
-      "6",
-      "84",
-      "42",
-      "36",
-      "48"
+      "\\(\\displaystyle 6\\)",
+      "\\(\\displaystyle 84\\)",
+      "\\(\\displaystyle 42\\)",
+      "\\(\\displaystyle 36\\)",
+      "\\(\\displaystyle 48\\)"
     ],
     "answer": 2,
-    "explain": "Numbers 7k and 6k; 1k=6 k=6; larger =42."
+    "explain": "Numbers \\(7k\\) and \\(6k\\); \\(1k=6\\Rightarrow k=6\\); larger \\(=42\\)."
   },
   {
     "sourceId": "module2-127",
@@ -2378,18 +2378,18 @@
     "moduleNumber": 127,
     "day": 0,
     "section": "math",
-    "topic": "Ratios: the multiplier k",
+    "topic": "Ratios: the multiplier \\(k\\)",
     "type": "multiple-choice",
-    "text": "If 20 notebooks cost $50, how much do 24 of the same notebooks cost?",
+    "text": "If 20 notebooks cost \\$50, how much do 24 of the same notebooks cost?",
     "options": [
-      "$61",
-      "$53",
-      "$54",
-      "$100",
-      "$60"
+      "\\(\\displaystyle \\$61\\)",
+      "\\(\\displaystyle \\$53\\)",
+      "\\(\\displaystyle \\$54\\)",
+      "\\(\\displaystyle \\$100\\)",
+      "\\(\\displaystyle \\$60\\)"
     ],
     "answer": 4,
-    "explain": "Unit price =($50)/(20)=$2.50; 24 notebooks cost $60."
+    "explain": "Unit price \\(=\\frac{\\$50}{20}=\\$2.50\\); 24 notebooks cost \\(\\$60\\)."
   },
   {
     "sourceId": "module2-128",
@@ -2397,18 +2397,18 @@
     "moduleNumber": 128,
     "day": 0,
     "section": "math",
-    "topic": "Ratios: the multiplier k",
+    "topic": "Ratios: the multiplier \\(k\\)",
     "type": "multiple-choice",
-    "text": "A basket holds apples, oranges, and pears in the ratio 2:5:6. If it holds 65 pieces of fruit in all, how many more oranges than apples are there?",
+    "text": "A basket holds apples, oranges, and pears in the ratio \\(2:5:6\\). If it holds 65 pieces of fruit in all, how many more oranges than apples are there?",
     "options": [
-      "35",
-      "15",
-      "3",
-      "20",
-      "50"
+      "\\(\\displaystyle 35\\)",
+      "\\(\\displaystyle 15\\)",
+      "\\(\\displaystyle 3\\)",
+      "\\(\\displaystyle 20\\)",
+      "\\(\\displaystyle 50\\)"
     ],
     "answer": 1,
-    "explain": "k=(65)/(13)=5; |5-2|*5=15."
+    "explain": "\\(k=\\frac{65}{13}=5\\); \\(|5-2|\\times5=15\\)."
   },
   {
     "sourceId": "module2-129",
@@ -2416,18 +2416,18 @@
     "moduleNumber": 129,
     "day": 0,
     "section": "math",
-    "topic": "Ratios: the multiplier k",
+    "topic": "Ratios: the multiplier \\(k\\)",
     "type": "multiple-choice",
-    "text": "The ratio of wins to draws to losses is 4:2:7. There are 9 wins fewer than losses. How many games are there in total?",
+    "text": "The ratio of wins to draws to losses is \\(4:2:7\\). There are 9 wins fewer than losses. How many games are there in total?",
     "options": [
-      "18",
-      "52",
-      "39",
-      "42.9",
-      "33"
+      "\\(\\displaystyle 18\\)",
+      "\\(\\displaystyle 52\\)",
+      "\\(\\displaystyle 39\\)",
+      "\\(\\displaystyle 42.9\\)",
+      "\\(\\displaystyle 33\\)"
     ],
     "answer": 2,
-    "explain": "Parts 4k,2k,7k; |4-7|k=9 k=3; total =13*3=39."
+    "explain": "Parts \\(4k,2k,7k\\); \\(|4-7|k=9\\Rightarrow k=3\\); total \\(=13\\times3=39\\)."
   },
   {
     "sourceId": "module2-130",
@@ -2435,18 +2435,18 @@
     "moduleNumber": 130,
     "day": 0,
     "section": "math",
-    "topic": "Ratios: the multiplier k",
+    "topic": "Ratios: the multiplier \\(k\\)",
     "type": "multiple-choice",
-    "text": "The ratio of boys to girls in a class is 5:3. If there are 48 students in the class, how many are boys?",
+    "text": "The ratio of boys to girls in a class is \\(5:3\\). If there are 48 students in the class, how many are boys?",
     "options": [
-      "18",
-      "38",
-      "43",
-      "6",
-      "30"
+      "\\(\\displaystyle 18\\)",
+      "\\(\\displaystyle 38\\)",
+      "\\(\\displaystyle 43\\)",
+      "\\(\\displaystyle 6\\)",
+      "\\(\\displaystyle 30\\)"
     ],
     "answer": 4,
-    "explain": "k=(48)/(8)=6; boys =5*6=30."
+    "explain": "\\(k=\\frac{48}{8}=6\\); boys \\(=5\\times6=30\\)."
   },
   {
     "sourceId": "module2-131",
@@ -2456,16 +2456,16 @@
     "section": "math",
     "topic": "Combining two ratios",
     "type": "multiple-choice",
-    "text": "A bag contains red, green, and blue balls only. The ratio of red balls to blue balls is 7:4, and the ratio of blue balls to green balls is 6:5. The number of blue balls is what fraction of the total?",
+    "text": "A bag contains red, green, and blue balls only. The ratio of red balls to blue balls is \\(7:4\\), and the ratio of blue balls to green balls is \\(6:5\\). The number of blue balls is what fraction of the total?",
     "options": [
-      "(12)/(43)",
-      "(3)/(11)",
-      "(4)/(11)",
-      "(6)/(11)",
-      "(1)/(4)"
+      "\\(\\displaystyle \\frac{12}{43}\\)",
+      "\\(\\displaystyle \\frac{3}{11}\\)",
+      "\\(\\displaystyle \\frac{4}{11}\\)",
+      "\\(\\displaystyle \\frac{6}{11}\\)",
+      "\\(\\displaystyle \\frac{1}{4}\\)"
     ],
     "answer": 0,
-    "explain": "Match blue: 4*6 LCM 12. Red : blue : green =21:12:10, total 43, so blue =(12)/(43)."
+    "explain": "Match blue: \\(4\\cdot6\\) LCM \\(12\\). Red : blue : green \\(=21:12:10\\), total \\(43\\), so blue \\(=\\frac{12}{43}\\)."
   },
   {
     "sourceId": "module2-132",
@@ -2475,16 +2475,16 @@
     "section": "math",
     "topic": "Combining two ratios",
     "type": "multiple-choice",
-    "text": "If A:B=3:2 and B:C=2:6, what is the ratio A:C?",
+    "text": "If \\(A:B=3:2\\) and \\(B:C=2:6\\), what is the ratio \\(A:C\\)?",
     "options": [
-      "9:2",
-      "2:9",
-      "7:12",
-      "1:2",
-      "5:8"
+      "\\(\\displaystyle 9:2\\)",
+      "\\(\\displaystyle 2:9\\)",
+      "\\(\\displaystyle 7:12\\)",
+      "\\(\\displaystyle 1:2\\)",
+      "\\(\\displaystyle 5:8\\)"
     ],
     "answer": 3,
-    "explain": "(A)/(C)=(A)/(B)*(B)/(C)=(3)/(2)*(2)/(6)=(6)/(12), i.e. 1:2."
+    "explain": "\\(\\frac{A}{C}=\\frac{A}{B}\\cdot\\frac{B}{C}=\\frac{3}{2}\\cdot\\frac{2}{6}=\\frac{6}{12}\\), i.e. \\(1:2\\)."
   },
   {
     "sourceId": "module2-133",
@@ -2494,16 +2494,16 @@
     "section": "math",
     "topic": "Combining two ratios",
     "type": "multiple-choice",
-    "text": "The ratio of x to y is 8:6 and the ratio of y to z is 2:1. If z=24, what is the value of x?",
+    "text": "The ratio of \\(x\\) to \\(y\\) is \\(8:6\\) and the ratio of \\(y\\) to \\(z\\) is \\(2:1\\). If \\(z=24\\), what is the value of \\(x\\)?",
     "options": [
-      "88",
-      "32",
-      "64",
-      "68",
-      "48"
+      "\\(\\displaystyle 88\\)",
+      "\\(\\displaystyle 32\\)",
+      "\\(\\displaystyle 64\\)",
+      "\\(\\displaystyle 68\\)",
+      "\\(\\displaystyle 48\\)"
     ],
     "answer": 2,
-    "explain": "y=z*(2)/(1)=48, then x=y*(8)/(6)=64."
+    "explain": "\\(y=z\\cdot\\frac{2}{1}=48\\), then \\(x=y\\cdot\\frac{8}{6}=64\\)."
   },
   {
     "sourceId": "module2-134",
@@ -2513,16 +2513,16 @@
     "section": "math",
     "topic": "Combining two ratios",
     "type": "multiple-choice",
-    "text": "Three numbers A, B, C satisfy A:B=4:6 and B:C=2:7. If A+B+C=62, what is C?",
+    "text": "Three numbers \\(A\\), \\(B\\), \\(C\\) satisfy \\(A:B=4:6\\) and \\(B:C=2:7\\). If \\(A+B+C=62\\), what is \\(C\\)?",
     "options": [
-      "8",
-      "42",
-      "12",
-      "20.67",
-      "44"
+      "\\(\\displaystyle 8\\)",
+      "\\(\\displaystyle 42\\)",
+      "\\(\\displaystyle 12\\)",
+      "\\(\\displaystyle 20.67\\)",
+      "\\(\\displaystyle 44\\)"
     ],
     "answer": 1,
-    "explain": "A:B:C=4:6:21 (sum 31), so k=2 and C=21*2=42."
+    "explain": "\\(A:B:C=4:6:21\\) (sum \\(31\\)), so \\(k=2\\) and \\(C=21\\times2=42\\)."
   },
   {
     "sourceId": "module2-135",
@@ -2532,16 +2532,16 @@
     "section": "math",
     "topic": "Combining two ratios",
     "type": "multiple-choice",
-    "text": "If x:y=5:4 and y:z=3:7 (all positive), what is the value of (x)/(z)?",
+    "text": "If \\(x:y=5:4\\) and \\(y:z=3:7\\) (all positive), what is the value of \\(\\frac{x}{z}\\)?",
     "options": [
-      "(8)/(11)",
-      "(15)/(28)",
-      "(35)/(12)",
-      "(12)/(35)",
-      "(5)/(7)"
+      "\\(\\displaystyle \\frac{8}{11}\\)",
+      "\\(\\displaystyle \\frac{15}{28}\\)",
+      "\\(\\displaystyle \\frac{35}{12}\\)",
+      "\\(\\displaystyle \\frac{12}{35}\\)",
+      "\\(\\displaystyle \\frac{5}{7}\\)"
     ],
     "answer": 1,
-    "explain": "(x)/(z)=(x)/(y)*(y)/(z)=(5)/(4)*(3)/(7)=(15)/(28)."
+    "explain": "\\(\\frac{x}{z}=\\frac{x}{y}\\cdot\\frac{y}{z}=\\frac{5}{4}\\cdot\\frac{3}{7}=\\frac{15}{28}\\)."
   },
   {
     "sourceId": "module2-136",
@@ -2551,7 +2551,7 @@
     "section": "math",
     "topic": "Combining two ratios",
     "type": "quantitative-comparison",
-    "text": "A, B, and C are positive, A:B=6:2 and B:C=6:7.\nQuantity A: (A)/(C)\nQuantity B: (173)/(70)",
+    "text": "\\(A\\), \\(B\\), and \\(C\\) are positive, \\(A:B=6:2\\) and \\(B:C=6:7\\).\nQuantity A: \\(\\dfrac{A}{C}\\)\nQuantity B: \\(\\frac{173}{70}\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -2559,7 +2559,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 0,
-    "explain": "AC=(6)/(2)*(6)/(7)=(18)/(7) versus (173)/(70): answer A."
+    "explain": "\\(\\frac AC=\\frac{6}{2}\\cdot\\frac{6}{7}=\\frac{18}{7}\\) versus \\(\\frac{173}{70}\\): answer A."
   },
   {
     "sourceId": "module2-137",
@@ -2569,16 +2569,16 @@
     "section": "math",
     "topic": "Combining two ratios",
     "type": "multiple-choice",
-    "text": "A bag contains red, green, and blue balls only. The ratio of red balls to blue balls is 7:2, and the ratio of blue balls to green balls is 6:7. The number of blue balls is what fraction of the total?",
+    "text": "A bag contains red, green, and blue balls only. The ratio of red balls to blue balls is \\(7:2\\), and the ratio of blue balls to green balls is \\(6:7\\). The number of blue balls is what fraction of the total?",
     "options": [
-      "(1)/(8)",
-      "(6)/(35)",
-      "(6)/(13)",
-      "(3)/(17)",
-      "(2)/(9)"
+      "\\(\\displaystyle \\frac{1}{8}\\)",
+      "\\(\\displaystyle \\frac{6}{35}\\)",
+      "\\(\\displaystyle \\frac{6}{13}\\)",
+      "\\(\\displaystyle \\frac{3}{17}\\)",
+      "\\(\\displaystyle \\frac{2}{9}\\)"
     ],
     "answer": 3,
-    "explain": "Match blue: 2*6 LCM 6. Red : blue : green =21:6:7, total 34, so blue =(3)/(17)."
+    "explain": "Match blue: \\(2\\cdot6\\) LCM \\(6\\). Red : blue : green \\(=21:6:7\\), total \\(34\\), so blue \\(=\\frac{3}{17}\\)."
   },
   {
     "sourceId": "module2-138",
@@ -2588,16 +2588,16 @@
     "section": "math",
     "topic": "Combining two ratios",
     "type": "multiple-choice",
-    "text": "If A:B=3:5 and B:C=3:7, what is the ratio A:C?",
+    "text": "If \\(A:B=3:5\\) and \\(B:C=3:7\\), what is the ratio \\(A:C\\)?",
     "options": [
-      "5:7",
-      "3:7",
-      "1:2",
-      "9:35",
-      "7:5"
+      "\\(\\displaystyle 5:7\\)",
+      "\\(\\displaystyle 3:7\\)",
+      "\\(\\displaystyle 1:2\\)",
+      "\\(\\displaystyle 9:35\\)",
+      "\\(\\displaystyle 7:5\\)"
     ],
     "answer": 3,
-    "explain": "(A)/(C)=(A)/(B)*(B)/(C)=(3)/(5)*(3)/(7)=(9)/(35), i.e. 9:35."
+    "explain": "\\(\\frac{A}{C}=\\frac{A}{B}\\cdot\\frac{B}{C}=\\frac{3}{5}\\cdot\\frac{3}{7}=\\frac{9}{35}\\), i.e. \\(9:35\\)."
   },
   {
     "sourceId": "module2-139",
@@ -2607,16 +2607,16 @@
     "section": "math",
     "topic": "Combining two ratios",
     "type": "multiple-choice",
-    "text": "The ratio of x to y is 5:2 and the ratio of y to z is 3:7. If z=28, what is the value of x?",
+    "text": "The ratio of \\(x\\) to \\(y\\) is \\(5:2\\) and the ratio of \\(y\\) to \\(z\\) is \\(3:7\\). If \\(z=28\\), what is the value of \\(x\\)?",
     "options": [
-      "30",
-      "12",
-      "70",
-      "58",
-      "32"
+      "\\(\\displaystyle 30\\)",
+      "\\(\\displaystyle 12\\)",
+      "\\(\\displaystyle 70\\)",
+      "\\(\\displaystyle 58\\)",
+      "\\(\\displaystyle 32\\)"
     ],
     "answer": 0,
-    "explain": "y=z*(3)/(7)=12, then x=y*(5)/(2)=30."
+    "explain": "\\(y=z\\cdot\\frac{3}{7}=12\\), then \\(x=y\\cdot\\frac{5}{2}=30\\)."
   },
   {
     "sourceId": "module2-140",
@@ -2626,16 +2626,16 @@
     "section": "math",
     "topic": "Combining two ratios",
     "type": "multiple-choice",
-    "text": "Three numbers A, B, C satisfy A:B=4:6 and B:C=3:5. If A+B+C=40, what is C?",
+    "text": "Three numbers \\(A\\), \\(B\\), \\(C\\) satisfy \\(A:B=4:6\\) and \\(B:C=3:5\\). If \\(A+B+C=40\\), what is \\(C\\)?",
     "options": [
-      "22",
-      "13.33",
-      "20",
-      "12",
-      "8"
+      "\\(\\displaystyle 22\\)",
+      "\\(\\displaystyle 13.33\\)",
+      "\\(\\displaystyle 20\\)",
+      "\\(\\displaystyle 12\\)",
+      "\\(\\displaystyle 8\\)"
     ],
     "answer": 2,
-    "explain": "A:B:C=4:6:10 (sum 20), so k=2 and C=10*2=20."
+    "explain": "\\(A:B:C=4:6:10\\) (sum \\(20\\)), so \\(k=2\\) and \\(C=10\\times2=20\\)."
   },
   {
     "sourceId": "module2-141",
@@ -2645,16 +2645,16 @@
     "section": "math",
     "topic": "Combining two ratios",
     "type": "multiple-choice",
-    "text": "If x:y=1:6 and y:z=2:5 (all positive), what is the value of (x)/(z)?",
+    "text": "If \\(x:y=1:6\\) and \\(y:z=2:5\\) (all positive), what is the value of \\(\\frac{x}{z}\\)?",
     "options": [
-      "(3)/(11)",
-      "(5)/(12)",
-      "(1)/(15)",
-      "(1)/(5)",
-      "(12)/(5)"
+      "\\(\\displaystyle \\frac{3}{11}\\)",
+      "\\(\\displaystyle \\frac{5}{12}\\)",
+      "\\(\\displaystyle \\frac{1}{15}\\)",
+      "\\(\\displaystyle \\frac{1}{5}\\)",
+      "\\(\\displaystyle \\frac{12}{5}\\)"
     ],
     "answer": 2,
-    "explain": "(x)/(z)=(x)/(y)*(y)/(z)=(1)/(6)*(2)/(5)=(1)/(15)."
+    "explain": "\\(\\frac{x}{z}=\\frac{x}{y}\\cdot\\frac{y}{z}=\\frac{1}{6}\\cdot\\frac{2}{5}=\\frac{1}{15}\\)."
   },
   {
     "sourceId": "module2-142",
@@ -2664,7 +2664,7 @@
     "section": "math",
     "topic": "Combining two ratios",
     "type": "quantitative-comparison",
-    "text": "A, B, and C are positive, A:B=5:2 and B:C=5:2.\nQuantity A: (A)/(C)\nQuantity B: (63)/(10)",
+    "text": "\\(A\\), \\(B\\), and \\(C\\) are positive, \\(A:B=5:2\\) and \\(B:C=5:2\\).\nQuantity A: \\(\\dfrac{A}{C}\\)\nQuantity B: \\(\\frac{63}{10}\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -2672,7 +2672,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 1,
-    "explain": "AC=(5)/(2)*(5)/(2)=(25)/(4) versus (63)/(10): answer B."
+    "explain": "\\(\\frac AC=\\frac{5}{2}\\cdot\\frac{5}{2}=\\frac{25}{4}\\) versus \\(\\frac{63}{10}\\): answer B."
   },
   {
     "sourceId": "module2-143",
@@ -2682,16 +2682,16 @@
     "section": "math",
     "topic": "Combining two ratios",
     "type": "multiple-choice",
-    "text": "A bag contains red, green, and blue balls only. The ratio of red balls to blue balls is 6:4, and the ratio of blue balls to green balls is 4:3. The number of blue balls is what fraction of the total?",
+    "text": "A bag contains red, green, and blue balls only. The ratio of red balls to blue balls is \\(6:4\\), and the ratio of blue balls to green balls is \\(4:3\\). The number of blue balls is what fraction of the total?",
     "options": [
-      "(4)/(13)",
-      "(4)/(7)",
-      "(2)/(7)",
-      "(2)/(5)",
-      "(22)/(65)"
+      "\\(\\displaystyle \\frac{4}{13}\\)",
+      "\\(\\displaystyle \\frac{4}{7}\\)",
+      "\\(\\displaystyle \\frac{2}{7}\\)",
+      "\\(\\displaystyle \\frac{2}{5}\\)",
+      "\\(\\displaystyle \\frac{22}{65}\\)"
     ],
     "answer": 0,
-    "explain": "Match blue: 4*4 LCM 4. Red : blue : green =6:4:3, total 13, so blue =(4)/(13)."
+    "explain": "Match blue: \\(4\\cdot4\\) LCM \\(4\\). Red : blue : green \\(=6:4:3\\), total \\(13\\), so blue \\(=\\frac{4}{13}\\)."
   },
   {
     "sourceId": "module2-144",
@@ -2701,16 +2701,16 @@
     "section": "math",
     "topic": "Combining two ratios",
     "type": "multiple-choice",
-    "text": "If A:B=2:4 and B:C=5:2, what is the ratio A:C?",
+    "text": "If \\(A:B=2:4\\) and \\(B:C=5:2\\), what is the ratio \\(A:C\\)?",
     "options": [
-      "5:4",
-      "7:6",
-      "1:5",
-      "5:1",
-      "1:1"
+      "\\(\\displaystyle 5:4\\)",
+      "\\(\\displaystyle 7:6\\)",
+      "\\(\\displaystyle 1:5\\)",
+      "\\(\\displaystyle 5:1\\)",
+      "\\(\\displaystyle 1:1\\)"
     ],
     "answer": 0,
-    "explain": "(A)/(C)=(A)/(B)*(B)/(C)=(2)/(4)*(5)/(2)=(10)/(8), i.e. 5:4."
+    "explain": "\\(\\frac{A}{C}=\\frac{A}{B}\\cdot\\frac{B}{C}=\\frac{2}{4}\\cdot\\frac{5}{2}=\\frac{10}{8}\\), i.e. \\(5:4\\)."
   },
   {
     "sourceId": "module2-145",
@@ -2720,16 +2720,16 @@
     "section": "math",
     "topic": "What a change does to a ratio",
     "type": "multiple-choice",
-    "text": "The ratio of (6)/(5) to (5)/(3) is equal to the ratio of",
+    "text": "The ratio of \\(\\frac{6}{5}\\) to \\(\\frac{5}{3}\\) is equal to the ratio of",
     "options": [
-      "30 to 15",
-      "5 to 3",
-      "6 to 5",
-      "18 to 25",
-      "25 to 18"
+      "\\(\\displaystyle 30\\text{ to }15\\)",
+      "\\(\\displaystyle 5\\text{ to }3\\)",
+      "\\(\\displaystyle 6\\text{ to }5\\)",
+      "\\(\\displaystyle 18\\text{ to }25\\)",
+      "\\(\\displaystyle 25\\text{ to }18\\)"
     ],
     "answer": 3,
-    "explain": "(6)/(5)/(5)/(3)=(6)/(5)*(3)/(5)=(18)/(25), i.e. 18 to 25."
+    "explain": "\\(\\frac{6}{5}\\div\\frac{5}{3}=\\frac{6}{5}\\times\\frac{3}{5}=\\frac{18}{25}\\), i.e. \\(18\\) to \\(25\\)."
   },
   {
     "sourceId": "module2-146",
@@ -2739,16 +2739,16 @@
     "section": "math",
     "topic": "What a change does to a ratio",
     "type": "multiple-choice",
-    "text": "The ratio of two positive numbers is 2:3. When 5 is added to each number, the ratio becomes 19:26. What is the larger of the original numbers?",
+    "text": "The ratio of two positive numbers is \\(2:3\\). When 5 is added to each number, the ratio becomes \\(19:26\\). What is the larger of the original numbers?",
     "options": [
-      "21",
-      "16",
-      "24",
-      "14",
-      "26"
+      "\\(\\displaystyle 21\\)",
+      "\\(\\displaystyle 16\\)",
+      "\\(\\displaystyle 24\\)",
+      "\\(\\displaystyle 14\\)",
+      "\\(\\displaystyle 26\\)"
     ],
     "answer": 0,
-    "explain": "Write 2k and 3k: (2k+5)/(3k+5)=(19)/(26) gives k=7, so the larger is 21."
+    "explain": "Write \\(2k\\) and \\(3k\\): \\(\\frac{2k+5}{3k+5}=\\frac{19}{26}\\) gives \\(k=7\\), so the larger is \\(21\\)."
   },
   {
     "sourceId": "module2-147",
@@ -2758,16 +2758,16 @@
     "section": "math",
     "topic": "What a change does to a ratio",
     "type": "multiple-choice",
-    "text": "A club has boys and girls in the ratio 3:2. After 3 more boys join, the ratio of boys to girls is 12:7. How many girls are in the club?",
+    "text": "A club has boys and girls in the ratio \\(3:2\\). After 3 more boys join, the ratio of boys to girls is \\(12:7\\). How many girls are in the club?",
     "options": [
-      "14",
-      "17",
-      "35",
-      "24",
-      "21"
+      "\\(\\displaystyle 14\\)",
+      "\\(\\displaystyle 17\\)",
+      "\\(\\displaystyle 35\\)",
+      "\\(\\displaystyle 24\\)",
+      "\\(\\displaystyle 21\\)"
     ],
     "answer": 0,
-    "explain": "Boys 3k, girls 2k: (3k+3)/(2k)=(12)/(7) gives k=7, so girls =14."
+    "explain": "Boys \\(3k\\), girls \\(2k\\): \\(\\frac{3k+3}{2k}=\\frac{12}{7}\\) gives \\(k=7\\), so girls \\(=14\\)."
   },
   {
     "sourceId": "module2-148",
@@ -2777,16 +2777,16 @@
     "section": "math",
     "topic": "What a change does to a ratio",
     "type": "multiple-choice",
-    "text": "What number must be added to both terms of the ratio 2:4 so that the new ratio equals 5:6?",
+    "text": "What number must be added to both terms of the ratio \\(2:4\\) so that the new ratio equals \\(5:6\\)?",
     "options": [
-      "9",
-      "8",
-      "2",
-      "16",
-      "10"
+      "\\(\\displaystyle 9\\)",
+      "\\(\\displaystyle 8\\)",
+      "\\(\\displaystyle 2\\)",
+      "\\(\\displaystyle 16\\)",
+      "\\(\\displaystyle 10\\)"
     ],
     "answer": 1,
-    "explain": "(2+x)/(4+x)=(5)/(6) cross-multiplied gives x=8."
+    "explain": "\\(\\frac{2+x}{4+x}=\\frac{5}{6}\\) cross-multiplied gives \\(x=8\\)."
   },
   {
     "sourceId": "module2-149",
@@ -2796,16 +2796,16 @@
     "section": "math",
     "topic": "What a change does to a ratio",
     "type": "multiple-choice",
-    "text": "A jar holds red and blue marbles in the ratio 8:4. After 19 red marbles are removed, the ratio of red to blue becomes 21:20. How many red marbles were in the jar at the start?",
+    "text": "A jar holds red and blue marbles in the ratio \\(8:4\\). After 19 red marbles are removed, the ratio of red to blue becomes \\(21:20\\). How many red marbles were in the jar at the start?",
     "options": [
-      "59",
-      "20",
-      "21",
-      "60",
-      "40"
+      "\\(\\displaystyle 59\\)",
+      "\\(\\displaystyle 20\\)",
+      "\\(\\displaystyle 21\\)",
+      "\\(\\displaystyle 60\\)",
+      "\\(\\displaystyle 40\\)"
     ],
     "answer": 4,
-    "explain": "Red 8k, blue 4k: (8k-19)/(4k)=(21)/(20) gives k=5, so red =40."
+    "explain": "Red \\(8k\\), blue \\(4k\\): \\(\\frac{8k-19}{4k}=\\frac{21}{20}\\) gives \\(k=5\\), so red \\(=40\\)."
   },
   {
     "sourceId": "module2-150",
@@ -2815,7 +2815,7 @@
     "section": "math",
     "topic": "What a change does to a ratio",
     "type": "quantitative-comparison",
-    "text": "x and y are positive and x:y=1:7. Let n=8.\nQuantity A: (x+n)/(y+n)\nQuantity B: (x)/(y)",
+    "text": "\\(x\\) and \\(y\\) are positive and \\(x:y=1:7\\). Let \\(n=8\\).\nQuantity A: \\(\\dfrac{x+n}{y+n}\\)\nQuantity B: \\(\\dfrac{x}{y}\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -2823,7 +2823,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 0,
-    "explain": "Adding the same positive amount to both terms drags the ratio toward 1:1. Since x<y, the new ratio is larger than xy. Answer A."
+    "explain": "Adding the same positive amount to both terms drags the ratio toward \\(1:1\\). Since \\(x<y\\), the new ratio is larger than \\(\\frac xy\\). Answer A."
   },
   {
     "sourceId": "module2-151",
@@ -2833,16 +2833,16 @@
     "section": "math",
     "topic": "What a change does to a ratio",
     "type": "multiple-choice",
-    "text": "The ratio of (8)/(7) to (2)/(6) is equal to the ratio of",
+    "text": "The ratio of \\(\\frac{8}{7}\\) to \\(\\frac{2}{6}\\) is equal to the ratio of",
     "options": [
-      "8 to 2",
-      "16 to 42",
-      "24 to 7",
-      "7 to 6",
-      "7 to 24"
+      "\\(\\displaystyle 8\\text{ to }2\\)",
+      "\\(\\displaystyle 16\\text{ to }42\\)",
+      "\\(\\displaystyle 24\\text{ to }7\\)",
+      "\\(\\displaystyle 7\\text{ to }6\\)",
+      "\\(\\displaystyle 7\\text{ to }24\\)"
     ],
     "answer": 2,
-    "explain": "(8)/(7)/(2)/(6)=(8)/(7)*(6)/(2)=(24)/(7), i.e. 24 to 7."
+    "explain": "\\(\\frac{8}{7}\\div\\frac{2}{6}=\\frac{8}{7}\\times\\frac{6}{2}=\\frac{24}{7}\\), i.e. \\(24\\) to \\(7\\)."
   },
   {
     "sourceId": "module2-152",
@@ -2852,16 +2852,16 @@
     "section": "math",
     "topic": "What a change does to a ratio",
     "type": "multiple-choice",
-    "text": "The ratio of two positive numbers is 5:3. When 5 is added to each number, the ratio becomes 20:13. What is the larger of the original numbers?",
+    "text": "The ratio of two positive numbers is \\(5:3\\). When 5 is added to each number, the ratio becomes \\(20:13\\). What is the larger of the original numbers?",
     "options": [
-      "40",
-      "21",
-      "38.5",
-      "30",
-      "35"
+      "\\(\\displaystyle 40\\)",
+      "\\(\\displaystyle 21\\)",
+      "\\(\\displaystyle 38.5\\)",
+      "\\(\\displaystyle 30\\)",
+      "\\(\\displaystyle 35\\)"
     ],
     "answer": 4,
-    "explain": "Write 5k and 3k: (5k+5)/(3k+5)=(20)/(13) gives k=7, so the larger is 35."
+    "explain": "Write \\(5k\\) and \\(3k\\): \\(\\frac{5k+5}{3k+5}=\\frac{20}{13}\\) gives \\(k=7\\), so the larger is \\(35\\)."
   },
   {
     "sourceId": "module2-153",
@@ -2871,16 +2871,16 @@
     "section": "math",
     "topic": "What a change does to a ratio",
     "type": "multiple-choice",
-    "text": "A club has boys and girls in the ratio 2:8. After 7 more boys join, the ratio of boys to girls is 25:72. How many girls are in the club?",
+    "text": "A club has boys and girls in the ratio \\(2:8\\). After 7 more boys join, the ratio of boys to girls is \\(25:72\\). How many girls are in the club?",
     "options": [
-      "90",
-      "18",
-      "72",
-      "79",
-      "25"
+      "\\(\\displaystyle 90\\)",
+      "\\(\\displaystyle 18\\)",
+      "\\(\\displaystyle 72\\)",
+      "\\(\\displaystyle 79\\)",
+      "\\(\\displaystyle 25\\)"
     ],
     "answer": 2,
-    "explain": "Boys 2k, girls 8k: (2k+7)/(8k)=(25)/(72) gives k=9, so girls =72."
+    "explain": "Boys \\(2k\\), girls \\(8k\\): \\(\\frac{2k+7}{8k}=\\frac{25}{72}\\) gives \\(k=9\\), so girls \\(=72\\)."
   },
   {
     "sourceId": "module2-154",
@@ -2890,16 +2890,16 @@
     "section": "math",
     "topic": "What a change does to a ratio",
     "type": "multiple-choice",
-    "text": "What number must be added to both terms of the ratio 5:7 so that the new ratio equals 5:6?",
+    "text": "What number must be added to both terms of the ratio \\(5:7\\) so that the new ratio equals \\(5:6\\)?",
     "options": [
-      "2",
-      "7",
-      "10",
-      "6",
-      "5"
+      "\\(\\displaystyle 2\\)",
+      "\\(\\displaystyle 7\\)",
+      "\\(\\displaystyle 10\\)",
+      "\\(\\displaystyle 6\\)",
+      "\\(\\displaystyle 5\\)"
     ],
     "answer": 4,
-    "explain": "(5+x)/(7+x)=(5)/(6) cross-multiplied gives x=5."
+    "explain": "\\(\\frac{5+x}{7+x}=\\frac{5}{6}\\) cross-multiplied gives \\(x=5\\)."
   },
   {
     "sourceId": "module2-155",
@@ -2909,16 +2909,16 @@
     "section": "math",
     "topic": "What a change does to a ratio",
     "type": "multiple-choice",
-    "text": "A jar holds red and blue marbles in the ratio 5:8. After 8 red marbles are removed, the ratio of red to blue becomes 1:2. How many red marbles were in the jar at the start?",
+    "text": "A jar holds red and blue marbles in the ratio \\(5:8\\). After 8 red marbles are removed, the ratio of red to blue becomes \\(1:2\\). How many red marbles were in the jar at the start?",
     "options": [
-      "64",
-      "48",
-      "104",
-      "32",
-      "40"
+      "\\(\\displaystyle 64\\)",
+      "\\(\\displaystyle 48\\)",
+      "\\(\\displaystyle 104\\)",
+      "\\(\\displaystyle 32\\)",
+      "\\(\\displaystyle 40\\)"
     ],
     "answer": 4,
-    "explain": "Red 5k, blue 8k: (5k-8)/(8k)=(1)/(2) gives k=8, so red =40."
+    "explain": "Red \\(5k\\), blue \\(8k\\): \\(\\frac{5k-8}{8k}=\\frac{1}{2}\\) gives \\(k=8\\), so red \\(=40\\)."
   },
   {
     "sourceId": "module2-156",
@@ -2928,7 +2928,7 @@
     "section": "math",
     "topic": "What a change does to a ratio",
     "type": "quantitative-comparison",
-    "text": "x and y are positive and x:y=6:4. Let n=9.\nQuantity A: (x+n)/(y+n)\nQuantity B: (x)/(y)",
+    "text": "\\(x\\) and \\(y\\) are positive and \\(x:y=6:4\\). Let \\(n=9\\).\nQuantity A: \\(\\dfrac{x+n}{y+n}\\)\nQuantity B: \\(\\dfrac{x}{y}\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -2936,7 +2936,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 1,
-    "explain": "Adding the same positive amount to both terms drags the ratio toward 1:1. Since x>y, the new ratio is smaller than xy. Answer B."
+    "explain": "Adding the same positive amount to both terms drags the ratio toward \\(1:1\\). Since \\(x>y\\), the new ratio is smaller than \\(\\frac xy\\). Answer B."
   },
   {
     "sourceId": "module2-157",
@@ -2946,16 +2946,16 @@
     "section": "math",
     "topic": "What a change does to a ratio",
     "type": "multiple-choice",
-    "text": "The ratio of (8)/(5) to (6)/(4) is equal to the ratio of",
+    "text": "The ratio of \\(\\frac{8}{5}\\) to \\(\\frac{6}{4}\\) is equal to the ratio of",
     "options": [
-      "16 to 15",
-      "8 to 6",
-      "48 to 20",
-      "15 to 16",
-      "5 to 4"
+      "\\(\\displaystyle 16\\text{ to }15\\)",
+      "\\(\\displaystyle 8\\text{ to }6\\)",
+      "\\(\\displaystyle 48\\text{ to }20\\)",
+      "\\(\\displaystyle 15\\text{ to }16\\)",
+      "\\(\\displaystyle 5\\text{ to }4\\)"
     ],
     "answer": 0,
-    "explain": "(8)/(5)/(6)/(4)=(8)/(5)*(4)/(6)=(16)/(15), i.e. 16 to 15."
+    "explain": "\\(\\frac{8}{5}\\div\\frac{6}{4}=\\frac{8}{5}\\times\\frac{4}{6}=\\frac{16}{15}\\), i.e. \\(16\\) to \\(15\\)."
   },
   {
     "sourceId": "module2-158",
@@ -2965,16 +2965,16 @@
     "section": "math",
     "topic": "What a change does to a ratio",
     "type": "multiple-choice",
-    "text": "The ratio of two positive numbers is 3:2. When 4 is added to each number, the ratio becomes 19:14. What is the larger of the original numbers?",
+    "text": "The ratio of two positive numbers is \\(3:2\\). When 4 is added to each number, the ratio becomes \\(19:14\\). What is the larger of the original numbers?",
     "options": [
-      "10",
-      "15",
-      "18",
-      "19",
-      "11"
+      "\\(\\displaystyle 10\\)",
+      "\\(\\displaystyle 15\\)",
+      "\\(\\displaystyle 18\\)",
+      "\\(\\displaystyle 19\\)",
+      "\\(\\displaystyle 11\\)"
     ],
     "answer": 1,
-    "explain": "Write 3k and 2k: (3k+4)/(2k+4)=(19)/(14) gives k=5, so the larger is 15."
+    "explain": "Write \\(3k\\) and \\(2k\\): \\(\\frac{3k+4}{2k+4}=\\frac{19}{14}\\) gives \\(k=5\\), so the larger is \\(15\\)."
   },
   {
     "sourceId": "module2-159",
@@ -2984,16 +2984,16 @@
     "section": "math",
     "topic": "Profit: of the cost, or of the price?",
     "type": "multiple-choice",
-    "text": "It cost a company a total of $3,700 to make and sell 1000 items. If the company sold each item for $3.90, what was the company's profit per item?",
+    "text": "It cost a company a total of \\$3,700 to make and sell 1000 items. If the company sold each item for \\$3.90, what was the company's profit per item?",
     "options": [
-      "$1.05",
-      "$0.20",
-      "$3.70",
-      "$3.90",
-      "$2"
+      "\\(\\displaystyle \\$1.05\\)",
+      "\\(\\displaystyle \\$0.20\\)",
+      "\\(\\displaystyle \\$3.70\\)",
+      "\\(\\displaystyle \\$3.90\\)",
+      "\\(\\displaystyle \\$2\\)"
     ],
     "answer": 1,
-    "explain": "Cost per item =($3,700)/(1000)=$3.70; profit per item =$3.90-$3.70=$0.20."
+    "explain": "Cost per item \\(=\\frac{\\$3,700}{1000}=\\$3.70\\); profit per item \\(=\\$3.90-\\$3.70=\\$0.20\\)."
   },
   {
     "sourceId": "module2-160",
@@ -3003,16 +3003,16 @@
     "section": "math",
     "topic": "Profit: of the cost, or of the price?",
     "type": "multiple-choice",
-    "text": "A shop buys a lamp for $40 and sells it for $70. The profit is what percent of the cost?",
+    "text": "A shop buys a lamp for \\$40 and sells it for \\$70. The profit is what percent of the cost?",
     "options": [
-      "175%",
-      "42.86%",
-      "70%",
-      "85%",
-      "75%"
+      "\\(\\displaystyle 175\\%\\)",
+      "\\(\\displaystyle 42.86\\%\\)",
+      "\\(\\displaystyle 70\\%\\)",
+      "\\(\\displaystyle 85\\%\\)",
+      "\\(\\displaystyle 75\\%\\)"
     ],
     "answer": 4,
-    "explain": "Profit =$30; percent of cost =($30)/(40)*100=75%."
+    "explain": "Profit \\(=\\$30\\); percent of cost \\(=\\frac{\\$30}{40}\\times100=75\\%\\)."
   },
   {
     "sourceId": "module2-161",
@@ -3022,16 +3022,16 @@
     "section": "math",
     "topic": "Profit: of the cost, or of the price?",
     "type": "multiple-choice",
-    "text": "A seller buys an item for $280 and sells it for $350. The profit is what percent of the selling price?",
+    "text": "A seller buys an item for \\$280 and sells it for \\$350. The profit is what percent of the selling price?",
     "options": [
-      "15%",
-      "20%",
-      "22%",
-      "25%",
-      "80%"
+      "\\(\\displaystyle 15\\%\\)",
+      "\\(\\displaystyle 20\\%\\)",
+      "\\(\\displaystyle 22\\%\\)",
+      "\\(\\displaystyle 25\\%\\)",
+      "\\(\\displaystyle 80\\%\\)"
     ],
     "answer": 1,
-    "explain": "Margin is measured on the price: (70)/(350)*100=20%."
+    "explain": "Margin is measured on the price: \\(\\frac{70}{350}\\times100=20\\%\\)."
   },
   {
     "sourceId": "module2-162",
@@ -3041,16 +3041,16 @@
     "section": "math",
     "topic": "Profit: of the cost, or of the price?",
     "type": "multiple-choice",
-    "text": "A dealer sells a camera for $84, making a profit of 40% of the cost. What was the cost?",
+    "text": "A dealer sells a camera for \\$84, making a profit of 40% of the cost. What was the cost?",
     "options": [
-      "$44",
-      "$60",
-      "$117.60",
-      "$50.40",
-      "$42"
+      "\\(\\displaystyle \\$44\\)",
+      "\\(\\displaystyle \\$60\\)",
+      "\\(\\displaystyle \\$117.60\\)",
+      "\\(\\displaystyle \\$50.40\\)",
+      "\\(\\displaystyle \\$42\\)"
     ],
     "answer": 1,
-    "explain": "S=1.4 C C=($84)/(1.4)=$60."
+    "explain": "\\(S=1.4\\,C\\Rightarrow C=\\frac{\\$84}{1.4}=\\$60\\)."
   },
   {
     "sourceId": "module2-163",
@@ -3060,16 +3060,16 @@
     "section": "math",
     "topic": "Profit: of the cost, or of the price?",
     "type": "multiple-choice",
-    "text": "A company sells 1000 units at $15 each. The variable cost is $6 per unit and there is a fixed cost of $500. What is the total profit?",
+    "text": "A company sells 1000 units at \\$15 each. The variable cost is \\$6 per unit and there is a fixed cost of \\$500. What is the total profit?",
     "options": [
-      "$9,500",
-      "$8,500",
-      "$8,000",
-      "$9,000",
-      "$14,500"
+      "\\(\\displaystyle \\$9{,}500\\)",
+      "\\(\\displaystyle \\$8{,}500\\)",
+      "\\(\\displaystyle \\$8{,}000\\)",
+      "\\(\\displaystyle \\$9{,}000\\)",
+      "\\(\\displaystyle \\$14{,}500\\)"
     ],
     "answer": 1,
-    "explain": "1000(15-6)-500=$8,500."
+    "explain": "\\(1000(15-6)-500=\\$8,500\\)."
   },
   {
     "sourceId": "module2-164",
@@ -3079,7 +3079,7 @@
     "section": "math",
     "topic": "Profit: of the cost, or of the price?",
     "type": "quantitative-comparison",
-    "text": "An item costs $220 and is sold for $235.\nQuantity A: The profit as a percent of the selling price\nQuantity B: 5%",
+    "text": "An item costs \\$220 and is sold for \\$235.\nQuantity A: The profit as a percent of the selling price\nQuantity B: \\(5\\%\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -3087,7 +3087,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 0,
-    "explain": "Profit =15; (15)/(235)*100about6.38% versus 5: answer A."
+    "explain": "Profit \\(=15\\); \\(\\frac{15}{235}\\times100\\approx6.38\\%\\) versus 5: answer A."
   },
   {
     "sourceId": "module2-165",
@@ -3097,16 +3097,16 @@
     "section": "math",
     "topic": "Profit: of the cost, or of the price?",
     "type": "multiple-choice",
-    "text": "A bakery has fixed costs of $1600. Each loaf sells for $14 and costs $10 to make. How many loaves must be sold to break even?",
+    "text": "A bakery has fixed costs of \\$1600. Each loaf sells for \\$14 and costs \\$10 to make. How many loaves must be sold to break even?",
     "options": [
-      "114.29",
-      "66.67",
-      "420",
-      "400",
-      "160"
+      "\\(\\displaystyle 114.29\\)",
+      "\\(\\displaystyle 66.67\\)",
+      "\\(\\displaystyle 420\\)",
+      "\\(\\displaystyle 400\\)",
+      "\\(\\displaystyle 160\\)"
     ],
     "answer": 3,
-    "explain": "Break-even: 4 n=1600, so n=(1600)/(4)=400."
+    "explain": "Break-even: \\(4\\,n=1600\\), so \\(n=\\frac{1600}{4}=400\\)."
   },
   {
     "sourceId": "module2-166",
@@ -3116,16 +3116,16 @@
     "section": "math",
     "topic": "Profit: of the cost, or of the price?",
     "type": "multiple-choice",
-    "text": "It cost a company a total of $4,800 to make and sell 3000 items. If the company sold each item for $2.20, what was the company's profit per item?",
+    "text": "It cost a company a total of \\$4,800 to make and sell 3000 items. If the company sold each item for \\$2.20, what was the company's profit per item?",
     "options": [
-      "$1.38",
-      "$6",
-      "$0.60",
-      "$2.20",
-      "$1.60"
+      "\\(\\displaystyle \\$1.38\\)",
+      "\\(\\displaystyle \\$6\\)",
+      "\\(\\displaystyle \\$0.60\\)",
+      "\\(\\displaystyle \\$2.20\\)",
+      "\\(\\displaystyle \\$1.60\\)"
     ],
     "answer": 2,
-    "explain": "Cost per item =($4,800)/(3000)=$1.60; profit per item =$2.20-$1.60=$0.60."
+    "explain": "Cost per item \\(=\\frac{\\$4,800}{3000}=\\$1.60\\); profit per item \\(=\\$2.20-\\$1.60=\\$0.60\\)."
   },
   {
     "sourceId": "module2-167",
@@ -3135,16 +3135,16 @@
     "section": "math",
     "topic": "Profit: of the cost, or of the price?",
     "type": "multiple-choice",
-    "text": "A shop buys a lamp for $60 and sells it for $90. The profit is what percent of the cost?",
+    "text": "A shop buys a lamp for \\$60 and sells it for \\$90. The profit is what percent of the cost?",
     "options": [
-      "60%",
-      "33.33%",
-      "45%",
-      "50%",
-      "150%"
+      "\\(\\displaystyle 60\\%\\)",
+      "\\(\\displaystyle 33.33\\%\\)",
+      "\\(\\displaystyle 45\\%\\)",
+      "\\(\\displaystyle 50\\%\\)",
+      "\\(\\displaystyle 150\\%\\)"
     ],
     "answer": 3,
-    "explain": "Profit =$30; percent of cost =($30)/(60)*100=50%."
+    "explain": "Profit \\(=\\$30\\); percent of cost \\(=\\frac{\\$30}{60}\\times100=50\\%\\)."
   },
   {
     "sourceId": "module2-168",
@@ -3154,16 +3154,16 @@
     "section": "math",
     "topic": "Profit: of the cost, or of the price?",
     "type": "multiple-choice",
-    "text": "A seller buys an item for $40 and sells it for $50. The profit is what percent of the selling price?",
+    "text": "A seller buys an item for \\$40 and sells it for \\$50. The profit is what percent of the selling price?",
     "options": [
-      "20%",
-      "80%",
-      "25%",
-      "22%",
-      "15%"
+      "\\(\\displaystyle 20\\%\\)",
+      "\\(\\displaystyle 80\\%\\)",
+      "\\(\\displaystyle 25\\%\\)",
+      "\\(\\displaystyle 22\\%\\)",
+      "\\(\\displaystyle 15\\%\\)"
     ],
     "answer": 0,
-    "explain": "Margin is measured on the price: (10)/(50)*100=20%."
+    "explain": "Margin is measured on the price: \\(\\frac{10}{50}\\times100=20\\%\\)."
   },
   {
     "sourceId": "module2-169",
@@ -3173,16 +3173,16 @@
     "section": "math",
     "topic": "Profit: of the cost, or of the price?",
     "type": "multiple-choice",
-    "text": "A dealer sells a camera for $44, making a profit of 10% of the cost. What was the cost?",
+    "text": "A dealer sells a camera for \\$44, making a profit of 10% of the cost. What was the cost?",
     "options": [
-      "$34",
-      "$39.60",
-      "$48.40",
-      "$22",
-      "$40"
+      "\\(\\displaystyle \\$34\\)",
+      "\\(\\displaystyle \\$39.60\\)",
+      "\\(\\displaystyle \\$48.40\\)",
+      "\\(\\displaystyle \\$22\\)",
+      "\\(\\displaystyle \\$40\\)"
     ],
     "answer": 4,
-    "explain": "S=1.1 C C=($44)/(1.1)=$40."
+    "explain": "\\(S=1.1\\,C\\Rightarrow C=\\frac{\\$44}{1.1}=\\$40\\)."
   },
   {
     "sourceId": "module2-170",
@@ -3192,16 +3192,16 @@
     "section": "math",
     "topic": "Profit: of the cost, or of the price?",
     "type": "multiple-choice",
-    "text": "A company sells 800 units at $12 each. The variable cost is $6 per unit and there is a fixed cost of $800. What is the total profit?",
+    "text": "A company sells 800 units at \\$12 each. The variable cost is \\$6 per unit and there is a fixed cost of \\$800. What is the total profit?",
     "options": [
-      "$8,800",
-      "$4,800",
-      "$3,200",
-      "$5,600",
-      "$4,000"
+      "\\(\\displaystyle \\$8{,}800\\)",
+      "\\(\\displaystyle \\$4{,}800\\)",
+      "\\(\\displaystyle \\$3{,}200\\)",
+      "\\(\\displaystyle \\$5{,}600\\)",
+      "\\(\\displaystyle \\$4{,}000\\)"
     ],
     "answer": 4,
-    "explain": "800(12-6)-800=$4,000."
+    "explain": "\\(800(12-6)-800=\\$4,000\\)."
   },
   {
     "sourceId": "module2-171",
@@ -3211,7 +3211,7 @@
     "section": "math",
     "topic": "Profit: of the cost, or of the price?",
     "type": "quantitative-comparison",
-    "text": "An item costs $80 and is sold for $150.\nQuantity A: The profit as a percent of the selling price\nQuantity B: 44%",
+    "text": "An item costs \\$80 and is sold for \\$150.\nQuantity A: The profit as a percent of the selling price\nQuantity B: \\(44\\%\\)",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -3219,7 +3219,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 0,
-    "explain": "Profit =70; (70)/(150)*100about46.67% versus 44: answer A."
+    "explain": "Profit \\(=70\\); \\(\\frac{70}{150}\\times100\\approx46.67\\%\\) versus 44: answer A."
   },
   {
     "sourceId": "module2-172",
@@ -3229,16 +3229,16 @@
     "section": "math",
     "topic": "Profit: of the cost, or of the price?",
     "type": "multiple-choice",
-    "text": "A bakery has fixed costs of $500. Each loaf sells for $7 and costs $5 to make. How many loaves must be sold to break even?",
+    "text": "A bakery has fixed costs of \\$500. Each loaf sells for \\$7 and costs \\$5 to make. How many loaves must be sold to break even?",
     "options": [
-      "100",
-      "41.67",
-      "71.43",
-      "250",
-      "270"
+      "\\(\\displaystyle 100\\)",
+      "\\(\\displaystyle 41.67\\)",
+      "\\(\\displaystyle 71.43\\)",
+      "\\(\\displaystyle 250\\)",
+      "\\(\\displaystyle 270\\)"
     ],
     "answer": 3,
-    "explain": "Break-even: 2 n=500, so n=(500)/(2)=250."
+    "explain": "Break-even: \\(2\\,n=500\\), so \\(n=\\frac{500}{2}=250\\)."
   },
   {
     "sourceId": "module2-173",
@@ -3248,16 +3248,16 @@
     "section": "math",
     "topic": "Discounts, and marking up first",
     "type": "multiple-choice",
-    "text": "The sale price of a certain radio is 20 percent less than the list price and 50 percent greater than the wholesale price. If the wholesale price is $80, what is the list price?",
+    "text": "The sale price of a certain radio is 20 percent less than the list price and 50 percent greater than the wholesale price. If the wholesale price is \\$80, what is the list price?",
     "options": [
-      "$150",
-      "$165",
-      "$136",
-      "$144",
-      "$120"
+      "\\(\\displaystyle \\$150\\)",
+      "\\(\\displaystyle \\$165\\)",
+      "\\(\\displaystyle \\$136\\)",
+      "\\(\\displaystyle \\$144\\)",
+      "\\(\\displaystyle \\$120\\)"
     ],
     "answer": 0,
-    "explain": "Sale =80*1.5=$120; sale is 0.8 of list, so list =$120/0.8=$150."
+    "explain": "Sale \\(=80\\times1.5=\\$120\\); sale is \\(0.8\\) of list, so list \\(=\\$120\\div0.8=\\$150\\)."
   },
   {
     "sourceId": "module2-174",
@@ -3269,14 +3269,14 @@
     "type": "multiple-choice",
     "text": "A shop marks up its cost by 50% to set the list price, then sells the item at a 10% discount from the list price. What is the shop's percent profit on cost?",
     "options": [
-      "38.5%",
-      "40%",
-      "50%",
-      "60%",
-      "35%"
+      "\\(\\displaystyle 38.5\\%\\)",
+      "\\(\\displaystyle 40\\%\\)",
+      "\\(\\displaystyle 50\\%\\)",
+      "\\(\\displaystyle 60\\%\\)",
+      "\\(\\displaystyle 35\\%\\)"
     ],
     "answer": 4,
-    "explain": "Cost 100 to list 150 to sale 135; profit 35% of cost."
+    "explain": "Cost \\(100\\to\\) list \\(150\\to\\) sale \\(135\\); profit \\(35\\%\\) of cost."
   },
   {
     "sourceId": "module2-175",
@@ -3286,16 +3286,16 @@
     "section": "math",
     "topic": "Discounts, and marking up first",
     "type": "multiple-choice",
-    "text": "A coat is sold for $176 after a 20% discount from the list price. What was the list price?",
+    "text": "A coat is sold for \\$176 after a 20% discount from the list price. What was the list price?",
     "options": [
-      "$211.20",
-      "$352",
-      "$220",
-      "$196",
-      "$210.20"
+      "\\(\\displaystyle \\$211.20\\)",
+      "\\(\\displaystyle \\$352\\)",
+      "\\(\\displaystyle \\$220\\)",
+      "\\(\\displaystyle \\$196\\)",
+      "\\(\\displaystyle \\$210.20\\)"
     ],
     "answer": 2,
-    "explain": "List =$176/0.8=$220."
+    "explain": "List \\(=\\$176\\div0.8=\\$220\\)."
   },
   {
     "sourceId": "module2-176",
@@ -3305,16 +3305,16 @@
     "section": "math",
     "topic": "Discounts, and marking up first",
     "type": "multiple-choice",
-    "text": "A table lists for $100. It is discounted by 10%, and the reduced price is then discounted by a further 20%. What is the final price?",
+    "text": "A table lists for \\$100. It is discounted by 10%, and the reduced price is then discounted by a further 20%. What is the final price?",
     "options": [
-      "$90",
-      "$72",
-      "$97",
-      "$80",
-      "$70"
+      "\\(\\displaystyle \\$90\\)",
+      "\\(\\displaystyle \\$72\\)",
+      "\\(\\displaystyle \\$97\\)",
+      "\\(\\displaystyle \\$80\\)",
+      "\\(\\displaystyle \\$70\\)"
     ],
     "answer": 1,
-    "explain": "100*0.9*0.8=$72."
+    "explain": "\\(100\\times0.9\\times0.8=\\$72\\)."
   },
   {
     "sourceId": "module2-177",
@@ -3324,16 +3324,16 @@
     "section": "math",
     "topic": "Discounts, and marking up first",
     "type": "multiple-choice",
-    "text": "A retailer buys a chair for $60, marks the price up by 25%, and then sells it at a 40% discount off the marked price. What is the selling price?",
+    "text": "A retailer buys a chair for \\$60, marks the price up by 25%, and then sells it at a 40% discount off the marked price. What is the selling price?",
     "options": [
-      "$51",
-      "$45",
-      "$36",
-      "$75",
-      "$60"
+      "\\(\\displaystyle \\$51\\)",
+      "\\(\\displaystyle \\$45\\)",
+      "\\(\\displaystyle \\$36\\)",
+      "\\(\\displaystyle \\$75\\)",
+      "\\(\\displaystyle \\$60\\)"
     ],
     "answer": 1,
-    "explain": "60*1.25*0.6=$45."
+    "explain": "\\(60\\times1.25\\times0.6=\\$45\\)."
   },
   {
     "sourceId": "module2-178",
@@ -3345,14 +3345,14 @@
     "type": "multiple-choice",
     "text": "By what percent must a store mark up its cost to set a list price that yields a 20% profit on cost after a 40% discount from the list price?",
     "options": [
-      "60%",
-      "55%",
-      "20%",
-      "100%",
-      "30%"
+      "\\(\\displaystyle 60\\%\\)",
+      "\\(\\displaystyle 55\\%\\)",
+      "\\(\\displaystyle 20\\%\\)",
+      "\\(\\displaystyle 100\\%\\)",
+      "\\(\\displaystyle 30\\%\\)"
     ],
     "answer": 3,
-    "explain": "Need list *0.6=1.2* cost, so list =2 cost: markup 100%."
+    "explain": "Need list \\(\\times0.6=1.2\\times\\) cost, so list \\(=2\\) cost: markup \\(100\\%\\)."
   },
   {
     "sourceId": "module2-179",
@@ -3362,7 +3362,7 @@
     "section": "math",
     "topic": "Discounts, and marking up first",
     "type": "quantitative-comparison",
-    "text": "A bike's list price is $800.\nQuantity A: The price after successive discounts of 20% and then 30%\nQuantity B: The price after a single discount of 50%",
+    "text": "A bike's list price is \\$800.\nQuantity A: The price after successive discounts of 20% and then 30%\nQuantity B: The price after a single discount of 50%",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -3370,7 +3370,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 0,
-    "explain": "Successive: 800*0.8*0.7=$448; single: 800*0.5=$400. The second discount applies to a smaller base, so A is greater."
+    "explain": "Successive: \\(800\\times0.8\\times0.7=\\$448\\); single: \\(800\\times0.5=\\$400\\). The second discount applies to a smaller base, so A is greater."
   },
   {
     "sourceId": "module2-180",
@@ -3380,16 +3380,16 @@
     "section": "math",
     "topic": "Discounts, and marking up first",
     "type": "multiple-choice",
-    "text": "The sale price of a certain radio is 25 percent less than the list price and 20 percent greater than the wholesale price. If the wholesale price is $20, what is the list price?",
+    "text": "The sale price of a certain radio is 25 percent less than the list price and 20 percent greater than the wholesale price. If the wholesale price is \\$20, what is the list price?",
     "options": [
-      "$30",
-      "$24",
-      "$29",
-      "$32",
-      "$35.20"
+      "\\(\\displaystyle \\$30\\)",
+      "\\(\\displaystyle \\$24\\)",
+      "\\(\\displaystyle \\$29\\)",
+      "\\(\\displaystyle \\$32\\)",
+      "\\(\\displaystyle \\$35.20\\)"
     ],
     "answer": 3,
-    "explain": "Sale =20*1.2=$24; sale is 0.75 of list, so list =$24/0.75=$32."
+    "explain": "Sale \\(=20\\times1.2=\\$24\\); sale is \\(0.75\\) of list, so list \\(=\\$24\\div0.75=\\$32\\)."
   },
   {
     "sourceId": "module2-181",
@@ -3401,14 +3401,14 @@
     "type": "multiple-choice",
     "text": "A shop marks up its cost by 50% to set the list price, then sells the item at a 30% discount from the list price. What is the shop's percent profit on cost?",
     "options": [
-      "50%",
-      "5%",
-      "20%",
-      "10%",
-      "80%"
+      "\\(\\displaystyle 50\\%\\)",
+      "\\(\\displaystyle 5\\%\\)",
+      "\\(\\displaystyle 20\\%\\)",
+      "\\(\\displaystyle 10\\%\\)",
+      "\\(\\displaystyle 80\\%\\)"
     ],
     "answer": 1,
-    "explain": "Cost 100 to list 150 to sale 105; profit 5% of cost."
+    "explain": "Cost \\(100\\to\\) list \\(150\\to\\) sale \\(105\\); profit \\(5\\%\\) of cost."
   },
   {
     "sourceId": "module2-182",
@@ -3418,16 +3418,16 @@
     "section": "math",
     "topic": "Discounts, and marking up first",
     "type": "multiple-choice",
-    "text": "A coat is sold for $192 after a 20% discount from the list price. What was the list price?",
+    "text": "A coat is sold for \\$192 after a 20% discount from the list price. What was the list price?",
     "options": [
-      "$229.40",
-      "$240",
-      "$230.40",
-      "$212",
-      "$384"
+      "\\(\\displaystyle \\$229.40\\)",
+      "\\(\\displaystyle \\$240\\)",
+      "\\(\\displaystyle \\$230.40\\)",
+      "\\(\\displaystyle \\$212\\)",
+      "\\(\\displaystyle \\$384\\)"
     ],
     "answer": 1,
-    "explain": "List =$192/0.8=$240."
+    "explain": "List \\(=\\$192\\div0.8=\\$240\\)."
   },
   {
     "sourceId": "module2-183",
@@ -3437,16 +3437,16 @@
     "section": "math",
     "topic": "Discounts, and marking up first",
     "type": "multiple-choice",
-    "text": "A table lists for $100. It is discounted by 20%, and the reduced price is then discounted by a further 30%. What is the final price?",
+    "text": "A table lists for \\$100. It is discounted by 20%, and the reduced price is then discounted by a further 30%. What is the final price?",
     "options": [
-      "$81",
-      "$50",
-      "$60",
-      "$80",
-      "$56"
+      "\\(\\displaystyle \\$81\\)",
+      "\\(\\displaystyle \\$50\\)",
+      "\\(\\displaystyle \\$60\\)",
+      "\\(\\displaystyle \\$80\\)",
+      "\\(\\displaystyle \\$56\\)"
     ],
     "answer": 4,
-    "explain": "100*0.8*0.7=$56."
+    "explain": "\\(100\\times0.8\\times0.7=\\$56\\)."
   },
   {
     "sourceId": "module2-184",
@@ -3456,16 +3456,16 @@
     "section": "math",
     "topic": "Discounts, and marking up first",
     "type": "multiple-choice",
-    "text": "A retailer buys a chair for $60, marks the price up by 60%, and then sells it at a 40% discount off the marked price. What is the selling price?",
+    "text": "A retailer buys a chair for \\$60, marks the price up by 60%, and then sells it at a 40% discount off the marked price. What is the selling price?",
     "options": [
-      "$57.60",
-      "$96",
-      "$72",
-      "$36",
-      "$60"
+      "\\(\\displaystyle \\$57.60\\)",
+      "\\(\\displaystyle \\$96\\)",
+      "\\(\\displaystyle \\$72\\)",
+      "\\(\\displaystyle \\$36\\)",
+      "\\(\\displaystyle \\$60\\)"
     ],
     "answer": 0,
-    "explain": "60*1.6*0.6=$57.60."
+    "explain": "\\(60\\times1.6\\times0.6=\\$57.60\\)."
   },
   {
     "sourceId": "module2-185",
@@ -3477,14 +3477,14 @@
     "type": "multiple-choice",
     "text": "By what percent must a store mark up its cost to set a list price that yields a 50% profit on cost after a 25% discount from the list price?",
     "options": [
-      "100%",
-      "50%",
-      "70%",
-      "37.5%",
-      "75%"
+      "\\(\\displaystyle 100\\%\\)",
+      "\\(\\displaystyle 50\\%\\)",
+      "\\(\\displaystyle 70\\%\\)",
+      "\\(\\displaystyle 37.5\\%\\)",
+      "\\(\\displaystyle 75\\%\\)"
     ],
     "answer": 0,
-    "explain": "Need list *0.75=1.5* cost, so list =2 cost: markup 100%."
+    "explain": "Need list \\(\\times0.75=1.5\\times\\) cost, so list \\(=2\\) cost: markup \\(100\\%\\)."
   },
   {
     "sourceId": "module2-186",
@@ -3494,7 +3494,7 @@
     "section": "math",
     "topic": "Discounts, and marking up first",
     "type": "quantitative-comparison",
-    "text": "A bike's list price is $600.\nQuantity A: The price after successive discounts of 30% and then 20%\nQuantity B: The price after a single discount of 50%",
+    "text": "A bike's list price is \\$600.\nQuantity A: The price after successive discounts of 30% and then 20%\nQuantity B: The price after a single discount of 50%",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -3502,7 +3502,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 0,
-    "explain": "Successive: 600*0.7*0.8=$336; single: 600*0.5=$300. The second discount applies to a smaller base, so A is greater."
+    "explain": "Successive: \\(600\\times0.7\\times0.8=\\$336\\); single: \\(600\\times0.5=\\$300\\). The second discount applies to a smaller base, so A is greater."
   },
   {
     "sourceId": "module2-187",
@@ -3512,16 +3512,16 @@
     "section": "math",
     "topic": "Simple and compound interest",
     "type": "multiple-choice",
-    "text": "What is the simple interest earned on $2,500 at 8% per year for 4 years?",
+    "text": "What is the simple interest earned on \\$2,500 at 8% per year for 4 years?",
     "options": [
-      "$901.22",
-      "$8,000",
-      "$800",
-      "$3,300",
-      "$200"
+      "\\(\\displaystyle \\$901.22\\)",
+      "\\(\\displaystyle \\$8{,}000\\)",
+      "\\(\\displaystyle \\$800\\)",
+      "\\(\\displaystyle \\$3{,}300\\)",
+      "\\(\\displaystyle \\$200\\)"
     ],
     "answer": 2,
-    "explain": "I=Prt=2500*0.08*4=$800."
+    "explain": "\\(I=Prt=2500\\times0.08\\times4=\\$800\\)."
   },
   {
     "sourceId": "module2-188",
@@ -3531,16 +3531,16 @@
     "section": "math",
     "topic": "Simple and compound interest",
     "type": "multiple-choice",
-    "text": "$3,000 is invested at 10% interest compounded annually. What is the balance after 2 years?",
+    "text": "\\$3,000 is invested at 10% interest compounded annually. What is the balance after 2 years?",
     "options": [
-      "$3,630",
-      "$3,300",
-      "$3,600",
-      "$4,200",
-      "$3,730"
+      "\\(\\displaystyle \\$3{,}630\\)",
+      "\\(\\displaystyle \\$3{,}300\\)",
+      "\\(\\displaystyle \\$3{,}600\\)",
+      "\\(\\displaystyle \\$4{,}200\\)",
+      "\\(\\displaystyle \\$3{,}730\\)"
     ],
     "answer": 0,
-    "explain": "3000*(1.1)^2=$3,630."
+    "explain": "\\(3000\\times(1.1)^{2}=\\$3,630\\)."
   },
   {
     "sourceId": "module2-189",
@@ -3550,16 +3550,16 @@
     "section": "math",
     "topic": "Simple and compound interest",
     "type": "multiple-choice",
-    "text": "How much more interest is earned in 2 years on $5,000 at 20% compounded annually than at 20% simple interest?",
+    "text": "How much more interest is earned in 2 years on \\$5,000 at 20% compounded annually than at 20% simple interest?",
     "options": [
-      "$400",
-      "$200",
-      "$2,000",
-      "$210",
-      "$1,000"
+      "\\(\\displaystyle \\$400\\)",
+      "\\(\\displaystyle \\$200\\)",
+      "\\(\\displaystyle \\$2{,}000\\)",
+      "\\(\\displaystyle \\$210\\)",
+      "\\(\\displaystyle \\$1{,}000\\)"
     ],
     "answer": 1,
-    "explain": "Compound minus simple over two years is P r^2=5000*0.2^2=$200."
+    "explain": "Compound minus simple over two years is \\(P r^2=5000\\times0.2^2=\\$200\\)."
   },
   {
     "sourceId": "module2-190",
@@ -3571,14 +3571,14 @@
     "type": "multiple-choice",
     "text": "At a simple interest rate of 5% per year, how many years are needed for an investment to earn interest equal to the original principal?",
     "options": [
-      "40",
-      "25",
-      "10",
-      "5",
-      "20"
+      "\\(\\displaystyle 40\\)",
+      "\\(\\displaystyle 25\\)",
+      "\\(\\displaystyle 10\\)",
+      "\\(\\displaystyle 5\\)",
+      "\\(\\displaystyle 20\\)"
     ],
     "answer": 4,
-    "explain": "Prt=P t=(1)/(0.05)=20 years."
+    "explain": "\\(Prt=P\\Rightarrow t=\\frac{1}{0.05}=20\\) years."
   },
   {
     "sourceId": "module2-191",
@@ -3588,16 +3588,16 @@
     "section": "math",
     "topic": "Simple and compound interest",
     "type": "multiple-choice",
-    "text": "An account earns 10% interest compounded annually. After 3 years its balance is $9,317. What was the initial deposit?",
+    "text": "An account earns 10% interest compounded annually. After 3 years its balance is \\$9,317. What was the initial deposit?",
     "options": [
-      "$7,166.92",
-      "$6,521.90",
-      "$9,217",
-      "$8,385.30",
-      "$7,000"
+      "\\(\\displaystyle \\$7{,}166.92\\)",
+      "\\(\\displaystyle \\$6{,}521.90\\)",
+      "\\(\\displaystyle \\$9{,}217\\)",
+      "\\(\\displaystyle \\$8{,}385.30\\)",
+      "\\(\\displaystyle \\$7{,}000\\)"
     ],
     "answer": 4,
-    "explain": "P=$9,317/(1.1)^3=$7,000."
+    "explain": "\\(P=\\$9,317\\div(1.1)^{3}=\\$7,000\\)."
   },
   {
     "sourceId": "module2-192",
@@ -3607,7 +3607,7 @@
     "section": "math",
     "topic": "Simple and compound interest",
     "type": "quantitative-comparison",
-    "text": "$5,000 is invested for 2 years at 5% per year.\nQuantity A: The interest earned if compounded annually\nQuantity B: The interest earned if it is simple interest",
+    "text": "\\$5,000 is invested for 2 years at 5% per year.\nQuantity A: The interest earned if compounded annually\nQuantity B: The interest earned if it is simple interest",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -3615,7 +3615,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 0,
-    "explain": "Compound interest in year 2 is paid on a larger balance, so A exceeds B by Pr^2=$12.50."
+    "explain": "Compound interest in year 2 is paid on a larger balance, so A exceeds B by \\(Pr^2=\\$12.50\\)."
   },
   {
     "sourceId": "module2-193",
@@ -3625,16 +3625,16 @@
     "section": "math",
     "topic": "Simple and compound interest",
     "type": "multiple-choice",
-    "text": "A deposit of $5,000 earns $450 in simple interest over 3 years. What is the annual interest rate?",
+    "text": "A deposit of \\$5,000 earns \\$450 in simple interest over 3 years. What is the annual interest rate?",
     "options": [
-      "150%",
-      "9%",
-      "6%",
-      "4%",
-      "3%"
+      "\\(\\displaystyle 150\\%\\)",
+      "\\(\\displaystyle 9\\%\\)",
+      "\\(\\displaystyle 6\\%\\)",
+      "\\(\\displaystyle 4\\%\\)",
+      "\\(\\displaystyle 3\\%\\)"
     ],
     "answer": 4,
-    "explain": "r=(I)/(Pt)=(450)/(5000*3)=3%."
+    "explain": "\\(r=\\frac{I}{Pt}=\\frac{450}{5000\\times3}=3\\%\\)."
   },
   {
     "sourceId": "module2-194",
@@ -3644,16 +3644,16 @@
     "section": "math",
     "topic": "Simple and compound interest",
     "type": "multiple-choice",
-    "text": "What is the simple interest earned on $2,000 at 4% per year for 2 years?",
+    "text": "What is the simple interest earned on \\$2,000 at 4% per year for 2 years?",
     "options": [
-      "$2,160",
-      "$80",
-      "$1,600",
-      "$160",
-      "$163.20"
+      "\\(\\displaystyle \\$2{,}160\\)",
+      "\\(\\displaystyle \\$80\\)",
+      "\\(\\displaystyle \\$1{,}600\\)",
+      "\\(\\displaystyle \\$160\\)",
+      "\\(\\displaystyle \\$163.20\\)"
     ],
     "answer": 3,
-    "explain": "I=Prt=2000*0.04*2=$160."
+    "explain": "\\(I=Prt=2000\\times0.04\\times2=\\$160\\)."
   },
   {
     "sourceId": "module2-195",
@@ -3663,16 +3663,16 @@
     "section": "math",
     "topic": "Simple and compound interest",
     "type": "multiple-choice",
-    "text": "$2,000 is invested at 5% interest compounded annually. What is the balance after 2 years?",
+    "text": "\\$2,000 is invested at 5% interest compounded annually. What is the balance after 2 years?",
     "options": [
-      "$2,305",
-      "$2,200",
-      "$2,400",
-      "$2,205",
-      "$2,100"
+      "\\(\\displaystyle \\$2{,}305\\)",
+      "\\(\\displaystyle \\$2{,}200\\)",
+      "\\(\\displaystyle \\$2{,}400\\)",
+      "\\(\\displaystyle \\$2{,}205\\)",
+      "\\(\\displaystyle \\$2{,}100\\)"
     ],
     "answer": 3,
-    "explain": "2000*(1.05)^2=$2,205."
+    "explain": "\\(2000\\times(1.05)^{2}=\\$2,205\\)."
   },
   {
     "sourceId": "module2-196",
@@ -3682,16 +3682,16 @@
     "section": "math",
     "topic": "Simple and compound interest",
     "type": "multiple-choice",
-    "text": "How much more interest is earned in 2 years on $1,000 at 20% compounded annually than at 20% simple interest?",
+    "text": "How much more interest is earned in 2 years on \\$1,000 at 20% compounded annually than at 20% simple interest?",
     "options": [
-      "$80",
-      "$50",
-      "$400",
-      "$200",
-      "$40"
+      "\\(\\displaystyle \\$80\\)",
+      "\\(\\displaystyle \\$50\\)",
+      "\\(\\displaystyle \\$400\\)",
+      "\\(\\displaystyle \\$200\\)",
+      "\\(\\displaystyle \\$40\\)"
     ],
     "answer": 4,
-    "explain": "Compound minus simple over two years is P r^2=1000*0.2^2=$40."
+    "explain": "Compound minus simple over two years is \\(P r^2=1000\\times0.2^2=\\$40\\)."
   },
   {
     "sourceId": "module2-197",
@@ -3703,14 +3703,14 @@
     "type": "multiple-choice",
     "text": "At a simple interest rate of 4% per year, how many years are needed for an investment to earn interest equal to the original principal?",
     "options": [
-      "50",
-      "30",
-      "12.5",
-      "4",
-      "25"
+      "\\(\\displaystyle 50\\)",
+      "\\(\\displaystyle 30\\)",
+      "\\(\\displaystyle 12.5\\)",
+      "\\(\\displaystyle 4\\)",
+      "\\(\\displaystyle 25\\)"
     ],
     "answer": 4,
-    "explain": "Prt=P t=(1)/(0.04)=25 years."
+    "explain": "\\(Prt=P\\Rightarrow t=\\frac{1}{0.04}=25\\) years."
   },
   {
     "sourceId": "module2-198",
@@ -3720,16 +3720,16 @@
     "section": "math",
     "topic": "Simple and compound interest",
     "type": "multiple-choice",
-    "text": "An account earns 20% interest compounded annually. After 2 years its balance is $3,600. What was the initial deposit?",
+    "text": "An account earns 20% interest compounded annually. After 2 years its balance is \\$3,600. What was the initial deposit?",
     "options": [
-      "$2,571.43",
-      "$2,160",
-      "$2,880",
-      "$3,500",
-      "$2,500"
+      "\\(\\displaystyle \\$2{,}571.43\\)",
+      "\\(\\displaystyle \\$2{,}160\\)",
+      "\\(\\displaystyle \\$2{,}880\\)",
+      "\\(\\displaystyle \\$3{,}500\\)",
+      "\\(\\displaystyle \\$2{,}500\\)"
     ],
     "answer": 4,
-    "explain": "P=$3,600/(1.2)^2=$2,500."
+    "explain": "\\(P=\\$3,600\\div(1.2)^{2}=\\$2,500\\)."
   },
   {
     "sourceId": "module2-199",
@@ -3739,7 +3739,7 @@
     "section": "math",
     "topic": "Simple and compound interest",
     "type": "quantitative-comparison",
-    "text": "$2,000 is invested for 2 years at 20% per year.\nQuantity A: The interest earned if compounded annually\nQuantity B: The interest earned if it is simple interest",
+    "text": "\\$2,000 is invested for 2 years at 20% per year.\nQuantity A: The interest earned if compounded annually\nQuantity B: The interest earned if it is simple interest",
     "options": [
       "Quantity A is greater",
       "Quantity B is greater",
@@ -3747,7 +3747,7 @@
       "The relationship cannot be determined from the information given"
     ],
     "answer": 0,
-    "explain": "Compound interest in year 2 is paid on a larger balance, so A exceeds B by Pr^2=$80."
+    "explain": "Compound interest in year 2 is paid on a larger balance, so A exceeds B by \\(Pr^2=\\$80\\)."
   },
   {
     "sourceId": "module2-200",
@@ -3757,15 +3757,15 @@
     "section": "math",
     "topic": "Simple and compound interest",
     "type": "multiple-choice",
-    "text": "A deposit of $2,500 earns $450 in simple interest over 3 years. What is the annual interest rate?",
+    "text": "A deposit of \\$2,500 earns \\$450 in simple interest over 3 years. What is the annual interest rate?",
     "options": [
-      "6%",
-      "12%",
-      "150%",
-      "7%",
-      "18%"
+      "\\(\\displaystyle 6\\%\\)",
+      "\\(\\displaystyle 12\\%\\)",
+      "\\(\\displaystyle 150\\%\\)",
+      "\\(\\displaystyle 7\\%\\)",
+      "\\(\\displaystyle 18\\%\\)"
     ],
     "answer": 0,
-    "explain": "r=(I)/(Pt)=(450)/(2500*3)=6%."
+    "explain": "\\(r=\\frac{I}{Pt}=\\frac{450}{2500\\times3}=6\\%\\)."
   }
 ]
