@@ -20,15 +20,20 @@ npm.cmd install
 npm.cmd start
 ```
 
-In Command Prompt, use `npm install` and `npm start`. The app runs at `http://localhost:3000` unless `PORT` is set in `.env`. If PowerShell says running `npm.ps1` is disabled, use the `npm.cmd` commands above.
+In Command Prompt, use `npm install` and `npm start`. The app runs at `http://localhost:4178` unless `PORT` is set in `.env`. If PowerShell says running `npm.ps1` is disabled, use the `npm.cmd` commands above.
 
 If startup reports a MongoDB connection error, check that `MONGODB_URI` is correct and that your database is running and reachable. For Atlas, allow your current IP in the cluster's network access settings.
 
 ## Community progress
-Progress sharing is private by default. From the dashboard, users can opt in to show their display name, 10-day plan completion, question accuracy, section scores, and study time to signed-in users. Email addresses and passwords are never shared. Open **Community** in the navigation to see opted-in progress.
+The **Community** page includes a leaderboard and selectable bar chart for vocabulary words learned, quiz wins, quizzes completed, quiz accuracy, practice questions and accuracy, study time, and study-plan completion. Quiz wins follow the quiz leaderboard ranking (highest score, then fastest time). All registered users' display names and progress are visible to signed-in users; email addresses and passwords are never shared.
+
+## All-work dashboard and personal planner
+The main dashboard combines study progress, your account profile, personal goals, daily goals, to-dos, upcoming quizzes, insights, and job application summaries. Its month calendar includes planner items, quiz dates, and job deadlines. Quiz tasks are marked complete when you submit the quiz. Personal planner items remain private to your account.
+
+You can assign a shared task to another registered user from the dashboard. Shared assignments are visible to all signed-in users; only the assignee can mark a task complete, and only its creator can delete it. The dashboard's completion percentage includes your own tasks, quizzes, and tasks assigned to you. The older `#/job-dashboard` link redirects to the unified dashboard.
 
 ## Shared job board
-Open **Job board** to browse the seeded opportunities, add a job, and track your own application status, applied date, follow-up status, and comments. Names, statuses, follow-up notes, and comments for tracked applications are visible to signed-in members on the board and **Apply dashboard**. Each application record belongs to its user; users can update only their own record. Seeded jobs are added automatically on startup without overwriting existing job details.
+Open **Job board** to browse the seeded opportunities, add a job, and track your own application status, applied date, follow-up status, and comments. Names, statuses, follow-up notes, and comments for tracked applications are visible to signed-in members on the board and main dashboard. Each application record belongs to its user; users can update only their own record. Seeded jobs are added automatically on startup without overwriting existing job details.
 
 ## Shared vocabulary and quiz sets
 The **Vocab** section includes all 27 GregMAT lists (809 unique words), visual emoji mnemonics, list-by-list known-word progress, searchable/filterable definitions, and flashcard practice. Progress is saved per signed-in user. The shared word bank also supports custom words with a meaning, practice sentence, memory note, importance rating, and tags. Existing and imported seed words are added automatically on startup without overwriting existing meanings.

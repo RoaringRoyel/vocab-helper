@@ -1,4 +1,4 @@
-// Extra pages: #/insights and #/resources. Plugs into the existing app via window.extraRoute.
+// Resource pages plug into the existing app via window.extraRoute.
 (() => {
   const st = document.createElement('style');
   st.textContent = `header{flex-wrap:wrap;gap:6px}nav{display:flex;flex-wrap:wrap;gap:4px 14px}
@@ -18,34 +18,6 @@
     return baseApi(m ? `/practice-extra?mode=${m[1]}` : p, b);
   };
 
-  const pctColor = p => p >= 75 ? 'var(--ok)' : p >= 50 ? '#d9a21b' : 'var(--no)';
-  const daysLeft = d => Math.ceil((new Date(d + 'T00:00:00') - new Date().setHours(0, 0, 0, 0)) / 864e5);
-
-  async function insights() {
-    const d = await api('/insights'), max = Math.max(60, ...d.last14.map(x => x.sec));
-    const exam = localStorage.getItem('examDate') || '';
-    const left = exam ? daysLeft(exam) : null;
-    const rows = d.topics.map(t => `<tr><td><span class="pill">${esc(t.section)}</span>${esc(t.topic)}</td>
-      <td style="width:35%"><div class="bar"><i style="width:${t.pct}%;background:${pctColor(t.pct)}"></i></div></td><td>${t.pct}%</td><td>${t.correct}/${t.attempted}</td><td>${t.avgSec}s</td></tr>`).join('');
-    shell(`<h2>Your insights</h2>
-    <div class="grid">
-      <div class="card stat"><small>Study streak</small><b>${d.streak} day${d.streak === 1 ? '' : 's'}</b><small>Best: ${d.best}</small></div>
-      <div class="card stat"><small>To review</small><b>${d.mistakes}</b><small>wrong answers</small></div>
-      <div class="card stat"><small>Weak topics</small><b>${d.weak}</b><small>under 60%</small></div>
-      <div class="card stat"><small>Exam countdown</small><b>${left === null ? '–' : left > 0 ? left + ' days' : left === 0 ? 'Today' : 'Done'}</b>
-        <input type="date" id="ed" value="${esc(exam)}" style="padding:5px;margin-top:6px"></div>
-    </div>
-    <div class="card"><h3>Practice smarter</h3><p><small>Short sets that target what you actually get wrong.</small></p>
-      <a class="btn" href="#/practice/0/daily">Daily challenge (5 Qs)</a>
-      <a class="btn alt" href="#/practice/0/mistakes">Mistake notebook (${d.mistakes})</a>
-      <a class="btn alt" href="#/practice/0/weak">Weak-topic drill</a></div>
-    <div class="card"><h3>Study time, last 14 days</h3>
-      <div class="spark">${d.last14.map(x => `<i class="${x.sec ? '' : 'z'}" style="height:${Math.max(4, 100 * x.sec / max)}%" title="${x.date}: ${fmt(x.sec)}"></i>`).join('')}</div>
-      <small>Hover a bar for the day and time. A grey bar means no study.</small></div>
-    <div class="card"><h3>Topic accuracy (weakest first)</h3>${rows ? `<div style="overflow-x:auto"><table class="tbl"><tr><th>Topic</th><th></th><th>Score</th><th>Right</th><th>Avg time</th></tr>${rows}</table></div>` : '<p>Answer some practice questions to see topic-wise accuracy.</p>'}</div>`);
-    $('#ed').onchange = e => { localStorage.setItem('examDate', e.target.value); insights(); };
-  }
-
   let RES;
   async function resources(tab = 'overview') {
     RES = RES || await (await fetch('/resources.json')).json();
@@ -64,9 +36,8 @@
   }
 
   window.extraRoute = async h => {
-    if (h[1] === 'insights') { await insights(); return true; }
     if (h[1] === 'resources') { await resources(h[2]); return true; }
     return false;
   };
-  if (/^#\/(insights|resources)/.test(location.hash)) route(); // direct load / refresh on an extra page
+  if (/^#\/resources/.test(location.hash)) route(); // direct load / refresh on an extra page
 })();

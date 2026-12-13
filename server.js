@@ -14,7 +14,6 @@ const User = mongoose.model('User', new S({
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   hash: { type: String, required: true },
   vocabKnown: [String],
-  shareProgress: { type: Boolean, default: false },
 }, { timestamps: true }));
 const Question = mongoose.model('Question', new S({ day: Number, section: String, topic: String, text: String, options: [String], answer: Number, explain: String }));
 const Attempt = mongoose.model('Attempt', new S({ user: { type: OID, index: true }, question: OID, day: Number, section: String, correct: Boolean, seconds: Number }, { timestamps: true }));
@@ -64,6 +63,20 @@ const JobApplication = mongoose.model('JobApplication', new S({
   comments: { type: String, trim: true, maxlength: 1000, default: '' },
 }, { timestamps: true }));
 JobApplication.schema.index({ job: 1, user: 1 }, { unique: true });
+const PersonalItem = mongoose.model('PersonalItem', new S({
+  user: { type: OID, required: true, index: true },
+  title: { type: String, required: true, trim: true, maxlength: 140 },
+  kind: { type: String, enum: ['goal', 'daily', 'todo'], required: true },
+  dueDate: { type: String, default: '' },
+  completed: { type: Boolean, default: false },
+}, { timestamps: true }));
+const SharedTask = mongoose.model('SharedTask', new S({
+  title: { type: String, required: true, trim: true, maxlength: 140 },
+  assignedTo: { type: OID, ref: 'User', required: true, index: true },
+  createdBy: { type: OID, ref: 'User', required: true, index: true },
+  dueDate: { type: String, default: '' },
+  completed: { type: Boolean, default: false },
+}, { timestamps: true }));
 
 const h = f => (req, res) => f(req, res).catch(e => res.status(500).json({ error: e.message }));
 const sign = u => jwt.sign({ id: u._id }, SECRET, { expiresIn: '30d' });
@@ -96,20 +109,15 @@ app.post('/api/login', h(async (req, res) => {
   res.json({ token: sign(u), name: u.name });
 }));
 app.get('/api/me', auth, h(async (req, res) => {
-  const u = await User.findById(req.uid).select('name shareProgress');
-  res.json({ name: u.name, shareProgress: u.shareProgress });
-}));
-app.post('/api/progress-sharing', auth, h(async (req, res) => {
-  if (typeof req.body.enabled !== 'boolean') return res.status(400).json({ error: 'Choose whether to share progress' });
-  const u = await User.findByIdAndUpdate(req.uid, { shareProgress: req.body.enabled }, { new: true }).select('shareProgress');
+  const u = await User.findById(req.uid).select('name email');
   if (!u) return res.status(404).json({ error: 'User not found' });
-  res.json({ shareProgress: u.shareProgress });
+  res.json({ id: u._id, name: u.name, email: u.email });
 }));
 app.get('/api/community', auth, h(async (req, res) => {
-  const members = await User.find({ shareProgress: true }).select('_id name').lean();
+  const members = await User.find().select('_id name vocabKnown').lean();
   if (!members.length) return res.json([]);
   const userIds = members.map(member => member._id);
-  const [questionCounts, sectionStats, questionProgress, studyTimes] = await Promise.all([
+  const [questionCounts, sectionStats, questionProgress, studyTimes, quizStats, quizWinners] = await Promise.all([
     Question.aggregate([{ $group: { _id: '$day', total: { $sum: 1 } } }]),
     Attempt.aggregate([
       { $match: { user: { $in: userIds } } },
@@ -123,6 +131,17 @@ app.get('/api/community', auth, h(async (req, res) => {
       { $match: { user: { $in: userIds } } },
       { $group: { _id: '$user', seconds: { $sum: '$seconds' } } },
     ]),
+    QuizAttempt.aggregate([
+      { $match: { user: { $in: userIds }, submittedAt: { $ne: null } } },
+      { $project: { user: 1, score: 1, total: { $size: { $ifNull: ['$questions', []] } } } },
+      { $group: { _id: '$user', completed: { $sum: 1 }, correct: { $sum: '$score' }, total: { $sum: '$total' } } },
+    ]),
+    QuizAttempt.aggregate([
+      { $match: { user: { $in: userIds }, submittedAt: { $ne: null } } },
+      { $sort: { quizSet: 1, score: -1, elapsedSeconds: 1 } },
+      { $group: { _id: '$quizSet', winner: { $first: '$user' } } },
+      { $group: { _id: '$winner', wins: { $sum: 1 } } },
+    ]),
   ]);
   const goals = new Map(questionCounts.map(item => [item._id, item.total]));
   const statsByUser = new Map(members.map(member => [member._id.toString(), {
@@ -131,6 +150,10 @@ app.get('/api/community', auth, h(async (req, res) => {
     sections: {},
     questionsByDay: {},
     studySeconds: 0,
+    quizzesCompleted: 0,
+    quizCorrect: 0,
+    quizQuestions: 0,
+    quizWins: 0,
   }]));
   sectionStats.forEach(item => {
     const stats = statsByUser.get(item._id.user.toString());
@@ -152,6 +175,17 @@ app.get('/api/community', auth, h(async (req, res) => {
     const stats = statsByUser.get(item._id.toString());
     if (stats) stats.studySeconds = item.seconds;
   });
+  quizStats.forEach(item => {
+    const stats = statsByUser.get(item._id.toString());
+    if (!stats) return;
+    stats.quizzesCompleted = item.completed;
+    stats.quizCorrect = item.correct;
+    stats.quizQuestions = item.total;
+  });
+  quizWinners.forEach(item => {
+    const stats = statsByUser.get(item._id.toString());
+    if (stats) stats.quizWins = item.wins;
+  });
   res.json(members.map(member => {
     const stats = statsByUser.get(member._id.toString());
     let completedDays = 0;
@@ -162,6 +196,13 @@ app.get('/api/community', auth, h(async (req, res) => {
     if ((stats.questionsByDay[10] || 0) >= 20) completedDays++;
     return {
       name: member.name,
+      isMe: member._id.toString() === req.uid,
+      vocabulary: { wordsCompleted: (member.vocabKnown || []).length },
+      quizzes: {
+        completed: stats.quizzesCompleted,
+        wins: stats.quizWins,
+        accuracy: stats.quizQuestions ? Math.round(100 * stats.quizCorrect / stats.quizQuestions) : 0,
+      },
       planCompletion: { completedDays, totalDays: 10 },
       questions: {
         attempted: stats.attempted,
@@ -187,6 +228,84 @@ const validHttpUrl = value => {
   try { return ['http:', 'https:'].includes(new URL(value).protocol); }
   catch { return false; }
 };
+app.get('/api/personal-items', auth, h(async (req, res) => {
+  res.json(await PersonalItem.find({ user: req.uid }).sort({ dueDate: 1, createdAt: -1 }).lean());
+}));
+app.get('/api/users', auth, h(async (req, res) => {
+  const users = await User.find().select('name').sort({ name: 1 }).lean();
+  res.json(users.map(user => ({ id: user._id, name: user.name, isMe: user._id.toString() === req.uid })));
+}));
+app.get('/api/shared-tasks', auth, h(async (req, res) => {
+  const tasks = await SharedTask.find()
+    .populate('assignedTo', 'name')
+    .populate('createdBy', 'name')
+    .sort({ dueDate: 1, createdAt: -1 })
+    .lean();
+  res.json(tasks.map(task => ({
+    id: task._id,
+    title: task.title,
+    dueDate: task.dueDate,
+    completed: task.completed,
+    assignee: { id: task.assignedTo?._id, name: task.assignedTo?.name || 'Unknown' },
+    creator: { id: task.createdBy?._id, name: task.createdBy?.name || 'Unknown' },
+    canComplete: task.assignedTo?._id.toString() === req.uid,
+    canDelete: task.createdBy?._id.toString() === req.uid,
+  })));
+}));
+app.post('/api/shared-tasks', auth, h(async (req, res) => {
+  const title = typeof req.body.title === 'string' ? req.body.title.trim() : '';
+  const assignedTo = req.body.assignedTo;
+  const dueDate = req.body.dueDate || '';
+  if (!title || title.length > 140 || typeof assignedTo !== 'string' ||
+      !mongoose.isValidObjectId(assignedTo) || (dueDate && !validDateOnly(dueDate)))
+    return res.status(400).json({ error: 'Enter a task title, valid assignee, and valid due date' });
+  if (!(await User.exists({ _id: assignedTo }))) return res.status(404).json({ error: 'Assignee not found' });
+  const task = await SharedTask.create({ title, assignedTo, createdBy: req.uid, dueDate });
+  res.status(201).json({ id: task._id });
+}));
+app.post('/api/shared-tasks/:id/completion', auth, h(async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ error: 'Task not found' });
+  if (typeof req.body.completed !== 'boolean') return res.status(400).json({ error: 'Choose a completion status' });
+  const task = await SharedTask.findById(req.params.id);
+  if (!task) return res.status(404).json({ error: 'Task not found' });
+  if (task.assignedTo.toString() !== req.uid) return res.status(403).json({ error: 'Only the assignee can complete this task' });
+  task.completed = req.body.completed;
+  await task.save();
+  res.json({ ok: true, completed: task.completed });
+}));
+app.post('/api/shared-tasks/:id/delete', auth, h(async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ error: 'Task not found' });
+  const task = await SharedTask.findById(req.params.id);
+  if (!task) return res.status(404).json({ error: 'Task not found' });
+  if (task.createdBy.toString() !== req.uid) return res.status(403).json({ error: 'Only the task creator can delete it' });
+  await task.deleteOne();
+  res.json({ ok: true });
+}));
+app.post('/api/personal-items', auth, h(async (req, res) => {
+  const title = typeof req.body.title === 'string' ? req.body.title.trim() : '';
+  const kind = req.body.kind;
+  const dueDate = req.body.dueDate || '';
+  if (!title || title.length > 140 || !['goal', 'daily', 'todo'].includes(kind) ||
+      (dueDate && !validDateOnly(dueDate)))
+    return res.status(400).json({ error: 'Enter a title (up to 140 characters), item type, and valid date' });
+  const item = await PersonalItem.create({ user: req.uid, title, kind, dueDate });
+  res.status(201).json(item);
+}));
+app.post('/api/personal-items/:id/completion', auth, h(async (req, res) => {
+  if (typeof req.body.completed !== 'boolean') return res.status(400).json({ error: 'Choose a completion status' });
+  const item = await PersonalItem.findOneAndUpdate(
+    { _id: req.params.id, user: req.uid },
+    { completed: req.body.completed },
+    { new: true, runValidators: true },
+  );
+  if (!item) return res.status(404).json({ error: 'Item not found' });
+  res.json(item);
+}));
+app.post('/api/personal-items/:id/delete', auth, h(async (req, res) => {
+  const item = await PersonalItem.findOneAndDelete({ _id: req.params.id, user: req.uid });
+  if (!item) return res.status(404).json({ error: 'Item not found' });
+  res.json({ ok: true });
+}));
 app.get('/api/jobs', auth, h(async (req, res) => {
   const [jobRows, applicationRows] = await Promise.all([
     Job.find().sort({ deadline: 1, company: 1 }).lean(),
@@ -521,5 +640,5 @@ mongoose.connect(process.env.MONGODB_URI).then(async () => {
   })));
   if (process.argv.includes('--reseed')) await Question.deleteMany({});
   if (!(await Question.countDocuments())) { await Question.insertMany(questions); console.log('Seeded', questions.length, 'questions'); }
-  app.listen(process.env.PORT || 3000, () => console.log('Running'));
+  app.listen(process.env.PORT || 4178, () => console.log(`Running on port ${process.env.PORT || 4178}`));
 }).catch(e => { console.error(e); process.exit(1); });
