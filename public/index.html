@@ -68,6 +68,7 @@ textarea{min-height:76px;resize:vertical}
 .check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.check-card{border:1px solid var(--line);border-radius:9px;padding:12px}.check-card h3{font-size:15px}.check-card label{display:flex;gap:8px;margin:8px 0;color:var(--mute);font-size:14px}.check-card input{width:auto;margin:2px 0}
 .practice-head{display:flex;justify-content:space-between;gap:10px;color:var(--mute)}.practice-question{font-size:21px;margin:18px 0}.practice-options{display:grid;gap:8px}.practice-feedback{min-height:52px;margin-top:12px}.practice-actions{display:flex;justify-content:space-between;margin-top:12px}
 .m2-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}.m2-controls label,.m2-timer label{font-size:13px;font-weight:600}.m2-controls input,.m2-controls select,.m2-timer select{margin:4px 0}
+.m2-practice-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}.m2-practice-topbar h2{margin:0;font-size:23px}.m2-practice-topbar p{margin:2px 0;color:var(--mute)}.m2-timer-prominent{justify-content:flex-end;align-items:end;max-width:560px;margin:0;padding:12px;border-color:color-mix(in srgb,var(--acc) 35%,var(--line));box-shadow:0 6px 18px color-mix(in srgb,var(--ink) 5%,transparent)}.m2-timer-prominent label{min-width:170px}.m2-timer-prominent input{margin:4px 0}
 .m2-progress{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.m2-progress .bar{grid-column:1/-1}.m2-question-card{scroll-margin-top:12px}.m2-question-card h3{font-size:17px}.m2-question-card .practice-question{font-size:17px;white-space:pre-line}.m2-answer-option{display:flex;gap:8px;align-items:flex-start;padding:9px;border:1px solid var(--line);border-radius:8px}.m2-answer-option input{width:auto;margin:4px 0;accent-color:var(--acc)}.m2-answer-option.correct{border-color:var(--ok)}.m2-answer-option.incorrect{border-color:var(--no)}.m2-question-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}.m2-question-actions small{min-height:20px}.m2-timer{display:flex;align-items:end;gap:8px;flex-wrap:wrap}.m2-timer b{padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-variant-numeric:tabular-nums}.m2-pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0}
 .quiz-item-panel{max-height:300px;overflow:auto;display:grid;gap:5px;border:1px solid var(--line);border-radius:9px;padding:8px}.quiz-item-choice{display:flex;gap:8px;align-items:flex-start;padding:7px;border-bottom:1px solid var(--line);font-size:13px}.quiz-item-choice input{width:auto;margin:3px 0;flex:none}.quiz-item-choice span{min-width:0}.quiz-item-choice small{display:block}
 .profile-card{display:flex;align-items:center;gap:14px}.profile-avatar{width:54px;height:54px;display:grid;place-items:center;flex:none;border-radius:50%;background:var(--acc);color:#fff;font:800 22px Fraunces,serif;overflow:hidden}.profile-avatar img{width:100%;height:100%;object-fit:cover}.profile-card h3{margin:0}.profile-card p{margin:2px 0;color:var(--mute)}
@@ -81,7 +82,7 @@ main.dashboard-main{width:100%;max-width:none;margin:0;padding:18px clamp(16px,2
 .profile-sidebar{grid-area:profile}.dashboard-main-column{grid-area:planner}.work-sidebar{grid-area:sidebar}
 .dashboard-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:var(--sh)}
 .profile-sidebar .profile-card{flex-direction:column;align-items:flex-start;gap:10px}.profile-sidebar .profile-avatar{width:64px;height:64px;font-size:24px}.profile-sidebar .profile-card p{overflow-wrap:anywhere}
-.dashboard-nav{display:grid;gap:5px;margin:15px 0}.dashboard-nav a{padding:9px 10px;border-radius:9px;color:var(--ink);font-weight:600;text-decoration:none}.dashboard-nav a:hover{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc)}
+.dashboard-nav{display:grid;gap:5px;margin:15px 0}.dashboard-nav a{padding:9px 10px;border-radius:9px;color:var(--ink);font-weight:600;text-decoration:none}.dashboard-nav a:hover,.dashboard-nav a.active{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc)}#planner-section,#study-section,#study-insights,#applications-section{scroll-margin-top:90px}
 .dashboard-main-column{min-width:0}.dashboard-main-column>.dashboard-section{margin:0}.dashboard-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 12px}.dashboard-section-head h2{margin:0;font-size:25px}.dashboard-section-head p{margin:2px 0;color:var(--mute)}
 .planner-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}.planner-metrics .card{margin:0}.planner-metrics .stat b{font-size:25px}
 .planner-form-card{margin:0 0 12px}.planner-layout{grid-template-columns:minmax(0,1.12fr) minmax(250px,.88fr);gap:12px}.calendar{min-width:0}.calendar-day{min-height:58px}.calendar-side.card{margin:0;min-height:100%}.calendar-side h3{margin:0 0 10px}.planner-goals{margin-top:12px}
@@ -100,6 +101,7 @@ main.community-main{width:100%;max-width:none;margin:0;padding:clamp(16px,2.4vw,
 .community-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.community-panel{min-width:0;margin:0;border-radius:15px;box-shadow:0 7px 22px color-mix(in srgb,var(--ink) 5%,transparent)}.community-panel h3{margin:0;font-size:18px}.community-panel>p{margin:3px 0 16px;color:var(--mute);font-size:13px}
 .community-chart{display:grid;gap:12px}.community-chart-row{display:grid;grid-template-columns:minmax(90px,170px) minmax(60px,1fr) minmax(78px,115px);align-items:center;gap:10px}.community-chart-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.community-chart-bar{height:13px;border-radius:99px;background:var(--line);overflow:hidden}.community-chart-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--acc),var(--analytical));transition:width .45s ease}.community-chart-value{text-align:right;font-size:13px;font-weight:600}.community-table{min-width:1120px}.community-self{font-weight:700;color:var(--acc)}
 .community-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.community-podium-card{margin:0;text-align:center;border-radius:15px;background:linear-gradient(145deg,var(--card),color-mix(in srgb,var(--acc) 6%,var(--card)))}.community-podium-card.rank-1{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 8px 24px color-mix(in srgb,var(--acc) 12%,transparent)}.community-podium-medal{font-size:25px}.community-podium-card h3{margin:5px 0;font-size:19px}.community-podium-card p{margin:3px 0;color:var(--mute);font-size:13px}.community-podium-score{font:800 21px Fraunces,Georgia,serif;color:var(--acc)}.community-member-cell{min-width:240px}.community-member-row{display:flex;align-items:flex-start;gap:9px}.community-member-avatar{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:50%;background:color-mix(in srgb,var(--acc) 15%,var(--card));color:var(--acc);font-weight:700}.community-member-info small{display:block;max-width:320px;white-space:normal;font-weight:400}.community-member-info .profile-social-links{margin-top:4px}
+.community-podium-avatar{width:58px;height:58px;margin:5px auto;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 15%,var(--card));color:var(--acc);font-weight:700}.community-podium-avatar img,.community-member-avatar img{width:100%;height:100%;object-fit:cover}.community-member-avatar{overflow:hidden}.quiz-sets-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}.quiz-sets-sidebar{position:sticky;top:82px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 8px 22px color-mix(in srgb,var(--ink) 5%,transparent)}.quiz-sets-sidebar h2{font-size:18px;margin:3px 8px 10px}.quiz-sets-nav{display:grid;gap:5px}.quiz-sets-nav a{margin:0;padding:11px;border-radius:9px;color:var(--ink);font-weight:600;text-decoration:none}.quiz-sets-nav a:hover,.quiz-sets-nav a.active{background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc)}.quiz-sets-content{min-width:0}.quiz-sets-content>h1{font-size:30px;margin:0 0 4px}.quiz-sets-content>.grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:14px 0}.quiz-kind-panel{margin:12px 0}.quiz-kind-panel[hidden]{display:none}
 .community-subject-row{display:grid;grid-template-columns:110px minmax(0,1fr) 90px;align-items:center;gap:12px;margin:14px 0}.community-subject-row>span:first-child{text-transform:capitalize;font-weight:600}.community-subject-row small{text-align:right}
 @media(max-width:900px){.community-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){main.community-main{padding:14px}.community-page{gap:15px}.community-hero{padding:22px;align-items:flex-start}.community-trophy{width:58px;height:58px;border-radius:17px;font-size:29px}.community-chart-grid{grid-template-columns:1fr}.community-podium{grid-template-columns:1fr}.community-section-head{align-items:flex-start;flex-direction:column}.community-section-head label{width:100%}.community-chart-row{grid-template-columns:minmax(70px,115px) minmax(45px,1fr) minmax(65px,90px);gap:7px}.community-subject-row{grid-template-columns:85px minmax(0,1fr) 75px;gap:7px}}
@@ -108,6 +110,7 @@ main.community-main{width:100%;max-width:none;margin:0;padding:clamp(16px,2.4vw,
 @media(max-width:600px){header{align-items:flex-start;gap:8px;flex-direction:column}nav a{margin:0 12px 0 0}main{padding:14px}.form-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.math-deck{grid-template-columns:1fr}.module-layout{grid-template-columns:1fr}.topic-list{grid-template-columns:repeat(2,minmax(0,1fr))}.check-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.planner-layout{grid-template-columns:1fr}.planner-form{grid-template-columns:1fr 1fr}.calendar-day{min-height:44px}}
+@media(max-width:760px){.m2-practice-topbar{align-items:stretch;flex-direction:column}.m2-timer-prominent{justify-content:flex-start;max-width:none}.quiz-sets-layout{grid-template-columns:1fr}.quiz-sets-sidebar{position:static}.quiz-sets-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1240px){.dashboard-layout{grid-template-columns:minmax(200px,230px) minmax(0,1fr);grid-template-areas:"profile planner" "profile sidebar"}.work-sidebar{position:static;max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.work-sidebar .dashboard-panel{margin:0}}
 @media(max-width:760px){main.dashboard-main{padding:14px}.dashboard-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"planner" "profile" "sidebar";gap:12px}.profile-sidebar,.work-sidebar{position:static;max-height:none;overflow:visible}.work-sidebar{display:grid;grid-template-columns:1fr}.dashboard-heading{align-items:flex-start;flex-direction:column}.dashboard-heading h1{font-size:27px}.planner-layout{grid-template-columns:1fr}.planner-form{grid-template-columns:1fr 1fr}.planner-form label:first-child{grid-column:1/-1}.calendar-day{min-height:42px}.calendar{padding:10px}.dashboard-plan .grid{grid-template-columns:1fr 1fr}}
 main.module-page-main{width:100%;max-width:none;margin:0;padding:20px clamp(16px,2.2vw,36px) 36px}
@@ -289,7 +292,7 @@ async function dashboard(){
             <button class="btn" type="submit">Save profile</button><small id="profile-status" class="profile-status" role="status"></small>
           </form>
         </details>
-        <nav class="dashboard-nav" aria-label="Dashboard sections"><a href="#planner-section">✓ Calendar &amp; tasks</a><a href="#study-section">▤ Study overview</a><a href="#study-insights">⌁ Study insights</a><a href="#applications-section">↗ Job applications</a></nav>
+        <nav class="dashboard-nav" aria-label="Dashboard sections"><a href="#planner-section" data-dashboard-target="planner-section" class="active" aria-current="location">✓ Calendar &amp; tasks</a><a href="#study-section" data-dashboard-target="study-section">▤ Study overview</a><a href="#study-insights" data-dashboard-target="study-insights">⌁ Study insights</a><a href="#applications-section" data-dashboard-target="applications-section">↗ Job applications</a></nav>
       </div>
     </aside>
     <aside class="work-sidebar" aria-label="Study and job application summaries">
@@ -315,6 +318,17 @@ async function dashboard(){
     </aside>
   </div>`);
   $('main').classList.add('dashboard-main');
+  document.querySelectorAll('[data-dashboard-target]').forEach(link=>link.onclick=event=>{
+    event.preventDefault();
+    const target=document.getElementById(link.dataset.dashboardTarget);
+    if(!target)return;
+    document.querySelectorAll('[data-dashboard-target]').forEach(item=>{
+      item.classList.toggle('active',item===link);
+      if(item===link)item.setAttribute('aria-current','location');
+      else item.removeAttribute('aria-current');
+    });
+    target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  });
   const renderPlanner=()=>{
     const first=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),1),offset=first.getDay();
     $('#calendar-title').textContent=calendarMonth.toLocaleDateString(undefined,{month:'long',year:'numeric'});
@@ -480,7 +494,7 @@ async function communityView(){
   const totalQuestions=members.reduce((total,member)=>total+member.questions.attempted,0);
   shell(`<section class="community-page">
     <div class="community-hero"><div><span class="community-eyebrow">IBA PREP COMMUNITY</span><h1>Progress, together.</h1>
-      <p>Celebrate the words learned, quizzes won, and study milestones reached across the community. Progress is visible to signed-in users; email addresses and passwords are never shown.</p></div>
+      <p>Celebrate the words learned, quizzes won, and study milestones reached across the community. Member photos, bios, and shared social links help you recognize and connect with other learners; email addresses and passwords are never shown.</p></div>
       <div class="community-trophy" aria-hidden="true">🏆</div></div>
     <div class="community-stat-grid" aria-label="Community totals">
       <div class="card community-stat-card"><div><small>Community members</small><b>${members.length.toLocaleString()}</b></div><span class="community-stat-icon" aria-hidden="true">👥</span></div>
@@ -547,11 +561,11 @@ async function communityView(){
       ||a.name.localeCompare(b.name));
     const medals=['🥇','🥈','🥉'];
     $('#community-podium').innerHTML=ranked.length?ranked.slice(0,3).map((member,index)=>`<article class="card community-podium-card rank-${index+1}">
-      <div class="community-podium-medal" aria-hidden="true">${medals[index]}</div><small>${index===0?'TOP PERFORMER':`RANK ${index+1}`}</small>
+      <div class="community-podium-medal" aria-hidden="true">${medals[index]}</div><div class="community-podium-avatar" aria-hidden="true">${profileAvatar(member.name,member.profilePicture)}</div><small>${index===0?'TOP PERFORMER':`RANK ${index+1}`}</small>
       <h3>${esc(member.name)}${member.isMe?' (you)':''}</h3><div class="community-podium-score">${esc(metric.format(metric.value(member)))}</div>
       <p>${esc(metric.label)}</p></article>`).join(''):'<div class="card community-podium-card"><p>No community members yet.</p></div>';
     $('#community-rows').innerHTML=ranked.map((member,index)=>`<tr>
-      <td>${index+1}</td><td class="community-member-cell ${member.isMe?'community-self':''}"><div class="community-member-row"><span class="community-member-avatar" aria-hidden="true">${esc(profileInitials(member.name))}</span>
+      <td>${index+1}</td><td class="community-member-cell ${member.isMe?'community-self':''}"><div class="community-member-row"><span class="community-member-avatar" aria-hidden="true">${profileAvatar(member.name,member.profilePicture)}</span>
         <div class="community-member-info"><b>${esc(member.name)}${member.isMe?' (you)':''}</b>${member.bio?`<small>${esc(member.bio)}</small>`:''}${socialLinks(member.socials)}</div></div></td>
       <td>${member.vocabulary.wordsCompleted}</td><td>${member.quizzes.wins}</td><td>${member.quizzes.completed}</td><td>${member.quizzes.accuracy}%</td>
       <td>${member.questions.attempted}</td><td>${member.questions.accuracy}%</td><td>${fmt(member.studySeconds)}</td><td>${member.planCompletion.completedDays}/10</td></tr>`).join('');
@@ -767,32 +781,39 @@ const localDateTime=()=>{
 };
 const dateLabel=date=>new Date(date).toLocaleString();
 async function quizSetsView(initialKind='vocabulary'){
+  const kind=initialKind==='module2'?'module2':'vocabulary';
+  const quizType=kind==='module2'?'Math':'Vocabulary';
   const [sets,words,module2]=await Promise.all([
     api('/quiz-sets'),api('/vocabulary'),api('/module2/questions?limit=200'),
   ]);
-  const cards=sets.map(quiz=>`<div class="card quiz-card"><small>${quiz.status==='live'?'● LIVE':quiz.status.toUpperCase()} · ${quiz.itemCount} ${esc(quiz.itemLabel)} · ${quiz.durationMinutes} min</small>
+  const visibleSets=sets.filter(quiz=>quiz.kind===kind);
+  const cards=visibleSets.map(quiz=>`<div class="card quiz-card"><small>${quiz.status==='live'?'● LIVE':quiz.status.toUpperCase()} · ${quiz.itemCount} ${esc(quiz.itemLabel)} · ${quiz.durationMinutes} min</small>
     <h3>${esc(quiz.title)}</h3><p>${esc(quiz.description||(quiz.kind==='module2'?'Shared Module 2 practice challenge':'Shared vocabulary challenge'))}</p><small>Starts ${esc(dateLabel(quiz.scheduledAt))} · by ${esc(quiz.creator)}</small>
     ${quiz.myAttempt?`<p>${quiz.myAttempt.submitted?`Your score: ${quiz.myAttempt.score}/${quiz.itemCount}`:'In progress'}</p>`:''}
     <a class="btn" href="#/quiz/${quiz.id}">${quiz.status==='live'?'Open quiz':'View set & leaderboard'}</a></div>`).join('');
   const vocabChoices=words.map(word=>`<label class="quiz-item-choice"><input type="checkbox" name="wordIds" value="${word.id}"><span><b>${esc(word.word)}</b><small>${esc((word.tags||[]).join(', '))}</small></span></label>`).join('');
-  shell(`<h2>Shared quiz sets</h2><p>Schedule a vocabulary or Module 2 challenge, share it with others, and compare scores on its live leaderboard.</p>
-    <div class="grid">${cards||'<div class="card"><p>No quiz sets yet. Create one below.</p></div>'}</div>
-    <div class="card"><h3>Create a scheduled quiz set</h3><form id="quiz-create">
-      <div class="form-grid"><label>Quiz type<select name="kind"><option value="vocabulary">Vocabulary</option><option value="module2">Module 2 practice</option></select></label>
-      <label>Quiz title<input name="title" maxlength="120" required placeholder="Friday vocabulary challenge"></label>
+  shell(`<div class="quiz-sets-layout"><aside class="quiz-sets-sidebar"><p class="dashboard-kicker">QUIZ LIBRARY</p><h2>Choose a quiz</h2><nav class="quiz-sets-nav" aria-label="Quiz type">
+      <a href="#/quizzes/vocabulary" class="${kind==='vocabulary'?'active':''}" ${kind==='vocabulary'?'aria-current="page"':''}>📚 Vocabulary quiz</a>
+      <a href="#/quizzes/module2" class="${kind==='module2'?'active':''}" ${kind==='module2'?'aria-current="page"':''}>📐 Math quiz</a>
+    </nav></aside><section class="quiz-sets-content"><p class="dashboard-kicker">SHARED CHALLENGES</p><h1>${quizType} quizzes</h1>
+    <p>Schedule a timed ${quizType.toLowerCase()} challenge, share it with others, and compare scores on its leaderboard.</p>
+    <h2>Shared ${quizType.toLowerCase()} quiz sets</h2><div class="grid">${cards||`<div class="card"><p>No ${quizType.toLowerCase()} quizzes yet. Create one below.</p></div>`}</div>
+    <div class="card"><h3>Create a scheduled ${quizType.toLowerCase()} quiz</h3><form id="quiz-create">
+      <input type="hidden" name="kind" value="${kind}">
+      <div class="form-grid"><label>Quiz title<input name="title" maxlength="120" required placeholder="${kind==='module2'?'Module 2 practice challenge':'Friday vocabulary challenge'}"></label>
       <label>Start time<input type="datetime-local" name="scheduledAt" value="${localDateTime()}" required></label>
       <label>Duration (minutes)<input type="number" name="durationMinutes" min="1" max="180" value="15" required></label>
       <label>Description<input name="description" maxlength="500" placeholder="Optional instructions"></label></div>
-      <section id="quiz-vocab-panel"><p><b>Choose 2-30 words</b></p><div class="quiz-item-panel">${vocabChoices}</div></section>
-      <section id="quiz-module2-panel" hidden><p><b>Choose 2-30 Module 2 questions</b></p>
+      <section id="quiz-vocab-panel" class="quiz-kind-panel" ${kind==='vocabulary'?'':'hidden'}><p><b>Choose 2-30 words</b></p><div class="quiz-item-panel">${vocabChoices}</div></section>
+      <section id="quiz-module2-panel" class="quiz-kind-panel" ${kind==='module2'?'':'hidden'}><p><b>Choose 2-30 Module 2 questions</b></p>
         <div class="form-grid"><label>Topic<select id="module2-quiz-topic"><option value="">All topics</option>${module2.topics.map(topic=>`<option value="${esc(topic)}">${esc(topic)}</option>`).join('')}</select></label>
         <label>Search questions<input id="module2-quiz-search" type="search" placeholder="Search question text"></label></div>
         <div class="m2-question-actions"><button class="btn alt" id="module2-quiz-select-visible" type="button">Select visible</button><button class="btn alt" id="module2-quiz-clear" type="button">Clear selection</button><small id="module2-quiz-count">${module2.questions.length} questions in bank</small></div>
         <div id="module2-quiz-items" class="quiz-item-panel"></div>
       </section>
-      <button class="btn" type="submit">Schedule quiz</button><small id="quiz-create-status" role="status"></small>
-    </form></div>`);
-  const form=$('#quiz-create'),kindInput=form.elements.kind,selectedModule2=new Set();
+      <button class="btn" type="submit">Schedule ${quizType.toLowerCase()} quiz</button><small id="quiz-create-status" role="status"></small>
+    </form></div></section></div>`);
+  const form=$('#quiz-create'),selectedModule2=new Set();
   const renderModule2Choices=()=>{
     const topic=$('#module2-quiz-topic').value,search=$('#module2-quiz-search').value.trim().toLowerCase();
     const visible=module2.questions.filter(question=>(!topic||question.topic===topic)&&(!search||`${question.text} ${question.topic}`.toLowerCase().includes(search)));
@@ -800,17 +821,14 @@ async function quizSetsView(initialKind='vocabulary'){
     $('#module2-quiz-items').innerHTML=visible.map(question=>`<label class="quiz-item-choice"><input type="checkbox" name="questionIds" value="${question.id}" ${selectedModule2.has(question.id)?'checked':''}><span><b>Q${question.number} · ${esc(question.topic)}</b><small>${renderMathText(question.text.replace(/\s+/g,' '))}</small></span></label>`).join('')||'<small>No questions match these filters.</small>';
     document.querySelectorAll('input[name="questionIds"]').forEach(input=>input.onchange=()=>{if(input.checked)selectedModule2.add(input.value);else selectedModule2.delete(input.value);$('#module2-quiz-count').textContent=`${visible.length} questions shown · ${selectedModule2.size} selected`});
   };
-  const updateKind=()=>{$('#quiz-vocab-panel').hidden=kindInput.value!=='vocabulary';$('#quiz-module2-panel').hidden=kindInput.value!=='module2'};
-  kindInput.value=initialKind==='module2'?'module2':'vocabulary';
-  kindInput.onchange=updateKind;
   $('#module2-quiz-topic').onchange=renderModule2Choices;
   $('#module2-quiz-search').oninput=renderModule2Choices;
   $('#module2-quiz-select-visible').onclick=()=>{document.querySelectorAll('#module2-quiz-items input[name="questionIds"]').forEach(input=>{input.checked=true;selectedModule2.add(input.value)});renderModule2Choices()};
   $('#module2-quiz-clear').onclick=()=>{selectedModule2.clear();renderModule2Choices()};
-  renderModule2Choices();updateKind();
+  renderModule2Choices();
   form.onsubmit=async event=>{
     event.preventDefault();const data=new FormData(form),button=form.querySelector('button[type="submit"]'),status=$('#quiz-create-status');
-    const kind=data.get('kind'),itemIds=kind==='module2'?[...selectedModule2]:[...form.querySelectorAll('input[name="wordIds"]:checked')].map(input=>input.value);
+    const itemIds=kind==='module2'?[...selectedModule2]:[...form.querySelectorAll('input[name="wordIds"]:checked')].map(input=>input.value);
     const payload={kind,title:data.get('title'),description:data.get('description'),scheduledAt:new Date(data.get('scheduledAt')).toISOString(),durationMinutes:Number(data.get('durationMinutes')),...(kind==='module2'?{questionIds:itemIds}:{wordIds:itemIds})};
     button.disabled=true;status.textContent='';
     try{const result=await api('/quiz-sets',payload);location.hash=`#/quiz/${result.id}`}
@@ -824,7 +842,7 @@ async function quizDetail(id){
   const itemCount=quiz.items.length,itemLabel=quiz.kind==='module2'?'questions':'words';
   const leaderboard=quiz.leaderboard.map(row=>`<tr><td>${row.rank}</td><td>${esc(row.name)}</td><td>${row.score}/${row.total}</td><td>${fmt(row.seconds)}</td></tr>`).join('');
   const canStart=quiz.status==='live';
-  shell(`<a href="#/quizzes">← All quiz sets</a><div class="card"><small>${quiz.status.toUpperCase()} · ${quiz.durationMinutes} minutes</small><h2>${esc(quiz.title)}</h2>
+  shell(`<a href="#/quizzes/${quiz.kind==='module2'?'module2':'vocabulary'}">← All ${quiz.kind==='module2'?'math':'vocabulary'} quizzes</a><div class="card"><small>${quiz.status.toUpperCase()} · ${quiz.durationMinutes} minutes</small><h2>${esc(quiz.title)}</h2>
     <p>${esc(quiz.description||(quiz.kind==='module2'?'Shared Module 2 practice challenge':'Shared vocabulary challenge'))}</p><p>Starts: <b>${esc(dateLabel(quiz.scheduledAt))}</b><br>Ends: <b>${esc(dateLabel(quiz.endsAt))}</b><br>${quiz.kind==='module2'?'Questions':'Words'}: ${quiz.kind==='module2'?[...new Set(quiz.items)].map(esc).join(', '):quiz.items.map(esc).join(', ')}</p>
     ${quiz.myAttempt?.submitted?`<p><b>Your result:</b> ${quiz.myAttempt.score}/${itemCount}</p>`:`<button class="btn" id="start-quiz" ${canStart?'':'disabled'}>${quiz.status==='upcoming'?'Quiz opens at the scheduled time':quiz.status==='ended'?'Quiz closed':quiz.myAttempt?'Resume quiz':'Start quiz'}</button>`}
     <p class="bad" id="quiz-error"></p></div><div class="card"><h3>Leaderboard</h3>
@@ -832,7 +850,7 @@ async function quizDetail(id){
   const startButton=$('#start-quiz');
   if(startButton)startButton.onclick=async()=>{
       startButton.disabled=true;$('#quiz-error').textContent='';
-      try{await startQuiz(id)}
+      try{await startQuiz(id,quiz.kind)}
       catch(error){$('#quiz-error').textContent=error.message;startButton.disabled=false}
     };
   if(quiz.status!=='ended')window.tick=setInterval(()=>{
@@ -840,7 +858,7 @@ async function quizDetail(id){
     if(Date.now()>=boundary.getTime()){clearInterval(window.tick);quizDetail(id)}
   },1000);
 }
-async function startQuiz(id){
+async function startQuiz(id,kind='vocabulary'){
   const attempt=await api(`/quiz-sets/${id}/start`);
   if(attempt.submitted)return location.hash=`#/quiz/${id}`;
   const answers=attempt.questions.map(question=>question.choice>=0?question.choice:null);
@@ -871,7 +889,7 @@ async function finishQuiz(id,answers){
   try{
     const result=await api(`/quiz-sets/${id}/submit`,{answers});
     shell(`<div class="card"><h2>Quiz submitted</h2><p class="stat"><small>Your score</small><b>${result.score}/${result.total}</b></p>
-      <a class="btn" href="#/quiz/${id}">View leaderboard</a><a class="btn alt" href="#/quizzes">All quiz sets</a></div>`);
+      <a class="btn" href="#/quiz/${id}">View leaderboard</a><a class="btn alt" href="#/quizzes/${kind==='module2'?'module2':'vocabulary'}">All ${kind==='module2'?'math':'vocabulary'} quizzes</a></div>`);
   }catch(error){shell(`<div class="card"><h2>Could not submit quiz</h2><p class="bad">${esc(error.message)}</p><a class="btn" href="#/quiz/${id}">Quiz details</a></div>`)}
 }
 
@@ -935,7 +953,10 @@ async function module2PracticeView(){
           <div class="m2-question-actions"><button class="btn" type="submit" ${timerExpired?'disabled':''}>${answer?'Try again':'Check answer'}</button><small id="m2-status-${question.id}" role="status"></small></div></form></article>`;
       }).join('');
       const first=bank.total?((state.page-1)*state.limit)+1:0,last=Math.min(state.page*state.limit,bank.total);
-      root.innerHTML=`<div class="m2-progress"><div><b>Your Module 2 progress</b><br><small>${progress.attempted} of ${progress.total} questions attempted · ${progress.accuracy}% accuracy on latest answers</small></div><a class="btn alt" href="#/math/2/quiz">Create a Module 2 quiz</a><div class="bar"><i style="width:${progress.total?Math.min(100,progress.attempted*100/progress.total):0}%"></i></div></div>
+      root.innerHTML=`<div class="m2-practice-topbar"><div><p class="math-kicker">PRACTICE SESSION</p><h2>Practice timer</h2><p>Choose a time limit or use the questions untimed.</p></div>
+        <div class="card m2-timer m2-timer-prominent"><label>Minutes (0 = untimed)<input id="m2-duration" type="number" min="0" max="180" value="15"></label><button class="btn alt" id="m2-start-timer" type="button">Start / reset timer</button><span>Time left <b id="m2-timer-left">${timerEndsAt?fmt(Math.max(0,Math.ceil((timerEndsAt-Date.now())/1000))):'Untimed'}</b></span>${timerExpired?'<p class="bad">Time is up. Your answers are saved; start a new timed session to continue.</p>':''}</div>
+      </div>
+        <div class="m2-progress"><div><b>Your Module 2 progress</b><br><small>${progress.attempted} of ${progress.total} questions attempted · ${progress.accuracy}% accuracy on latest answers</small></div><a class="btn alt" href="#/math/2/quiz">Create a Module 2 quiz</a><div class="bar"><i style="width:${progress.total?Math.min(100,progress.attempted*100/progress.total):0}%"></i></div></div>
         <div class="card"><div class="m2-controls">
           <label>Search<input id="m2-search" type="search" value="${esc(state.search)}" placeholder="Search question text"></label>
           <label>Topic<select id="m2-topic"><option value="">All topics</option>${bank.topics.map(topic=>`<option value="${esc(topic)}" ${state.topic===topic?'selected':''}>${esc(topic)}</option>`).join('')}</select></label>
@@ -943,7 +964,6 @@ async function module2PracticeView(){
           <label>Sort<select id="m2-sort"><option value="number-asc" ${state.sort==='number-asc'?'selected':''}>Question number ↑</option><option value="number-desc" ${state.sort==='number-desc'?'selected':''}>Question number ↓</option><option value="topic-asc" ${state.sort==='topic-asc'?'selected':''}>Topic A–Z</option><option value="topic-desc" ${state.sort==='topic-desc'?'selected':''}>Topic Z–A</option></select></label>
           <label>Questions per page<select id="m2-limit"><option value="10" ${state.limit===10?'selected':''}>10</option><option value="25" ${state.limit===25?'selected':''}>25</option><option value="50" ${state.limit===50?'selected':''}>50</option><option value="200" ${state.limit===200?'selected':''}>All</option></select></label>
         </div></div>
-        <div class="card m2-timer"><label>Practice timer in minutes (0 = untimed)<input id="m2-duration" type="number" min="0" max="180" value="15"></label><button class="btn alt" id="m2-start-timer" type="button">Start / reset timer</button><span>Time left <b id="m2-timer-left">${timerEndsAt?fmt(Math.max(0,Math.ceil((timerEndsAt-Date.now())/1000))):'Untimed'}</b></span>${timerExpired?'<p class="bad">Time is up. Your answers are saved; start a new timed session to continue.</p>':''}</div>
         <div class="m2-pagination"><small>Showing ${first}–${last} of ${bank.total} questions</small><div><button class="btn alt" id="m2-prev" ${state.page<=1?'disabled':''}>Previous</button><small>Page ${state.page} of ${pages}</small><button class="btn alt" id="m2-next" ${state.page>=pages?'disabled':''}>Next</button></div></div>
         ${questionCards||'<div class="card">No Module 2 questions match those filters.</div>'}
         <div class="m2-pagination"><small>Showing ${first}–${last} of ${bank.total} questions</small><div><button class="btn alt" data-m2-page="prev" ${state.page<=1?'disabled':''}>Previous</button><small>Page ${state.page} of ${pages}</small><button class="btn alt" data-m2-page="next" ${state.page>=pages?'disabled':''}>Next</button></div></div>`;

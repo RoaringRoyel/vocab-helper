@@ -203,7 +203,7 @@ app.post('/api/profile', auth, h(async (req, res) => {
   });
 }));
 app.get('/api/community', auth, h(async (req, res) => {
-  const members = await User.find().select('_id name vocabKnown bio socials').lean();
+  const members = await User.find().select('_id name vocabKnown bio profilePicture socials').lean();
   if (!members.length) return res.json([]);
   const userIds = members.map(member => member._id);
   const [questionCounts, sectionStats, questionProgress, studyTimes, quizStats, quizWinners] = await Promise.all([
@@ -287,6 +287,7 @@ app.get('/api/community', auth, h(async (req, res) => {
       name: member.name,
       isMe: member._id.toString() === req.uid,
       bio: member.bio || '',
+      profilePicture: member.profilePicture || '',
       socials: member.socials || {},
       vocabulary: { wordsCompleted: (member.vocabKnown || []).length },
       quizzes: {
