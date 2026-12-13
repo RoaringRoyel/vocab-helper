@@ -1,6 +1,6 @@
 # IBA MBA Prep
 
-Login · Dashboard · Section-wise scores · 10-day plan · Timed practice · Shared vocabulary sheet · Scheduled vocab quizzes. Node + Express + MongoDB.
+Login · Dashboard · Section-wise scores · 10-day plan · Timed practice · Shared vocabulary sheet · Scheduled vocabulary and Module 2 quizzes. Node + Express + MongoDB.
 
 ## Deploy on Render
 1. Create a free MongoDB Atlas cluster, make a DB user, allow network access `0.0.0.0/0`, copy the connection string.
@@ -40,7 +40,10 @@ Open **Job board** to browse the seeded opportunities, add a job, and track your
 ## Shared vocabulary and quiz sets
 The **Vocab** section includes all 27 GregMAT lists (809 unique words), visual emoji mnemonics, list-by-list known-word progress, searchable/filterable definitions, and flashcard practice. Progress is saved per signed-in user. The shared word bank also supports custom words with a meaning, practice sentence, memory note, importance rating, and tags. Existing and imported seed words are added automatically on startup without overwriting existing meanings.
 
-Open **Quiz sets** to choose 2–30 shared words and schedule a timed quiz. Quiz start times are entered in the creator's local time; participants see the time in their own local timezone. Anyone signed in can open the shared quiz page when it becomes live, submit one attempt before the quiz deadline, and view the leaderboard ranked by score and completion time.
+Open **Quiz sets** to choose 2–30 shared words or Module 2 questions and schedule a timed quiz. Quiz start times are entered in the creator's local time; participants see the time in their own local timezone. Anyone signed in can open the shared quiz page when it becomes live, submit one attempt before the quiz deadline, and view the leaderboard ranked by score and completion time.
+
+## Module 2 practice
+Open **Math → Module 2** for a full-width workspace with separate Theory, Practice, and Quiz views in a side navigation. The 200-question practice bank is tagged by its 14 concepts and includes multiple-choice and quantitative-comparison formats with answer explanations. Search, filter by topic or question type, sort, choose 10/25/50/all per page, track your latest-answer accuracy, and optionally run a 1–180 minute practice timer. The sidebar also opens a GRE-style calculator with basic arithmetic, square root, and memory functions. Create scheduled Module 2 quizzes from selected questions in the Quiz view. Module 2 questions are seeded additively and stay out of daily practice and the 20-question mock pool.
 
 ## Add more questions
-Edit `questions` in `data.js` using `q(day, 'math'|'english'|'analytical', topic, text, [options], correctIndex, explanation)`, then run `node server.js --reseed` once (or set the start command to that for one deploy). Day 10 draws 20 random questions from all days.
+Edit `questions` in `data.js` using `q(day, 'math'|'english'|'analytical', topic, text, [options], correctIndex, explanation)`, then run `node server.js --reseed` once (or set the start command to that for one deploy). The Module 2 bank is maintained separately in `module2-questions.json` and seeds additively. Day 10 draws 20 random questions from the daily question bank.

@@ -66,6 +66,9 @@ textarea{min-height:76px;resize:vertical}
 .concept-formula{border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent);padding:13px 15px;margin:14px 0;font-weight:700}.concept-points{line-height:1.75}.remember-box{border-radius:8px;background:color-mix(in srgb,var(--ink) 5%,transparent);padding:12px}
 .check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.check-card{border:1px solid var(--line);border-radius:9px;padding:12px}.check-card h3{font-size:15px}.check-card label{display:flex;gap:8px;margin:8px 0;color:var(--mute);font-size:14px}.check-card input{width:auto;margin:2px 0}
 .practice-head{display:flex;justify-content:space-between;gap:10px;color:var(--mute)}.practice-question{font-size:21px;margin:18px 0}.practice-options{display:grid;gap:8px}.practice-feedback{min-height:52px;margin-top:12px}.practice-actions{display:flex;justify-content:space-between;margin-top:12px}
+.m2-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}.m2-controls label,.m2-timer label{font-size:13px;font-weight:600}.m2-controls input,.m2-controls select,.m2-timer select{margin:4px 0}
+.m2-progress{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.m2-progress .bar{grid-column:1/-1}.m2-question-card{scroll-margin-top:12px}.m2-question-card h3{font-size:17px}.m2-question-card .practice-question{font-size:17px;white-space:pre-line}.m2-answer-option{display:flex;gap:8px;align-items:flex-start;padding:9px;border:1px solid var(--line);border-radius:8px}.m2-answer-option input{width:auto;margin:4px 0;accent-color:var(--acc)}.m2-answer-option.correct{border-color:var(--ok)}.m2-answer-option.incorrect{border-color:var(--no)}.m2-question-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}.m2-question-actions small{min-height:20px}.m2-timer{display:flex;align-items:end;gap:8px;flex-wrap:wrap}.m2-timer b{padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-variant-numeric:tabular-nums}.m2-pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0}
+.quiz-item-panel{max-height:300px;overflow:auto;display:grid;gap:5px;border:1px solid var(--line);border-radius:9px;padding:8px}.quiz-item-choice{display:flex;gap:8px;align-items:flex-start;padding:7px;border-bottom:1px solid var(--line);font-size:13px}.quiz-item-choice input{width:auto;margin:3px 0;flex:none}.quiz-item-choice span{min-width:0}.quiz-item-choice small{display:block}
 .profile-card{display:flex;align-items:center;gap:14px}.profile-avatar{width:54px;height:54px;display:grid;place-items:center;flex:none;border-radius:50%;background:var(--acc);color:#fff;font:800 22px Fraunces,serif;overflow:hidden}.profile-avatar img{width:100%;height:100%;object-fit:cover}.profile-card h3{margin:0}.profile-card p{margin:2px 0;color:var(--mute)}
 .profile-social-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.profile-social-links a{font-size:12px;font-weight:600;color:var(--acc);text-decoration:none}.profile-social-links a:hover{text-decoration:underline}
 .profile-edit{width:100%;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.profile-edit summary{cursor:pointer;list-style:none}.profile-edit summary::-webkit-details-marker{display:none}.profile-edit-form{display:grid;gap:8px;margin-top:10px}.profile-edit-form label{font-size:12px;font-weight:600}.profile-edit-form input,.profile-edit-form textarea{padding:8px;margin:4px 0}.profile-edit-form textarea{min-height:84px}.profile-photo-editor{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:10px}.profile-photo-editor .profile-avatar{width:52px;height:52px;font-size:18px}.profile-photo-actions{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.profile-photo-actions label{min-width:0;flex:1}.profile-photo-actions .btn{font-size:12px;padding:7px 9px;margin:0}.profile-password-block{border-top:1px solid var(--line);padding-top:8px}.profile-password-block h4{margin:0;font-size:14px}.profile-status{min-height:20px;overflow-wrap:anywhere}
@@ -106,6 +109,18 @@ main.community-main{width:100%;max-width:none;margin:0;padding:clamp(16px,2.4vw,
 @media(max-width:760px){.planner-layout{grid-template-columns:1fr}.planner-form{grid-template-columns:1fr 1fr}.calendar-day{min-height:44px}}
 @media(max-width:1240px){.dashboard-layout{grid-template-columns:minmax(200px,230px) minmax(0,1fr);grid-template-areas:"profile planner" "profile sidebar"}.work-sidebar{position:static;max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.work-sidebar .dashboard-panel{margin:0}}
 @media(max-width:760px){main.dashboard-main{padding:14px}.dashboard-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"planner" "profile" "sidebar";gap:12px}.profile-sidebar,.work-sidebar{position:static;max-height:none;overflow:visible}.work-sidebar{display:grid;grid-template-columns:1fr}.dashboard-heading{align-items:flex-start;flex-direction:column}.dashboard-heading h1{font-size:27px}.planner-layout{grid-template-columns:1fr}.planner-form{grid-template-columns:1fr 1fr}.planner-form label:first-child{grid-column:1/-1}.calendar-day{min-height:42px}.calendar{padding:10px}.dashboard-plan .grid{grid-template-columns:1fr 1fr}}
+main.module-page-main{width:100%;max-width:none;margin:0;padding:20px clamp(16px,2.2vw,36px) 36px}
+.module-page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 18px}.module-page-head h1{font-size:clamp(28px,3vw,38px);margin:2px 0}.module-page-head p{margin:4px 0;color:var(--mute)}
+.module-app-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}.module-side-nav{position:sticky;top:82px;min-width:0;max-height:calc(100vh - 100px);overflow:auto;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 8px 22px color-mix(in srgb,var(--ink) 5%,transparent)}
+.module-side-nav .module-nav-title{padding:8px 10px 12px;color:var(--mute);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.module-side-link,.module-calculator-toggle{width:100%;display:flex;align-items:center;gap:11px;padding:12px 10px;margin:3px 0;border:0;border-radius:10px;background:transparent;color:var(--ink);font:600 15px 'IBM Plex Sans',system-ui,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+.module-side-link:hover,.module-calculator-toggle:hover{background:color-mix(in srgb,var(--acc) 9%,var(--card))}.module-side-link.active{background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc)}.module-side-icon{width:24px;text-align:center;font-size:18px}.module-nav-divider{height:1px;margin:12px 4px;background:var(--line)}
+.module-workspace{min-width:0}.module-view-panel{display:none;min-width:0}.module-view-panel.active{display:block}.module-view-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 14px}.module-view-heading h2{margin:0;font-size:27px}.module-view-heading p{margin:3px 0 0;color:var(--mute)}
+.module-theory-layout{display:grid;grid-template-columns:minmax(210px,270px) minmax(0,1fr);gap:14px;align-items:start}.module-topic-menu,.module-theory-content{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.module-topic-menu{display:grid;gap:4px;max-height:calc(100vh - 150px);overflow:auto}.module-topic-choice{width:100%;display:flex;align-items:flex-start;gap:9px;padding:9px;border:0;border-radius:8px;background:transparent;color:var(--mute);font:inherit;font-size:14px;font-weight:500;text-align:left;cursor:pointer}.module-topic-choice b{color:var(--acc);flex:none}.module-topic-choice.active,.module-topic-choice:hover{background:color-mix(in srgb,var(--acc) 9%,var(--card));color:var(--ink)}
+.module-theory-content h3{font-size:23px;margin:0 0 10px}.module-concept-number{color:var(--acc);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.module-theory-content .concept-formula{overflow-wrap:anywhere;border-radius:8px}.module-checklist-section{margin-top:16px}.module-checklist-section summary{padding:12px 0;border-top:1px solid var(--line);cursor:pointer;font-weight:700}.module-checklist-section .check-grid{margin-top:10px}
+.module-practice-panel>.m2-progress,.module-quiz-panel>.module-view-heading{margin-bottom:14px}.module-quiz-panel .module-quiz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.module-quiz-panel .quiz-card{margin:0}.module-quiz-form{margin-top:14px}.module-quiz-form .quiz-item-panel{max-height:350px}.module-quiz-empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--mute)}
+.module-calculator{position:fixed;z-index:1000;right:24px;bottom:24px;width:min(340px,calc(100vw - 28px));padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 18px 55px color-mix(in srgb,var(--ink) 24%,transparent)}.module-calculator[hidden]{display:none}.module-calculator-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.module-calculator-head h2{font-size:20px;margin:0}.module-calculator-screen{display:block;width:100%;min-height:54px;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:600 26px/1.2 'IBM Plex Sans',system-ui,sans-serif;text-align:right;overflow:hidden;text-overflow:ellipsis}.module-calculator-status{min-height:20px;margin:3px 2px 8px;font-size:12px}.module-calculator-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.module-calculator-grid button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 16px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer}.module-calculator-grid button:hover{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}.module-calculator-grid button.calc-memory{font-size:13px}.module-calculator-grid button.calc-equals{background:var(--ink);color:var(--bg)}.module-calculator-help{display:block;margin-top:8px}
+@media(max-width:960px){.module-app-layout{grid-template-columns:200px minmax(0,1fr);gap:12px}.module-theory-layout{grid-template-columns:minmax(190px,230px) minmax(0,1fr)}}
+@media(max-width:760px){main.module-page-main{padding:14px}.module-app-layout{grid-template-columns:1fr}.module-side-nav{position:static;max-height:none;overflow:visible;display:flex;flex-wrap:wrap;gap:4px;padding:8px}.module-side-nav .module-nav-title,.module-nav-divider{display:none}.module-side-link,.module-calculator-toggle{width:auto;flex:1 1 130px;justify-content:center;padding:10px 8px;margin:0;font-size:14px}.module-theory-layout{grid-template-columns:1fr}.module-topic-menu{display:flex;gap:5px;max-height:none;overflow:auto;padding:7px}.module-topic-choice{width:auto;min-width:max-content;align-items:center}.module-topic-choice b{font-size:12px}.module-view-heading{align-items:flex-start;flex-direction:column}.module-calculator{right:12px;bottom:12px}.module-page-head{align-items:flex-start;flex-direction:column}}
 </style><link rel="stylesheet" href="/theme.css"></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s);let token=localStorage.getItem('t');
@@ -740,26 +755,52 @@ const localDateTime=()=>{
   return date.toISOString().slice(0,16);
 };
 const dateLabel=date=>new Date(date).toLocaleString();
-async function quizSetsView(){
-  const [sets,words]=await Promise.all([api('/quiz-sets'),api('/vocabulary')]);
-  const cards=sets.map(quiz=>`<div class="card quiz-card"><small>${quiz.status==='live'?'● LIVE':quiz.status.toUpperCase()} · ${quiz.wordCount} words · ${quiz.durationMinutes} min</small>
-    <h3>${esc(quiz.title)}</h3><p>${esc(quiz.description||'Shared vocabulary challenge')}</p><small>Starts ${esc(dateLabel(quiz.scheduledAt))} · by ${esc(quiz.creator)}</small>
-    ${quiz.myAttempt?`<p>${quiz.myAttempt.submitted?`Your score: ${quiz.myAttempt.score}/${quiz.wordCount}`:'In progress'}</p>`:''}
+async function quizSetsView(initialKind='vocabulary'){
+  const [sets,words,module2]=await Promise.all([
+    api('/quiz-sets'),api('/vocabulary'),api('/module2/questions?limit=200'),
+  ]);
+  const cards=sets.map(quiz=>`<div class="card quiz-card"><small>${quiz.status==='live'?'● LIVE':quiz.status.toUpperCase()} · ${quiz.itemCount} ${esc(quiz.itemLabel)} · ${quiz.durationMinutes} min</small>
+    <h3>${esc(quiz.title)}</h3><p>${esc(quiz.description||(quiz.kind==='module2'?'Shared Module 2 practice challenge':'Shared vocabulary challenge'))}</p><small>Starts ${esc(dateLabel(quiz.scheduledAt))} · by ${esc(quiz.creator)}</small>
+    ${quiz.myAttempt?`<p>${quiz.myAttempt.submitted?`Your score: ${quiz.myAttempt.score}/${quiz.itemCount}`:'In progress'}</p>`:''}
     <a class="btn" href="#/quiz/${quiz.id}">${quiz.status==='live'?'Open quiz':'View set & leaderboard'}</a></div>`).join('');
-  shell(`<h2>Shared quiz sets</h2><p>Schedule a vocabulary challenge, share this page with others, and compare scores on its live leaderboard.</p>
+  const vocabChoices=words.map(word=>`<label class="quiz-item-choice"><input type="checkbox" name="wordIds" value="${word.id}"><span><b>${esc(word.word)}</b><small>${esc((word.tags||[]).join(', '))}</small></span></label>`).join('');
+  shell(`<h2>Shared quiz sets</h2><p>Schedule a vocabulary or Module 2 challenge, share it with others, and compare scores on its live leaderboard.</p>
     <div class="grid">${cards||'<div class="card"><p>No quiz sets yet. Create one below.</p></div>'}</div>
     <div class="card"><h3>Create a scheduled quiz set</h3><form id="quiz-create">
-      <div class="form-grid"><label>Quiz title<input name="title" maxlength="120" required placeholder="Friday GRE vocab"></label>
+      <div class="form-grid"><label>Quiz type<select name="kind"><option value="vocabulary">Vocabulary</option><option value="module2">Module 2 practice</option></select></label>
+      <label>Quiz title<input name="title" maxlength="120" required placeholder="Friday vocabulary challenge"></label>
       <label>Start time<input type="datetime-local" name="scheduledAt" value="${localDateTime()}" required></label>
       <label>Duration (minutes)<input type="number" name="durationMinutes" min="1" max="180" value="15" required></label>
       <label>Description<input name="description" maxlength="500" placeholder="Optional instructions"></label></div>
-      <p><b>Choose 2-30 words</b></p><div class="grid" style="max-height:240px;overflow:auto">${words.map(word=>`<label class="card" style="margin:3px"><input type="checkbox" name="wordIds" value="${word.id}" style="width:auto"> ${esc(word.word)} <small>${esc(word.tags.join(', '))}</small></label>`).join('')}</div>
+      <section id="quiz-vocab-panel"><p><b>Choose 2-30 words</b></p><div class="quiz-item-panel">${vocabChoices}</div></section>
+      <section id="quiz-module2-panel" hidden><p><b>Choose 2-30 Module 2 questions</b></p>
+        <div class="form-grid"><label>Topic<select id="module2-quiz-topic"><option value="">All topics</option>${module2.topics.map(topic=>`<option value="${esc(topic)}">${esc(topic)}</option>`).join('')}</select></label>
+        <label>Search questions<input id="module2-quiz-search" type="search" placeholder="Search question text"></label></div>
+        <div class="m2-question-actions"><button class="btn alt" id="module2-quiz-select-visible" type="button">Select visible</button><button class="btn alt" id="module2-quiz-clear" type="button">Clear selection</button><small id="module2-quiz-count">${module2.questions.length} questions in bank</small></div>
+        <div id="module2-quiz-items" class="quiz-item-panel"></div>
+      </section>
       <button class="btn" type="submit">Schedule quiz</button><small id="quiz-create-status" role="status"></small>
     </form></div>`);
-  $('#quiz-create').onsubmit=async event=>{
-    event.preventDefault();const form=event.currentTarget,data=new FormData(form),button=form.querySelector('button'),status=$('#quiz-create-status');
-    const wordIds=[...form.querySelectorAll('input[name="wordIds"]:checked')].map(input=>input.value);
-    const payload={title:data.get('title'),description:data.get('description'),scheduledAt:new Date(data.get('scheduledAt')).toISOString(),durationMinutes:Number(data.get('durationMinutes')),wordIds};
+  const form=$('#quiz-create'),kindInput=form.elements.kind,selectedModule2=new Set();
+  const renderModule2Choices=()=>{
+    const topic=$('#module2-quiz-topic').value,search=$('#module2-quiz-search').value.trim().toLowerCase();
+    const visible=module2.questions.filter(question=>(!topic||question.topic===topic)&&(!search||`${question.text} ${question.topic}`.toLowerCase().includes(search)));
+    $('#module2-quiz-count').textContent=`${visible.length} questions shown · ${selectedModule2.size} selected`;
+    $('#module2-quiz-items').innerHTML=visible.map(question=>`<label class="quiz-item-choice"><input type="checkbox" name="questionIds" value="${question.id}" ${selectedModule2.has(question.id)?'checked':''}><span><b>Q${question.number} · ${esc(question.topic)}</b><small>${esc(question.text.replace(/\\s+/g,' '))}</small></span></label>`).join('')||'<small>No questions match these filters.</small>';
+    document.querySelectorAll('input[name="questionIds"]').forEach(input=>input.onchange=()=>{if(input.checked)selectedModule2.add(input.value);else selectedModule2.delete(input.value);$('#module2-quiz-count').textContent=`${visible.length} questions shown · ${selectedModule2.size} selected`});
+  };
+  const updateKind=()=>{$('#quiz-vocab-panel').hidden=kindInput.value!=='vocabulary';$('#quiz-module2-panel').hidden=kindInput.value!=='module2'};
+  kindInput.value=initialKind==='module2'?'module2':'vocabulary';
+  kindInput.onchange=updateKind;
+  $('#module2-quiz-topic').onchange=renderModule2Choices;
+  $('#module2-quiz-search').oninput=renderModule2Choices;
+  $('#module2-quiz-select-visible').onclick=()=>{document.querySelectorAll('#module2-quiz-items input[name="questionIds"]').forEach(input=>{input.checked=true;selectedModule2.add(input.value)});renderModule2Choices()};
+  $('#module2-quiz-clear').onclick=()=>{selectedModule2.clear();renderModule2Choices()};
+  renderModule2Choices();updateKind();
+  form.onsubmit=async event=>{
+    event.preventDefault();const data=new FormData(form),button=form.querySelector('button[type="submit"]'),status=$('#quiz-create-status');
+    const kind=data.get('kind'),itemIds=kind==='module2'?[...selectedModule2]:[...form.querySelectorAll('input[name="wordIds"]:checked')].map(input=>input.value);
+    const payload={kind,title:data.get('title'),description:data.get('description'),scheduledAt:new Date(data.get('scheduledAt')).toISOString(),durationMinutes:Number(data.get('durationMinutes')),...(kind==='module2'?{questionIds:itemIds}:{wordIds:itemIds})};
     button.disabled=true;status.textContent='';
     try{const result=await api('/quiz-sets',payload);location.hash=`#/quiz/${result.id}`}
     catch(error){status.textContent=error.message;button.disabled=false}
@@ -769,11 +810,12 @@ async function quizSetsView(){
 async function quizDetail(id){
   clearInterval(window.tick);
   const quiz=await api(`/quiz-sets/${id}`);
+  const itemCount=quiz.items.length,itemLabel=quiz.kind==='module2'?'questions':'words';
   const leaderboard=quiz.leaderboard.map(row=>`<tr><td>${row.rank}</td><td>${esc(row.name)}</td><td>${row.score}/${row.total}</td><td>${fmt(row.seconds)}</td></tr>`).join('');
   const canStart=quiz.status==='live';
   shell(`<a href="#/quizzes">← All quiz sets</a><div class="card"><small>${quiz.status.toUpperCase()} · ${quiz.durationMinutes} minutes</small><h2>${esc(quiz.title)}</h2>
-    <p>${esc(quiz.description||'Shared vocabulary challenge')}</p><p>Starts: <b>${esc(dateLabel(quiz.scheduledAt))}</b><br>Ends: <b>${esc(dateLabel(quiz.endsAt))}</b><br>Words: ${quiz.words.map(esc).join(', ')}</p>
-    ${quiz.myAttempt?.submitted?`<p><b>Your result:</b> ${quiz.myAttempt.score}/${quiz.words.length}</p>`:`<button class="btn" id="start-quiz" ${canStart?'':'disabled'}>${quiz.status==='upcoming'?'Quiz opens at the scheduled time':quiz.status==='ended'?'Quiz closed':quiz.myAttempt?'Resume quiz':'Start quiz'}</button>`}
+    <p>${esc(quiz.description||(quiz.kind==='module2'?'Shared Module 2 practice challenge':'Shared vocabulary challenge'))}</p><p>Starts: <b>${esc(dateLabel(quiz.scheduledAt))}</b><br>Ends: <b>${esc(dateLabel(quiz.endsAt))}</b><br>${quiz.kind==='module2'?'Questions':'Words'}: ${quiz.kind==='module2'?[...new Set(quiz.items)].map(esc).join(', '):quiz.items.map(esc).join(', ')}</p>
+    ${quiz.myAttempt?.submitted?`<p><b>Your result:</b> ${quiz.myAttempt.score}/${itemCount}</p>`:`<button class="btn" id="start-quiz" ${canStart?'':'disabled'}>${quiz.status==='upcoming'?'Quiz opens at the scheduled time':quiz.status==='ended'?'Quiz closed':quiz.myAttempt?'Resume quiz':'Start quiz'}</button>`}
     <p class="bad" id="quiz-error"></p></div><div class="card"><h3>Leaderboard</h3>
     <div class="sheet-wrap"><table class="sheet" style="min-width:500px"><thead><tr><th>Rank</th><th>Name</th><th>Score</th><th>Time</th></tr></thead><tbody>${leaderboard||'<tr><td colspan="4">No completed attempts yet.</td></tr>'}</tbody></table></div></div>`);
   const startButton=$('#start-quiz');
@@ -791,9 +833,9 @@ async function startQuiz(id){
   const attempt=await api(`/quiz-sets/${id}/start`);
   if(attempt.submitted)return location.hash=`#/quiz/${id}`;
   const answers=attempt.questions.map(question=>question.choice>=0?question.choice:null);
-  let quizTitle='Vocabulary quiz';
+  let quizTitle='Quiz';
   const draw=()=>{
-    const questions=attempt.questions.map((question,index)=>`<div class="quiz-question"><h3>${index+1}. ${esc(question.word)}</h3>
+    const questions=attempt.questions.map((question,index)=>`<div class="quiz-question"><h3>${index+1}. ${esc(question.word||'Module 2 question')}</h3>${question.prompt?`<p class="practice-question">${esc(question.prompt)}</p>`:''}
       ${question.options.map((option,choice)=>`<label class="quiz-option"><input type="radio" name="answer-${index}" value="${choice}" ${answers[index]===choice?'checked':''}>${esc(option)}</label>`).join('')}</div>`).join('');
     shell(`<div class="top"><span>${esc(quizTitle||'Vocabulary quiz')}</span><span>Time left <b id="quiz-clock"></b></span></div>
       <form class="card" id="quiz-answers"><h2>${esc(quizTitle||'Quiz')}</h2>${questions}<button class="btn" type="submit">Submit answers</button><p class="bad" id="quiz-error"></p></form>`);
@@ -853,38 +895,277 @@ const module2Concepts=[
 function mathView(){
   shell(`<div class="math-hero"><div><p class="math-kicker">GRE AIYAZ · THE EIGHT MODULE DECKS</p><h2>Math</h2><p>118 topics in all · choose a module to begin</p></div></div>
     <div class="math-deck">${mathModules.map(module=>`
-      ${module.number===2?`<a class="math-module" href="#/math/2"><div class="math-module-top"><span class="math-number">${String(module.number).padStart(2,'0')}</span><span class="math-category">${module.category}</span></div><h3>${module.title}</h3><small>14 concepts · practice ready</small><span class="math-count">${module.count} TOPICS</span></a>`:
+      ${module.number===2?`<a class="math-module" href="#/math/2"><div class="math-module-top"><span class="math-number">${String(module.number).padStart(2,'0')}</span><span class="math-category">${module.category}</span></div><h3>${module.title}</h3><small>14 concepts · 200 tagged practice questions</small><span class="math-count">${module.count} TOPICS</span></a>`:
       `<div class="math-module locked"><div class="math-module-top"><span class="math-number">${String(module.number).padStart(2,'0')}</span><span class="math-category">${module.category}</span></div><h3>${module.title}</h3><small>Available when materials are added</small><span class="math-count">${module.count} TOPICS</span></div>`}
     `).join('')}</div>`);
 }
 
-function mathModuleView(number){
+async function module2PracticeView(){
+  const root=$('#module-practice-content');
+  if(!root)return;
+  const state={page:1,limit:25,topic:'',search:'',sort:'number-asc',selected:{},answers:{},openedAt:new Map()};
+  let progress={total:200,attempted:0,correct:0,accuracy:0},timerEndsAt=null,timerExpired=false;
+  const render=async()=>{
+    const query=new URLSearchParams({page:String(state.page),limit:String(state.limit),sort:state.sort});
+    if(state.topic)query.set('topic',state.topic);
+    if(state.search)query.set('search',state.search);
+    if(state.type)query.set('type',state.type);
+    root.innerHTML='<p>Loading Module 2 questions…</p>';
+    try{
+      const bank=await api(`/module2/questions?${query.toString()}`);
+      const pages=Math.max(1,Math.ceil(bank.total/state.limit));
+      if(state.page>pages){state.page=pages;return render()}
+      const questionCards=bank.questions.map(question=>{
+        if(!state.openedAt.has(question.id))state.openedAt.set(question.id,Date.now());
+        const answer=state.answers[question.id],selected=state.selected[question.id];
+        return `<article class="card m2-question-card" id="m2-q-${question.number}"><div class="practice-head"><b>Question ${question.number} of ${bank.total}</b><span>${esc(question.topic)} · ${question.type==='quantitative-comparison'?'Quantitative comparison':'Multiple choice'}</span></div>
+          <p class="practice-question">${esc(question.text)}</p><form data-m2-question="${question.id}"><div class="practice-options">${question.options.map((option,index)=>`<label class="m2-answer-option ${answer?(index===answer.answer?'correct':index===answer.choice?'incorrect':''):''}"><input type="radio" name="m2-choice-${question.id}" value="${index}" ${selected===index?'checked':''} ${timerExpired?'disabled':''}><span>${String.fromCharCode(65+index)}. ${esc(option)}</span></label>`).join('')}</div>
+          ${answer?`<div class="practice-feedback"><p class="${answer.correct?'good':'bad'}">${answer.correct?'Correct':'Not quite'} · Correct answer: ${String.fromCharCode(65+answer.answer)}</p><p>${esc(answer.explain)}</p></div>`:''}
+          <div class="m2-question-actions"><button class="btn" type="submit" ${timerExpired?'disabled':''}>${answer?'Try again':'Check answer'}</button><small id="m2-status-${question.id}" role="status"></small></div></form></article>`;
+      }).join('');
+      const first=bank.total?((state.page-1)*state.limit)+1:0,last=Math.min(state.page*state.limit,bank.total);
+      root.innerHTML=`<div class="m2-progress"><div><b>Your Module 2 progress</b><br><small>${progress.attempted} of ${progress.total} questions attempted · ${progress.accuracy}% accuracy on latest answers</small></div><a class="btn alt" href="#/math/2/quiz">Create a Module 2 quiz</a><div class="bar"><i style="width:${progress.total?Math.min(100,progress.attempted*100/progress.total):0}%"></i></div></div>
+        <div class="card"><div class="m2-controls">
+          <label>Search<input id="m2-search" type="search" value="${esc(state.search)}" placeholder="Search question text"></label>
+          <label>Topic<select id="m2-topic"><option value="">All topics</option>${bank.topics.map(topic=>`<option value="${esc(topic)}" ${state.topic===topic?'selected':''}>${esc(topic)}</option>`).join('')}</select></label>
+          <label>Question type<select id="m2-type"><option value="">All types</option><option value="quantitative-comparison">Quantitative comparison</option><option value="multiple-choice">Multiple choice</option></select></label>
+          <label>Sort<select id="m2-sort"><option value="number-asc" ${state.sort==='number-asc'?'selected':''}>Question number ↑</option><option value="number-desc" ${state.sort==='number-desc'?'selected':''}>Question number ↓</option><option value="topic-asc" ${state.sort==='topic-asc'?'selected':''}>Topic A–Z</option><option value="topic-desc" ${state.sort==='topic-desc'?'selected':''}>Topic Z–A</option></select></label>
+          <label>Questions per page<select id="m2-limit"><option value="10" ${state.limit===10?'selected':''}>10</option><option value="25" ${state.limit===25?'selected':''}>25</option><option value="50" ${state.limit===50?'selected':''}>50</option><option value="200" ${state.limit===200?'selected':''}>All</option></select></label>
+        </div></div>
+        <div class="card m2-timer"><label>Practice timer in minutes (0 = untimed)<input id="m2-duration" type="number" min="0" max="180" value="15"></label><button class="btn alt" id="m2-start-timer" type="button">Start / reset timer</button><span>Time left <b id="m2-timer-left">${timerEndsAt?fmt(Math.max(0,Math.ceil((timerEndsAt-Date.now())/1000))):'Untimed'}</b></span>${timerExpired?'<p class="bad">Time is up. Your answers are saved; start a new timed session to continue.</p>':''}</div>
+        <div class="m2-pagination"><small>Showing ${first}–${last} of ${bank.total} questions</small><div><button class="btn alt" id="m2-prev" ${state.page<=1?'disabled':''}>Previous</button><small>Page ${state.page} of ${pages}</small><button class="btn alt" id="m2-next" ${state.page>=pages?'disabled':''}>Next</button></div></div>
+        ${questionCards||'<div class="card">No Module 2 questions match those filters.</div>'}
+        <div class="m2-pagination"><small>Showing ${first}–${last} of ${bank.total} questions</small><div><button class="btn alt" data-m2-page="prev" ${state.page<=1?'disabled':''}>Previous</button><small>Page ${state.page} of ${pages}</small><button class="btn alt" data-m2-page="next" ${state.page>=pages?'disabled':''}>Next</button></div></div>`;
+      const applyFilters=()=>{state.page=1;state.search=$('#m2-search').value.trim();state.topic=$('#m2-topic').value;state.sort=$('#m2-sort').value;state.limit=Number($('#m2-limit').value);render()};
+      $('#m2-search').onchange=applyFilters;$('#m2-topic').onchange=applyFilters;$('#m2-sort').onchange=applyFilters;$('#m2-limit').onchange=applyFilters;
+      $('#m2-type').value=state.type||'';
+      $('#m2-type').onchange=()=>{state.type=$('#m2-type').value;state.page=1;render()};
+      $('#m2-prev').onclick=()=>{state.page--;render()};$('#m2-next').onclick=()=>{state.page++;render()};
+      document.querySelectorAll('[data-m2-page]').forEach(button=>button.onclick=()=>{state.page+=button.dataset.m2Page==='next'?1:-1;render()});
+      document.querySelectorAll('input[name^="m2-choice-"]').forEach(input=>input.onchange=()=>{const id=input.closest('form').dataset.m2Question;state.selected[id]=Number(input.value)});
+      document.querySelectorAll('form[data-m2-question]').forEach(form=>form.onsubmit=async event=>{
+        event.preventDefault();const id=form.dataset.m2Question,choice=state.selected[id],status=$(`#m2-status-${id}`);
+        if(!Number.isInteger(choice)){if(status)status.textContent='Choose an answer first.';return}
+        const button=form.querySelector('button[type="submit"]');button.disabled=true;if(status)status.textContent='';
+        try{const result=await api('/answer',{questionId:id,choice,seconds:Math.floor((Date.now()-(state.openedAt.get(id)||Date.now()))/1000)});state.answers[id]=result;progress=await api('/module2/progress');render()}
+        catch(error){if(status)status.textContent=error.message;button.disabled=false}
+      });
+      $('#m2-start-timer').onclick=()=>{
+        const minutes=Number($('#m2-duration').value);
+        if(!Number.isInteger(minutes)||minutes<0||minutes>180){$('#m2-duration').setCustomValidity('Choose 0 to 180 minutes');$('#m2-duration').reportValidity();return}
+        $('#m2-duration').setCustomValidity('');timerExpired=false;timerEndsAt=minutes?Date.now()+minutes*60000:null;
+        clearInterval(window.module2TimerTick);
+        const update=()=>{const clock=$('#m2-timer-left');if(!clock)return;const remaining=timerEndsAt?Math.max(0,Math.ceil((timerEndsAt-Date.now())/1000)):0;clock.textContent=timerEndsAt?fmt(remaining):'Untimed';if(timerEndsAt&&remaining===0){timerExpired=true;clearInterval(window.module2TimerTick);render()}};
+        update();if(timerEndsAt)window.module2TimerTick=setInterval(update,1000);else render();
+      };
+    }catch(error){root.innerHTML=`<p class="bad">Could not load Module 2 practice: ${esc(error.message)}</p>`}
+  };
+  try{progress=await api('/module2/progress');await render()}catch(error){root.innerHTML=`<p class="bad">Could not load Module 2 progress: ${esc(error.message)}</p>`}
+}
+
+async function module2QuizView(root){
+  try{
+    const [sets,bank]=await Promise.all([api('/quiz-sets'),api('/module2/questions?limit=200')]);
+    const quizzes=sets.filter(quiz=>quiz.kind==='module2');
+    const quizCards=quizzes.map(quiz=>`<article class="card quiz-card"><small>${quiz.status==='live'?'● LIVE':esc(quiz.status.toUpperCase())} · ${quiz.itemCount} questions · ${quiz.durationMinutes} min</small>
+      <h3>${esc(quiz.title)}</h3><p>${esc(quiz.description||'Shared Module 2 practice challenge')}</p><small>Starts ${esc(dateLabel(quiz.scheduledAt))} · by ${esc(quiz.creator)}</small>
+      ${quiz.myAttempt?`<p>${quiz.myAttempt.submitted?`Your score: ${quiz.myAttempt.score}/${quiz.itemCount}`:'In progress'}</p>`:''}
+      <a class="btn" href="#/quiz/${esc(quiz.id)}">${quiz.status==='live'?'Open quiz':'View set & leaderboard'}</a></article>`).join('');
+    root.innerHTML=`<div class="module-view-heading"><div><p class="math-kicker">SHARED CHALLENGES</p><h2>Module 2 quizzes</h2><p>Build a timed quiz from the question bank or join a shared challenge.</p></div></div>
+      <div class="module-quiz-grid">${quizCards||'<div class="module-quiz-empty">No Module 2 quizzes yet. Create one below.</div>'}</div>
+      <section class="card module-quiz-form"><h3>Create a scheduled Module 2 quiz</h3><form id="module2-quiz-create">
+        <div class="form-grid"><label>Quiz title<input name="title" maxlength="120" required placeholder="Module 2 practice challenge"></label>
+          <label>Start time<input type="datetime-local" name="scheduledAt" value="${localDateTime()}" required></label>
+          <label>Duration (minutes)<input type="number" name="durationMinutes" min="1" max="180" value="15" required></label>
+          <label>Description<input name="description" maxlength="500" placeholder="Optional instructions"></label></div>
+        <p><b>Select 2–30 questions</b></p>
+        <div class="form-grid"><label>Topic<select id="module2-quiz-topic"><option value="">All topics</option>${bank.topics.map(topic=>`<option value="${esc(topic)}">${esc(topic)}</option>`).join('')}</select></label>
+          <label>Search<input id="module2-quiz-search" type="search" placeholder="Search question text"></label></div>
+        <div class="m2-question-actions"><button class="btn alt" id="module2-quiz-select-visible" type="button">Select visible</button><button class="btn alt" id="module2-quiz-clear" type="button">Clear selection</button><small id="module2-quiz-count">${bank.questions.length} questions in bank</small></div>
+        <div id="module2-quiz-items" class="quiz-item-panel"></div>
+        <button class="btn" type="submit">Schedule Module 2 quiz</button><small id="module2-quiz-status" role="status"></small>
+      </form></section>`;
+    const form=$('#module2-quiz-create'),selected=new Set();
+    const renderQuestions=()=>{
+      const topic=$('#module2-quiz-topic').value,search=$('#module2-quiz-search').value.trim().toLowerCase();
+      const visible=bank.questions.filter(question=>(!topic||question.topic===topic)&&(!search||`${question.text} ${question.topic}`.toLowerCase().includes(search)));
+      $('#module2-quiz-count').textContent=`${visible.length} questions shown · ${selected.size} selected`;
+      $('#module2-quiz-items').innerHTML=visible.map(question=>`<label class="quiz-item-choice"><input type="checkbox" value="${question.id}" ${selected.has(question.id)?'checked':''}><span><b>Q${question.number} · ${esc(question.topic)}</b><small>${esc(question.text.replace(/\\s+/g,' '))}</small></span></label>`).join('')||'<small>No questions match these filters.</small>';
+      $('#module2-quiz-items').querySelectorAll('input[type="checkbox"]').forEach(input=>input.onchange=()=>{if(input.checked)selected.add(input.value);else selected.delete(input.value);$('#module2-quiz-count').textContent=`${visible.length} questions shown · ${selected.size} selected`});
+    };
+    $('#module2-quiz-topic').onchange=renderQuestions;
+    $('#module2-quiz-search').oninput=renderQuestions;
+    $('#module2-quiz-select-visible').onclick=()=>{document.querySelectorAll('#module2-quiz-items input[type="checkbox"]').forEach(input=>selected.add(input.value));renderQuestions()};
+    $('#module2-quiz-clear').onclick=()=>{selected.clear();renderQuestions()};
+    renderQuestions();
+    form.onsubmit=async event=>{
+      event.preventDefault();
+      const data=new FormData(form),status=$('#module2-quiz-status'),button=form.querySelector('button[type="submit"]');
+      if(selected.size<2||selected.size>30){status.textContent='Select between 2 and 30 questions.';return}
+      const payload={
+        kind:'module2',title:data.get('title'),description:data.get('description'),
+        scheduledAt:new Date(data.get('scheduledAt')).toISOString(),
+        durationMinutes:Number(data.get('durationMinutes')),questionIds:[...selected],
+      };
+      button.disabled=true;status.textContent='';
+      try{const result=await api('/quiz-sets',payload);location.hash=`#/quiz/${result.id}`}
+      catch(error){status.textContent=error.message;button.disabled=false}
+    };
+  }catch(error){root.innerHTML=`<p class="bad">Could not load Module 2 quizzes: ${esc(error.message)}</p>`}
+}
+
+function module2Calculator(panel,toggle){
+  if(window.module2CalculatorCleanup)window.module2CalculatorCleanup();
+  const screen=panel.querySelector('#module2-calculator-display'),status=panel.querySelector('#module2-calculator-status');
+  let display='0',stored=null,operation=null,waiting=true,memory=0;
+  const formatted=value=>{if(!Number.isFinite(value))return null;const result=Number(value.toPrecision(11));return Object.is(result,-0)?'0':String(result)};
+  const update=message=>{screen.textContent=display;status.textContent=message||(memory?'Memory stored':'GRE basic calculator · 12-digit entry')};
+  const reset=()=>{display='0';stored=null;operation=null;waiting=true;update()};
+  const fail=message=>{display='Error';stored=null;operation=null;waiting=true;update(message)};
+  const digit=value=>{
+    if(display==='Error'||waiting)display=value;
+    else if(display.replace('-','').length<12)display=display==='0'?value:display+value;
+    waiting=false;update();
+  };
+  const decimal=()=>{if(display==='Error'||waiting){display='0.';waiting=false}else if(!display.includes('.'))display+='.';update()};
+  const calculate=(left,right,op)=>{
+    if(op==='add')return left+right;
+    if(op==='subtract')return left-right;
+    if(op==='multiply')return left*right;
+    if(op==='divide')return right===0?null:left/right;
+    return right;
+  };
+  const chooseOperation=next=>{
+    const value=Number(display);
+    if(!Number.isFinite(value))return;
+    if(operation&&!waiting){
+      const result=calculate(stored,value,operation);
+      if(result===null)return fail('Division by zero is undefined.');
+      const resultText=formatted(result);if(resultText===null)return fail('Result is outside the calculator range.');
+      display=resultText;stored=result;
+    }else stored=value;
+    operation=next;waiting=true;update();
+  };
+  const equals=()=>{
+    if(!operation||stored===null)return;
+    const result=calculate(stored,Number(display),operation);
+    if(result===null)return fail('Division by zero is undefined.');
+    const resultText=formatted(result);if(resultText===null)return fail('Result is outside the calculator range.');
+    display=resultText;stored=null;operation=null;waiting=true;update();
+  };
+  const run=action=>{
+    if(action==='clear')return reset();
+    if(action==='clear-entry'){display='0';waiting=true;return update()}
+    if(action==='backspace'){if(!waiting&&display!=='Error')display=display.length>1?display.slice(0,-1):'0';return update()}
+    if(action==='equals')return equals();
+    if(action==='sqrt'){
+      const value=Number(display);if(value<0)return fail('Square root requires a non-negative number.');
+      const resultText=formatted(Math.sqrt(value));if(resultText===null)return fail('Result is outside the calculator range.');
+      display=resultText;waiting=true;return update();
+    }
+    if(action==='sign'){if(display!=='0'&&display!=='Error')display=display.startsWith('-')?display.slice(1):`-${display}`;waiting=true;return update()}
+    if(action==='memory-clear'){memory=0;return update('Memory cleared.')}
+    if(action==='memory-recall'){display=formatted(memory)||'0';waiting=true;return update('Memory recalled.')}
+    if(action==='memory-add'||action==='memory-store'){
+      const value=Number(display);if(!Number.isFinite(value))return update('Enter a valid number first.');
+      if(action==='memory-add')memory+=value;else memory=value;
+      return update(action==='memory-add'?'Added to memory.':'Value stored in memory.');
+    }
+  };
+  panel.addEventListener('click',event=>{
+    const button=event.target.closest('button[data-calc-action],button[data-calc-digit],button[data-calc-operation]');
+    if(!button)return;
+    if(button.dataset.calcDigit!==undefined)digit(button.dataset.calcDigit);
+    else if(button.dataset.calcOperation)chooseOperation(button.dataset.calcOperation);
+    else run(button.dataset.calcAction);
+  });
+  const hide=()=>{panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus()};
+  panel.querySelector('[data-calc-close]').onclick=hide;
+  toggle.onclick=()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)panel.querySelector('[data-calc-close]').focus()};
+  if(window.module2CalculatorKeyHandler)document.removeEventListener('keydown',window.module2CalculatorKeyHandler);
+  window.module2CalculatorKeyHandler=event=>{
+    if(panel.hidden||event.target.matches?.('input,textarea,select'))return;
+    if(event.key==='Escape'){hide();return}
+    if(/^[0-9]$/.test(event.key)){digit(event.key);return}
+    if(event.key==='.'){decimal();return}
+    if(event.key==='+'){chooseOperation('add');return}
+    if(event.key==='-'){chooseOperation('subtract');return}
+    if(event.key==='*'){chooseOperation('multiply');return}
+    if(event.key==='/'){event.preventDefault();chooseOperation('divide');return}
+    if(event.key==='Enter'||event.key==='='){event.preventDefault();equals();return}
+    if(event.key==='Backspace'){run('backspace');return}
+    if(event.key==='Delete')run('clear-entry');
+  };
+  document.addEventListener('keydown',window.module2CalculatorKeyHandler);
+  window.module2CalculatorCleanup=()=>{document.removeEventListener('keydown',window.module2CalculatorKeyHandler);window.module2CalculatorKeyHandler=null};
+  panel.querySelectorAll('[data-calc-decimal]').forEach(button=>button.onclick=decimal);
+  update();
+}
+
+function mathModuleView(number,requestedView='theory'){
   if(number!==2){mathView();return}
-  shell(`<a href="#/math">← Math modules</a><div class="math-hero"><div><p class="math-kicker">MODULE 02 · ARITHMETIC</p><h2>Fractions, Percentages &amp; Financial Math</h2></div></div>
-    <div class="module-layout"><aside class="module-sidebar"><h2>14 concepts</h2><div class="topic-list">${module2Concepts.map((concept,index)=>`<button data-topic="${index}" class="${index===0?'active':''}"><b>${String(index+1).padStart(2,'0')}</b><span>${esc(concept.title)}</span></button>`).join('')}</div></aside>
-    <section class="module-main"><nav class="module-tabs"><button class="module-tab active" data-mode="learn">Learn</button><button class="module-tab" data-mode="clear">Concept clear</button><button class="module-tab" data-mode="checklist">Checklist</button><button class="module-tab" data-mode="practice">Practice</button></nav>
-      <div id="module-learn" class="module-view active"><h2>Study map</h2><p>Start with the concept, explain it in your own words, then use the drill.</p><a class="btn" href="#/math/2/practice">Start practice</a></div>
-      <div id="module-clear" class="module-view"><div id="concept-clear"></div></div>
-      <div id="module-checklist" class="module-view"><div class="check-grid" id="module-check-grid"></div></div>
-      <div id="module-practice" class="module-view"><div id="module-practice-content"></div></div>
-    </section></div>`);
-  let activeTopic=0,activeQuestion=0;
-  const renderClear=()=>{$('#concept-clear').innerHTML=`<p class="math-kicker">CONCEPT ${String(activeTopic+1).padStart(2,'0')}</p><h2>${esc(module2Concepts[activeTopic].title)}</h2><div class="concept-formula">${esc(module2Concepts[activeTopic].formula)}</div><ul class="concept-points">${module2Concepts[activeTopic].points.map(point=>`<li>${esc(point)}</li>`).join('')}</ul><div class="remember-box"><b>Remember:</b> ${esc(module2Concepts[activeTopic].remember)}</div>`};
-  document.querySelectorAll('[data-topic]').forEach(button=>button.onclick=()=>{activeTopic=+button.dataset.topic;document.querySelectorAll('[data-topic]').forEach(item=>item.classList.remove('active'));button.classList.add('active');document.querySelectorAll('.module-tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.mode==='clear'));document.querySelectorAll('.module-view').forEach(view=>view.classList.remove('active'));$('#module-clear').classList.add('active');renderClear()});
-  document.querySelectorAll('.module-tab').forEach(tab=>tab.onclick=()=>{document.querySelectorAll('.module-tab').forEach(item=>item.classList.remove('active'));tab.classList.add('active');document.querySelectorAll('.module-view').forEach(view=>view.classList.remove('active'));$(`#module-${tab.dataset.mode}`).classList.add('active');if(tab.dataset.mode==='clear')renderClear();if(tab.dataset.mode==='checklist')renderChecks();if(tab.dataset.mode==='practice')renderPractice()});
+  const activeView=['theory','practice','quiz'].includes(requestedView)?requestedView:'theory';
+  shell(`<div class="module-page-head"><div><p class="math-kicker">MODULE 02 · ARITHMETIC</p><h1>Fractions, Percentages &amp; Financial Math</h1><p>14 theory concepts · 200 practice questions · timed shared quizzes</p></div><a class="btn alt" href="#/math">← Math modules</a></div>
+    <div class="module-app-layout"><aside class="module-side-nav" aria-label="Module 2 views"><div class="module-nav-title">Module workspace</div>
+      <a class="module-side-link ${activeView==='theory'?'active':''}" href="#/math/2/theory" ${activeView==='theory'?'aria-current="page"':''}><span class="module-side-icon">▤</span>Theory</a>
+      <a class="module-side-link ${activeView==='practice'?'active':''}" href="#/math/2/practice" ${activeView==='practice'?'aria-current="page"':''}><span class="module-side-icon">✎</span>Practice <small>200</small></a>
+      <a class="module-side-link ${activeView==='quiz'?'active':''}" href="#/math/2/quiz" ${activeView==='quiz'?'aria-current="page"':''}><span class="module-side-icon">◷</span>Quiz</a>
+      <div class="module-nav-divider"></div>
+      <button class="module-calculator-toggle" id="module2-calculator-toggle" type="button" aria-expanded="false" aria-controls="module2-calculator"><span class="module-side-icon">⌗</span>Calculator</button>
+    </aside>
+    <section class="module-workspace">
+      <div class="module-view-panel ${activeView==='theory'?'active':''}" id="module2-theory-view">
+        <div class="module-view-heading"><div><p class="math-kicker">CONCEPT GUIDE</p><h2>Theory</h2><p>Choose a concept to review its rule, worked reminders, and checklist.</p></div></div>
+        <div class="module-theory-layout"><nav class="module-topic-menu" id="module2-topic-menu" aria-label="Theory topics"></nav><article class="module-theory-content" id="module2-theory-content"></article></div>
+        <details class="module-checklist-section" id="module2-checklist"><summary>Concept checklist · 14 topics</summary><div class="check-grid" id="module-check-grid"></div></details>
+      </div>
+      <section class="module-view-panel module-practice-panel ${activeView==='practice'?'active':''}" id="module2-practice-view"><div id="module-practice-content"><p>Loading Module 2 question bank…</p></div></section>
+      <section class="module-view-panel module-quiz-panel ${activeView==='quiz'?'active':''}" id="module2-quiz-view"><div id="module-quiz-content"><p>Loading Module 2 quizzes…</p></div></section>
+    </section></div>
+    <section class="module-calculator" id="module2-calculator" role="dialog" aria-label="GRE basic calculator" hidden>
+      <div class="module-calculator-head"><h2>GRE Calculator</h2><button class="btn alt" type="button" data-calc-close aria-label="Hide calculator">Hide</button></div>
+      <output class="module-calculator-screen" id="module2-calculator-display" aria-live="polite">0</output><div class="module-calculator-status" id="module2-calculator-status"></div>
+      <div class="module-calculator-grid">
+        <button class="calc-memory" data-calc-action="memory-clear" type="button">MC</button><button class="calc-memory" data-calc-action="memory-recall" type="button">MR</button><button class="calc-memory" data-calc-action="memory-add" type="button">M+</button><button class="calc-memory" data-calc-action="memory-store" type="button">MS</button>
+        <button data-calc-action="clear" type="button">C</button><button data-calc-action="clear-entry" type="button">CE</button><button data-calc-action="backspace" type="button">⌫</button><button data-calc-operation="divide" type="button">÷</button>
+        <button data-calc-digit="7" type="button">7</button><button data-calc-digit="8" type="button">8</button><button data-calc-digit="9" type="button">9</button><button data-calc-operation="multiply" type="button">×</button>
+        <button data-calc-digit="4" type="button">4</button><button data-calc-digit="5" type="button">5</button><button data-calc-digit="6" type="button">6</button><button data-calc-operation="subtract" type="button">−</button>
+        <button data-calc-digit="1" type="button">1</button><button data-calc-digit="2" type="button">2</button><button data-calc-digit="3" type="button">3</button><button data-calc-operation="add" type="button">+</button>
+        <button data-calc-action="sign" type="button">±</button><button data-calc-digit="0" type="button">0</button><button data-calc-decimal type="button">.</button><button data-calc-action="sqrt" type="button">√</button>
+        <button class="calc-equals" data-calc-action="equals" type="button">=</button>
+      </div><small class="module-calculator-help">Basic arithmetic, square root, and memory · press Esc to hide</small>
+    </section>`);
+  $('main').classList.add('module-page-main');
+  let activeTopic=0;
+  const renderTheory=()=>{
+    $('#module2-topic-menu').innerHTML=module2Concepts.map((concept,index)=>`<button type="button" data-theory-topic="${index}" class="module-topic-choice ${index===activeTopic?'active':''}" ${index===activeTopic?'aria-current="true"':''}><b>${String(index+1).padStart(2,'0')}</b><span>${esc(concept.title)}</span></button>`).join('');
+    const concept=module2Concepts[activeTopic];
+    $('#module2-theory-content').innerHTML=`<p class="module-concept-number">CONCEPT ${String(activeTopic+1).padStart(2,'0')} OF 14</p><h3>${esc(concept.title)}</h3>
+      <div class="concept-formula">${esc(concept.formula)}</div><ul class="concept-points">${concept.points.map(point=>`<li>${esc(point)}</li>`).join('')}</ul>
+      <div class="remember-box"><b>Remember:</b> ${esc(concept.remember)}</div>
+      <div class="module-topic-actions"><a class="btn" href="#/math/2/practice">Practice questions</a><a class="btn alt" href="#/math/2/quiz">Open Module 2 quizzes</a></div>`;
+    document.querySelectorAll('[data-theory-topic]').forEach(button=>button.onclick=()=>{activeTopic=Number(button.dataset.theoryTopic);renderTheory()});
+  };
   const saved=()=>{try{return JSON.parse(localStorage.getItem('module2-checklist')||'{}')}catch{return{}}};
-  const renderChecks=()=>{const state=saved();$('#module-check-grid').innerHTML=module2Concepts.map((concept,index)=>`<div class="check-card"><h3>${String(index+1).padStart(2,'0')} · ${esc(concept.title)}</h3>${['I understand the rule','I can apply it without notes','I can solve one practice question'].map((label,offset)=>{const key=`${index}-${offset}`;return`<label><input type="checkbox" data-check="${key}" ${state[key]?'checked':''}> ${esc(label)}</label>`}).join('')}</div>`).join('');document.querySelectorAll('[data-check]').forEach(input=>input.onchange=()=>{const next=saved();next[input.dataset.check]=input.checked;localStorage.setItem('module2-checklist',JSON.stringify(next))})};
-  const renderPractice=()=>{const concept=module2Concepts[activeQuestion];const quizAnswer=localStorage.getItem(`m2-answer-${activeQuestion}`);$('#module-practice-content').innerHTML=`<div class="practice-head"><b>Question ${activeQuestion+1} of 14</b><span>${esc(concept.title)}</span></div><p class="practice-question">${esc(concept.quiz)}</p><div class="practice-options">${concept.options.map((option,index)=>`<button class="opt ${quizAnswer!==null&&quizAnswer!==undefined&&index===concept.answer?'ok':''} ${quizAnswer!==null&&quizAnswer!==undefined&&Number(quizAnswer)===index&&index!==concept.answer?'no':''}" data-answer="${index}">${String.fromCharCode(65+index)}. ${esc(option)}</button>`).join('')}</div><div class="practice-feedback" id="practice-feedback"></div><div class="practice-actions"><button class="btn alt" id="practice-prev">Previous</button><button class="btn" id="practice-next">${activeQuestion===13?'Finish':'Next question'}</button></div>`;document.querySelectorAll('[data-answer]').forEach(button=>button.onclick=()=>{const choice=+button.dataset.answer;localStorage.setItem(`m2-answer-${activeQuestion}`,String(choice));renderPractice();$('#practice-feedback').innerHTML=`<p class="${choice===concept.answer?'good':'bad'}">${choice===concept.answer?'Correct':'Not quite'}</p><p>${esc(concept.explain)}</p>`});$('#practice-prev').onclick=()=>{activeQuestion=Math.max(0,activeQuestion-1);renderPractice()};$('#practice-next').onclick=()=>{if(activeQuestion<13){activeQuestion++;renderPractice()}else{switchModuleTab('learn')}};if(quizAnswer!==null&&quizAnswer!==undefined){const choice=Number(quizAnswer);$('#practice-feedback').innerHTML=`<p class="${choice===concept.answer?'good':'bad'}">${choice===concept.answer?'Correct':'Not quite'}</p><p>${esc(concept.explain)}</p>`}};
-  const switchModuleTab=mode=>{const tab=document.querySelector(`[data-mode="${mode}"]`);if(tab)tab.click()};
-  renderClear();
-  if(location.hash==='#/math/2/practice')switchModuleTab('practice');
+  const renderChecks=()=>{
+    const state=saved(),root=$('#module-check-grid');
+    root.innerHTML=module2Concepts.map((concept,index)=>`<div class="check-card"><h3>${String(index+1).padStart(2,'0')} · ${esc(concept.title)}</h3>${['I understand the rule','I can apply it without notes','I can solve a practice question'].map((label,offset)=>{const key=`${index}-${offset}`;return`<label><input type="checkbox" data-check="${key}" ${state[key]?'checked':''}> ${esc(label)}</label>`}).join('')}</div>`).join('');
+    root.querySelectorAll('[data-check]').forEach(input=>input.onchange=()=>{const next=saved();next[input.dataset.check]=input.checked;localStorage.setItem('module2-checklist',JSON.stringify(next))});
+  };
+  $('#module2-checklist').addEventListener('toggle',event=>{if(event.currentTarget.open)renderChecks()});
+  renderTheory();
+  module2Calculator($('#module2-calculator'),$('#module2-calculator-toggle'));
+  if(activeView==='practice')module2PracticeView();
+  if(activeView==='quiz')module2QuizView($('#module-quiz-content'));
 }
 
 async function route(){
   clearInterval(window.tick);
+  clearInterval(window.module2TimerTick);
+  if(window.module2CalculatorCleanup){window.module2CalculatorCleanup();window.module2CalculatorCleanup=null}
   if(!token)return authView();
   const h=location.hash.slice(1).split('/');
-  try{if(h[1]==='math')h[2]?mathModuleView(+h[2]):mathView();else if(h[1]==='day')await dayView(+h[2]);else if(h[1]==='practice')await practice(+h[2],h[3]);else if(h[1]==='vocab')await vocabView();else if(h[1]==='review')await reviewVocab(h[2]?+h[2]:null);else if(h[1]==='quizzes')await quizSetsView();else if(h[1]==='quiz'&&h[2])await quizDetail(h[2]);else if(h[1]==='community')await communityView();else if(h[1]==='jobs')await jobsView();else if(h[1]==='job-dashboard')await dashboard();else if(!(window.extraRoute&&await window.extraRoute(h)))await dashboard()}
+  try{if(h[1]==='math')h[2]?mathModuleView(+h[2],h[3]):mathView();else if(h[1]==='day')await dayView(+h[2]);else if(h[1]==='practice')await practice(+h[2],h[3]);else if(h[1]==='vocab')await vocabView();else if(h[1]==='review')await reviewVocab(h[2]?+h[2]:null);else if(h[1]==='quizzes')await quizSetsView(h[2]);else if(h[1]==='quiz'&&h[2])await quizDetail(h[2]);else if(h[1]==='community')await communityView();else if(h[1]==='jobs')await jobsView();else if(h[1]==='job-dashboard')await dashboard();else if(!(window.extraRoute&&await window.extraRoute(h)))await dashboard()}
   catch(e){token?shell(`<p class="bad">${esc(e.message)}</p>`):authView()}}
 addEventListener('hashchange',route);route();
 </script><script src="/extras.js"></script><script src="/theme.js"></script></body></html>

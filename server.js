@@ -3,6 +3,7 @@ require('dotenv').config();
 const express = require('express'), mongoose = require('mongoose'), bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken'), path = require('path');
 const { plan, questions, vocab, jobs } = require('./data');
+const module2Questions = require('./module2-questions.json');
 const SECRET = process.env.JWT_SECRET || 'dev-secret';
 const app = express();
 app.use(express.json({ limit: '500kb' }));
@@ -23,8 +24,16 @@ const User = mongoose.model('User', new S({
   },
   vocabKnown: [String],
 }, { timestamps: true }));
-const Question = mongoose.model('Question', new S({ day: Number, section: String, topic: String, text: String, options: [String], answer: Number, explain: String }));
-const Attempt = mongoose.model('Attempt', new S({ user: { type: OID, index: true }, question: OID, day: Number, section: String, correct: Boolean, seconds: Number }, { timestamps: true }));
+const Question = mongoose.model('Question', new S({
+  day: Number, section: String, topic: String, type: String, text: String, options: [String], answer: Number, explain: String,
+  module: { type: Number, default: 0, index: true },
+  moduleNumber: Number,
+  sourceId: { type: String, unique: true, sparse: true },
+}));
+const Attempt = mongoose.model('Attempt', new S({
+  user: { type: OID, index: true }, question: OID, day: Number, module: Number,
+  section: String, correct: Boolean, seconds: Number,
+}, { timestamps: true }));
 const Session = mongoose.model('Session', new S({ user: { type: OID, index: true }, day: Number, section: String, seconds: Number, correct: Number, total: Number }, { timestamps: true }));
 const VocabEntry = mongoose.model('VocabEntry', new S({
   word: { type: String, required: true, trim: true, maxlength: 100 },
@@ -41,7 +50,9 @@ const VocabEntry = mongoose.model('VocabEntry', new S({
 const QuizSet = mongoose.model('QuizSet', new S({
   title: { type: String, required: true, trim: true, maxlength: 120 },
   description: { type: String, trim: true, maxlength: 500, default: '' },
+  kind: { type: String, enum: ['vocabulary', 'module2'], default: 'vocabulary' },
   words: [{ type: OID, ref: 'VocabEntry' }],
+  questions: [{ type: OID, ref: 'Question' }],
   scheduledAt: { type: Date, required: true },
   durationMinutes: { type: Number, min: 1, max: 180, required: true },
   creator: { type: OID, ref: 'User', required: true },
@@ -49,7 +60,7 @@ const QuizSet = mongoose.model('QuizSet', new S({
 const QuizAttempt = mongoose.model('QuizAttempt', new S({
   quizSet: { type: OID, ref: 'QuizSet', index: true },
   user: { type: OID, ref: 'User', index: true },
-  questions: [{ entry: OID, options: [String], correctIndex: Number, choice: Number }],
+  questions: [{ entry: OID, prompt: String, options: [String], correctIndex: Number, choice: Number }],
   score: { type: Number, default: 0 },
   elapsedSeconds: { type: Number, default: 0 },
   submittedAt: { type: Date, default: null },
@@ -485,17 +496,68 @@ app.get('/api/plan', auth, h(async (req, res) => {
 app.get('/api/practice', auth, h(async (req, res) => {
   const day = +req.query.day, sec = req.query.section;
   let qs;
-  if (day === 10 || sec === 'mock') qs = await Question.aggregate([{ $sample: { size: 20 } }]);
+  if (day === 10 || sec === 'mock') qs = await Question.aggregate([
+    { $match: { module: { $ne: 2 } } }, { $sample: { size: 20 } },
+  ]);
   else qs = await Question.find(sec && sec !== 'all' ? { day, section: sec } : { day }).lean();
   res.json(qs.map(({ answer, explain, ...r }) => r));
 }));
 app.post('/api/answer', auth, h(async (req, res) => {
-  const { questionId, choice, seconds, day } = req.body;
+  const { questionId, choice, seconds } = req.body;
   const q = await Question.findById(questionId);
   if (!q) return res.status(404).json({ error: 'Question not found' });
   const correct = choice === q.answer;
-  await Attempt.create({ user: req.uid, question: q._id, day, section: q.section, correct, seconds: Math.min(+seconds || 0, 1800) });
+  await Attempt.create({
+    user: req.uid, question: q._id, day: q.day, module: q.module || 0,
+    section: q.section, correct, seconds: Math.min(+seconds || 0, 1800),
+  });
   res.json({ correct, answer: q.answer, explain: q.explain });
+}));
+app.get('/api/module2/questions', auth, h(async (req, res) => {
+  const page = Math.max(1, Math.floor(+req.query.page || 1));
+  const limit = Math.min(200, Math.max(1, Math.floor(+req.query.limit || 25)));
+  const topic = typeof req.query.topic === 'string' ? req.query.topic.trim() : '';
+  const type = typeof req.query.type === 'string' ? req.query.type : '';
+  const search = typeof req.query.search === 'string' ? req.query.search.trim().slice(0, 100) : '';
+  const sort = req.query.sort === 'number-desc' ? { moduleNumber: -1 }
+    : req.query.sort === 'topic-asc' ? { topic: 1, moduleNumber: 1 }
+      : req.query.sort === 'topic-desc' ? { topic: -1, moduleNumber: 1 } : { moduleNumber: 1 };
+  const filter = { module: 2 };
+  if (topic) filter.topic = topic;
+  if (['multiple-choice', 'quantitative-comparison'].includes(type)) filter.type = type;
+  if (search) {
+    const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    filter.$or = [{ text: { $regex: escaped, $options: 'i' } }, { topic: { $regex: escaped, $options: 'i' } }];
+  }
+  const [total, rows, topics] = await Promise.all([
+    Question.countDocuments(filter),
+    Question.find(filter).sort(sort).skip((page - 1) * limit).limit(limit)
+      .select('_id sourceId moduleNumber topic type text options').lean(),
+    Question.distinct('topic', { module: 2 }),
+  ]);
+  res.json({
+    total, page, limit, topics,
+    questions: rows.map(({ _id, sourceId, moduleNumber, topic: questionTopic, type: questionType, text, options }) => ({
+      id: _id, number: moduleNumber || Number(sourceId.slice('module2-'.length)),
+      topic: questionTopic, type: questionType, text, options,
+    })),
+  });
+}));
+app.get('/api/module2/progress', auth, h(async (req, res) => {
+  const [total, attempts] = await Promise.all([
+    Question.countDocuments({ module: 2 }),
+    Attempt.find({ user: req.uid, module: 2 }).sort({ createdAt: -1, _id: -1 }).select('question correct').lean(),
+  ]);
+  const latest = new Map();
+  attempts.forEach(attempt => {
+    const id = attempt.question.toString();
+    if (!latest.has(id)) latest.set(id, attempt.correct);
+  });
+  const correct = [...latest.values()].filter(Boolean).length;
+  res.json({
+    total, attempted: latest.size, correct,
+    accuracy: latest.size ? Math.round(correct * 100 / latest.size) : 0,
+  });
 }));
 app.post('/api/session', auth, h(async (req, res) => {
   const { day, section, seconds, correct, total } = req.body;
@@ -588,38 +650,52 @@ app.get('/api/quiz-sets', auth, h(async (req, res) => {
   const sets = await QuizSet.find().sort({ scheduledAt: 1 }).populate('creator', 'name').lean();
   const attempts = await QuizAttempt.find({ user: req.uid }).select('quizSet submittedAt score').lean();
   const own = new Map(attempts.map(attempt => [attempt.quizSet.toString(), attempt]));
-  res.json(sets.map(quiz => ({
-    id: quiz._id, title: quiz.title, description: quiz.description, scheduledAt: quiz.scheduledAt,
-    endsAt: quizEnd(quiz), durationMinutes: quiz.durationMinutes, wordCount: quiz.words.length,
-    creator: quiz.creator?.name || 'Unknown', status: quizStatus(quiz),
-    myAttempt: own.get(quiz._id.toString()) ? {
-      submitted: Boolean(own.get(quiz._id.toString()).submittedAt), score: own.get(quiz._id.toString()).score,
-    } : null,
-  })));
+  res.json(sets.map(quiz => {
+    const kind = quiz.kind || 'vocabulary';
+    const itemCount = kind === 'module2' ? quiz.questions.length : quiz.words.length;
+    const attempt = own.get(quiz._id.toString());
+    return {
+      id: quiz._id, title: quiz.title, description: quiz.description, scheduledAt: quiz.scheduledAt,
+      endsAt: quizEnd(quiz), durationMinutes: quiz.durationMinutes, kind, itemCount,
+      itemLabel: kind === 'module2' ? 'questions' : 'words', wordCount: quiz.words?.length || itemCount,
+      creator: quiz.creator?.name || 'Unknown', status: quizStatus(quiz),
+      myAttempt: attempt ? { submitted: Boolean(attempt.submittedAt), score: attempt.score } : null,
+    };
+  }));
 }));
 app.post('/api/quiz-sets', auth, h(async (req, res) => {
-  const { title, description = '', wordIds, scheduledAt, durationMinutes } = req.body;
+  const { title, description = '', scheduledAt, durationMinutes } = req.body;
+  const kind = req.body.kind || 'vocabulary';
+  const itemIds = kind === 'module2' ? req.body.questionIds : req.body.wordIds;
   const date = new Date(scheduledAt);
-  if (typeof title !== 'string' || !title.trim() || title.length > 120 ||
+  if (!['vocabulary', 'module2'].includes(kind) ||
+      typeof title !== 'string' || !title.trim() || title.length > 120 ||
       typeof description !== 'string' || description.length > 500 ||
-      !Array.isArray(wordIds) || wordIds.length < 2 || wordIds.length > 30 ||
+      !Array.isArray(itemIds) || itemIds.length < 2 || itemIds.length > 30 ||
       !Number.isInteger(durationMinutes) || durationMinutes < 1 || durationMinutes > 180 ||
       !Number.isFinite(date.getTime()) || date.getTime() <= Date.now())
-    return res.status(400).json({ error: 'Enter a title, at least 2 words, a future start time, and a 1-180 minute duration' });
-  if (wordIds.some(id => !mongoose.isValidObjectId(id)) || wordIds.length !== new Set(wordIds).size)
-    return res.status(400).json({ error: 'Choose distinct valid words for the quiz' });
-  const words = await VocabEntry.find({ _id: { $in: wordIds } }).select('_id').lean();
-  if (words.length !== new Set(wordIds).size) return res.status(400).json({ error: 'One or more selected words are invalid' });
+    return res.status(400).json({ error: 'Enter a title, 2-30 quiz items, a future start time, and a 1-180 minute duration' });
+  if (itemIds.some(id => !mongoose.isValidObjectId(id)) || itemIds.length !== new Set(itemIds).size)
+    return res.status(400).json({ error: 'Choose distinct valid items for the quiz' });
+  const collection = kind === 'module2' ? Question : VocabEntry;
+  const filter = kind === 'module2' ? { _id: { $in: itemIds }, module: 2 } : { _id: { $in: itemIds } };
+  const items = await collection.find(filter).select('_id').lean();
+  if (items.length !== new Set(itemIds).size)
+    return res.status(400).json({ error: 'One or more selected quiz items are invalid' });
   const quiz = await QuizSet.create({
-    title: title.trim(), description: description.trim(), words: wordIds,
+    title: title.trim(), description: description.trim(), kind,
+    ...(kind === 'module2' ? { questions: itemIds } : { words: itemIds }),
     scheduledAt: date, durationMinutes, creator: req.uid,
   });
   res.status(201).json({ id: quiz._id });
 }));
 app.get('/api/quiz-sets/:id', auth, h(async (req, res) => {
   if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ error: 'Quiz not found' });
-  const quiz = await QuizSet.findById(req.params.id).populate('creator', 'name').populate('words', 'word').lean();
+  const quiz = await QuizSet.findById(req.params.id)
+    .populate('creator', 'name').populate('words', 'word').populate('questions', 'topic').lean();
   if (!quiz) return res.status(404).json({ error: 'Quiz not found' });
+  const kind = quiz.kind || 'vocabulary';
+  const items = kind === 'module2' ? quiz.questions : quiz.words;
   const [attempts, myAttempt] = await Promise.all([
     QuizAttempt.find({ quizSet: quiz._id, submittedAt: { $ne: null } }).sort({ score: -1, elapsedSeconds: 1 }).lean(),
     QuizAttempt.findOne({ quizSet: quiz._id, user: req.uid }).select('score submittedAt').lean(),
@@ -629,7 +705,9 @@ app.get('/api/quiz-sets/:id', auth, h(async (req, res) => {
   res.json({
     id: quiz._id, title: quiz.title, description: quiz.description, scheduledAt: quiz.scheduledAt,
     endsAt: quizEnd(quiz), durationMinutes: quiz.durationMinutes, status: quizStatus(quiz),
-    creator: quiz.creator?.name || 'Unknown', words: quiz.words.map(word => word.word),
+    kind, creator: quiz.creator?.name || 'Unknown',
+    items: items.map(item => kind === 'module2' ? item.topic : item.word),
+    words: quiz.words.map(word => word.word),
     myAttempt: myAttempt ? { score: myAttempt.score, submitted: Boolean(myAttempt.submittedAt) } : null,
     leaderboard: attempts.map((attempt, index) => ({
       rank: index + 1, name: names.get(attempt.user.toString()) || 'Unknown',
@@ -640,14 +718,27 @@ app.get('/api/quiz-sets/:id', auth, h(async (req, res) => {
 }));
 app.post('/api/quiz-sets/:id/start', auth, h(async (req, res) => {
   if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ error: 'Quiz not found' });
-  const quiz = await QuizSet.findById(req.params.id).populate('words').lean();
+  const quiz = await QuizSet.findById(req.params.id).populate('words').populate('questions').lean();
   if (!quiz) return res.status(404).json({ error: 'Quiz not found' });
   let attempt = await QuizAttempt.findOne({ quizSet: quiz._id, user: req.uid });
   if (attempt?.submittedAt) return res.status(409).json({ error: 'You already submitted this quiz' });
   if (quizStatus(quiz) === 'upcoming') return res.status(403).json({ error: 'This quiz has not started yet' });
   if (quizStatus(quiz) === 'ended') return res.status(410).json({ error: 'This quiz has ended' });
   if (!attempt) {
-    const distractors = await VocabEntry.find({ _id: { $nin: quiz.words.map(word => word._id) } }).select('meaning').lean();
+    const kind = quiz.kind || 'vocabulary';
+    if (kind === 'module2') {
+      attempt = await QuizAttempt.create({
+        quizSet: quiz._id, user: req.uid,
+        questions: quiz.questions.map(question => {
+          const options = shuffled(question.options.map((text, index) => ({ text, index })));
+          return {
+            prompt: question.text, options: options.map(option => option.text),
+            correctIndex: options.findIndex(option => option.index === question.answer), choice: -1,
+          };
+        }),
+      });
+    } else {
+      const distractors = await VocabEntry.find({ _id: { $nin: quiz.words.map(word => word._id) } }).select('meaning').lean();
     attempt = await QuizAttempt.create({
       quizSet: quiz._id, user: req.uid,
       questions: quiz.words.map(word => {
@@ -657,12 +748,14 @@ app.post('/api/quiz-sets/:id/start', auth, h(async (req, res) => {
         return { entry: word._id, options, correctIndex: options.indexOf(word.meaning), choice: -1 };
       }),
     });
+    }
   }
   const end = quizEnd(quiz);
   res.json({
     attemptId: attempt._id, endsAt: end, submitted: Boolean(attempt.submittedAt),
     questions: attempt.questions.map(question => ({
-      word: quiz.words.find(word => word._id.equals(question.entry))?.word,
+      word: question.entry ? quiz.words.find(word => word._id.equals(question.entry))?.word : undefined,
+      prompt: question.prompt,
       options: question.options, choice: question.choice,
     })),
   });
@@ -719,5 +812,12 @@ mongoose.connect(process.env.MONGODB_URI).then(async () => {
   })));
   if (process.argv.includes('--reseed')) await Question.deleteMany({});
   if (!(await Question.countDocuments())) { await Question.insertMany(questions); console.log('Seeded', questions.length, 'questions'); }
+  await Question.bulkWrite(module2Questions.map(question => ({
+    updateOne: {
+      filter: { sourceId: question.sourceId },
+      update: { $setOnInsert: question },
+      upsert: true,
+    },
+  })));
   app.listen(process.env.PORT || 4178, () => console.log(`Running on port ${process.env.PORT || 4178}`));
 }).catch(e => { console.error(e); process.exit(1); });
