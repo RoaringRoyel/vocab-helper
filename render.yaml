@@ -10,3 +10,5 @@ services:
         sync: false
       - key: JWT_SECRET
         generateValue: true
+      - key: ALLOW_REGISTRATION
+        value: "false"

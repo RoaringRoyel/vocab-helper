@@ -186,15 +186,17 @@ function shell(inner){
   $('#app').innerHTML=`  <header><b>IBA MBA Prep</b><nav><a href="#/">Dashboard</a><a href="#/math">Math</a><a href="#/jobs">Job board</a><a href="#/community">Community</a><a href="#/writing">Writing</a><a href="#/resources">Resources</a><a href="#/vocab">Vocab</a><a href="#/quizzes">Quiz sets</a><a href="#" id="lo">Logout</a></nav></header><main>${inner}</main>`;
   $('#lo').onclick=e=>{e.preventDefault();localStorage.removeItem('t');token=null;route()}}
 
-function authView(mode='login'){
+function authView(mode='login',allowRegistration=false){
+  if(mode==='reg'&&!allowRegistration)mode='login';
   const reg=mode==='reg';
   $('#app').innerHTML=`<div class="card auth"><h2>${reg?'Create account':'Welcome back'}</h2><small>10-day IBA MBA admission prep</small>
   <form id="auth-form">${reg?'<input id="n" placeholder="Name" autocomplete="name" maxlength="100" required>':''}
   <input id="e" type="email" placeholder="Email" autocomplete="email" required>
   <input id="p" type="password" placeholder="${reg?'Password (6+ characters)':'Password'}" autocomplete="${reg?'new-password':'current-password'}" ${reg?'minlength="6"':''} required>
   <button class="btn" id="go" type="submit">${reg?'Sign up':'Log in'}</button></form>
-  <p class="bad" id="err"></p><a href="#" id="sw">${reg?'Have an account? Log in':'New here? Create account'}</a></div>`;
-  $('#sw').onclick=e=>{e.preventDefault();authView(reg?'login':'reg')};
+  <p class="bad" id="err"></p>${reg?'<a href="#" id="sw">Have an account? Log in</a>':allowRegistration?'<a href="#" id="sw">New here? Create account</a>':''}</div>`;
+  const switchLink=$('#sw');
+  if(switchLink)switchLink.onclick=e=>{e.preventDefault();authView(reg?'login':'reg',allowRegistration)};
   $('#auth-form').onsubmit=async e=>{
     e.preventDefault();
     const button=$('#go');
@@ -1194,7 +1196,11 @@ async function route(){
   clearInterval(window.tick);
   clearInterval(window.module2TimerTick);
   if(window.module2CalculatorCleanup){window.module2CalculatorCleanup();window.module2CalculatorCleanup=null}
-  if(!token)return authView();
+  if(!token){
+    try{const config=await api('/config');authView('login',config.allowRegistration===true)}
+    catch(error){authView();$('#err').textContent=error.message}
+    return;
+  }
   const h=location.hash.slice(1).split('/');
   try{if(h[1]==='math')h[2]?mathModuleView(+h[2],h[3]):mathView();else if(h[1]==='day')await dayView(+h[2]);else if(h[1]==='practice')await practice(+h[2],h[3]);else if(h[1]==='vocab')await vocabView();else if(h[1]==='review')await reviewVocab(h[2]?+h[2]:null);else if(h[1]==='quizzes')await quizSetsView(h[2]);else if(h[1]==='quiz'&&h[2])await quizDetail(h[2]);else if(h[1]==='community')await communityView();else if(h[1]==='jobs')await jobsView();else if(h[1]==='job-dashboard')await dashboard();else if(!(window.extraRoute&&await window.extraRoute(h)))await dashboard()}
   catch(e){token?shell(`<p class="bad">${esc(e.message)}</p>`):authView()}}

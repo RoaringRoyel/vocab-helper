@@ -5,6 +5,7 @@ const jwt = require('jsonwebtoken'), path = require('path');
 const { plan, questions, vocab, jobs } = require('./data');
 const module2Questions = require('./module2-questions.json');
 const SECRET = process.env.JWT_SECRET || 'dev-secret';
+const allowRegistration = process.env.ALLOW_REGISTRATION === 'true';
 const app = express();
 app.use(express.json({ limit: '500kb' }));
 app.use('/vendor/katex', express.static(path.join(__dirname, 'node_modules', 'katex', 'dist')));
@@ -118,7 +119,11 @@ const socialUrl = (value, allowedHosts) => {
   return url.href;
 };
 
+app.get('/api/config', (req, res) => {
+  res.json({ allowRegistration });
+});
 app.post('/api/register', h(async (req, res) => {
+  if (!allowRegistration) return res.status(403).json({ error: 'New account registration is temporarily disabled' });
   const { name, email, password } = req.body;
   const cleanName = typeof name === 'string' ? name.trim() : '';
   const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';

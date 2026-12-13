@@ -7,7 +7,9 @@ Login · Dashboard · Section-wise scores · 10-day plan · Timed practice · Sh
 2. Push this folder to GitHub. In Render choose **New → Web Service** (or Blueprint, using render.yaml).
 3. Build: `npm install` · Start: `node server.js`
 4. Environment variables: `MONGODB_URI` (your Atlas string) and `JWT_SECRET` (any long random text).
-5. Open the URL, sign up, and study. Questions are seeded automatically on first start.
+5. Open the URL and log in. Questions are seeded automatically on first start.
+
+New account registration is disabled by default, including on Render. To reopen signup later, set `ALLOW_REGISTRATION=true` in the service's environment variables and redeploy. Existing users can continue to log in while registration is disabled.
 
 ## Run locally
 
@@ -21,6 +23,8 @@ npm.cmd start
 ```
 
 In Command Prompt, use `npm install` and `npm start`. The app runs at `http://localhost:4178` unless `PORT` is set in `.env`. If PowerShell says running `npm.ps1` is disabled, use the `npm.cmd` commands above.
+
+To temporarily reopen signup locally, set `ALLOW_REGISTRATION=true` in `.env` and restart the app.
 
 If startup reports a MongoDB connection error, check that `MONGODB_URI` is correct and that your database is running and reachable. For Atlas, allow your current IP in the cluster's network access settings.
 
