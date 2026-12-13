@@ -127,4 +127,20 @@ laconic|using very few words|His laconic reply ended the talk.
 zealous|full of energy for a cause|A zealous campaigner.
 corroborate|confirm with evidence|Witnesses corroborated his story.`.split('\n').map(l => { const [w, m, e] = l.split('|'); return { w, m, e }; });
 
-module.exports = { plan, questions, vocab };
+const jobs = [
+  { company: 'Remote Integrity', applyLink: 'https://careers.remoteintegrity.com/?job=6b0e510978d4855a21311cfd', position: 'AI Engineer', type: 'Remote' },
+  { company: 'QuestionPro', applyLink: 'https://lnkd.in/p/gCWPWcbP', deadline: '2026-12-31', position: 'Internship', type: '' },
+  { company: 'GrameenPhone', applyLink: 'https://career.grameenphone.com/job/details/eyJpdiI6Ik5IOHpKaHc4MW8rWUttdExnZWkrL2c9PSIsInZhbHVlIjoiSzA1a0gzR3o1Um01SzVWL2FSdE92UT09IiwibWFjIjoiMTMwOWI1N2UzMTkxMzZkOGJjMWYzYmQ3YzJmMzZmNjU0N2JlMzBlMjFmNGQ3YzlmNjY5ZTMwYTQ3YWZiNmIxZiJ9?model=external', deadline: '2026-12-06', position: 'Nextgen', type: 'Telecom' },
+  { company: 'Berger', applyLink: 'https://www.linkedin.com/jobs/view/4497292237/', deadline: '2026-12-31', position: 'Synergy Internship', type: 'Corporate' },
+  { company: 'AKASH Digital TV', applyLink: 'https://docs.google.com/forms/d/e/1FAIpQLSclRROyQaVKKxExZD3Ws_sICS1CRvhDA_Zf-YUkaxX6crlBAA/viewform', deadline: '2026-12-08', position: 'High-Flyer Internship', type: 'Corporate' },
+  { company: 'City Bank', applyLink: 'https://www.linkedin.com/jobs/view/4496271895/', deadline: '2026-12-15', position: 'Intern', type: 'Bank' },
+  { company: 'RBC Borealis', applyLink: 'https://rbcborealis.com/program-applications/summer-2027-ml-researcher-internship/', deadline: '2027-01-11', position: 'ML Intern', type: 'Bank' },
+  { company: 'NSI', applyLink: 'https://ndr.teletalk.com.bd/', deadline: '2026-12-23', position: 'AD', type: 'Govt Job' },
+  { company: 'IDLC', applyLink: 'https://apps.idlc.com/career#/jobsDetails/2211', deadline: '2026-12-05', position: 'Intern', type: 'Bank' },
+  { company: 'Premier Bank', applyLink: 'https://recruitment.thepremierbankplc.com/login', deadline: '2026-12-12', position: 'JTO', type: 'Bank' },
+  { company: 'Amwar Group', applyLink: 'https://docs.google.com/forms/d/e/1FAIpQLSdOh7t9T-PlX3Lan3P8MFjRrrQU0AqHSyf6oFaPpCJLatzftw/viewform', deadline: '2026-12-15', position: 'Intern - AI Engineer', type: '' },
+  { company: '10MS', applyLink: 'https://lnkd.in/p/gFMKTWeW', deadline: '2026-12-16', position: 'Flutter Developer', type: 'Corporate' },
+  { company: 'eGeneration PLC', applyLink: 'https://lnkd.in/p/ggxUN6YY', position: 'Intern - Database Engineer', type: '' },
+];
+
+module.exports = { plan, questions, vocab, jobs };

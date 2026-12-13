@@ -46,7 +46,7 @@ textarea{min-height:76px;resize:vertical}
 <script>
 const $=s=>document.querySelector(s);let token=localStorage.getItem('t');
 const SECS=['english','math','analytical'];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>{s=Math.round(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}h ${m}m`:m?`${m}m ${s%60}s`:`${s}s`};
 async function api(p,body){
   const r=await fetch('/api'+p,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body&&JSON.stringify(body)});
@@ -54,7 +54,7 @@ async function api(p,body){
   if(r.status===401){token=null;localStorage.removeItem('t')}
   if(!r.ok)throw new Error(j.error||'Something went wrong');return j}
 function shell(inner){
-  $('#app').innerHTML=`<header><b>IBA MBA Prep</b><nav><a href="#/">Dashboard</a><a href="#/community">Community</a><a href="#/vocab">Vocab</a><a href="#/quizzes">Quiz sets</a><a href="#" id="lo">Logout</a></nav></header><main>${inner}</main>`;
+  $('#app').innerHTML=`<header><b>IBA MBA Prep</b><nav><a href="#/">Dashboard</a><a href="#/jobs">Job board</a><a href="#/job-dashboard">Apply dashboard</a><a href="#/community">Community</a><a href="#/vocab">Vocab</a><a href="#/quizzes">Quiz sets</a><a href="#" id="lo">Logout</a></nav></header><main>${inner}</main>`;
   $('#lo').onclick=e=>{e.preventDefault();localStorage.removeItem('t');token=null;route()}}
 
 function authView(mode='login'){
@@ -94,6 +94,7 @@ async function dashboard(){
   <button class="btn alt" id="sharing-toggle">${me.shareProgress?'Stop sharing progress':'Share my progress'}</button> <small id="sharing-status">${me.shareProgress?'Your progress is visible to signed-in users.':'Your progress is private.'}</small></div>
   <div class="card"><h3>Section-wise score</h3>${bars}${weakest?`<small>Weakest so far: <b>${weakest}</b>. Revise it first.</small>`:'<small>Finish a practice set to see your scores.</small>'}</div>
   <div class="card"><h3>Up next: Day ${next.day} · ${esc(next.title)}</h3><a class="btn" href="#/day/${next.day}">Open Day ${next.day}</a><a class="btn alt" href="#/vocab">Vocab practice</a></div>
+  <div class="card"><h3>Shared job applications</h3><p>Browse opportunities, record your status, and see who else is applying.</p><a class="btn" href="#/jobs">Open job board</a><a class="btn alt" href="#/job-dashboard">View application dashboard</a></div>
   <h3>10-day plan</h3><div class="grid">${pl.map(p=>`<a class="day ${p.total&&p.done>=p.total?'done':''}" href="#/day/${p.day}"><small>DAY ${p.day} · ${p.minutes} min goal</small><h3>${esc(p.title)}</h3>
    <div class="bar"><i style="width:${p.total?100*p.done/p.total:0}%"></i></div><small>${p.done}/${p.total} done · ${p.done?Math.round(100*p.right/p.done)+'% right · ':''}${fmt(p.seconds)}</small></a>`).join('')}</div>`);
   $('#sharing-toggle').onclick=async()=>{
@@ -124,6 +125,81 @@ async function communityView(){
   }).join('');
   shell(`<h2>Community progress</h2><p>Only members who chose to share are listed. Emails and passwords are never shown.</p>
     ${members.length?`<div class="grid">${cards}</div>`:'<div class="card"><p>No one is sharing progress yet. You can opt in from your dashboard.</p></div>'}`);
+}
+
+const jobStatuses=['Not applied','Interested','Applied','Assessment','Interview','Offer','Rejected','Withdrawn'];
+const dateOnly=value=>value?new Date(value).toISOString().slice(0,10):'';
+const daysLeft=value=>value?Math.ceil((Date.parse(dateOnly(value)+'T00:00:00Z')-Date.parse(new Date().toISOString().slice(0,10)+'T00:00:00Z'))/86400000):null;
+const daysLabel=value=>{const days=daysLeft(value);return days===null?'—':days<0?'Overdue':days===0?'Today':`${days} days`};
+async function jobsView(){
+  const jobs=await api('/jobs');
+  const rows=jobs.map(job=>{
+    const mine=job.myApplication;
+    const applicants=job.applications.map(application=>`<div><b>${esc(application.name)}</b> · ${esc(application.status)}
+      ${application.dateApplied?`<small> · applied ${esc(dateOnly(application.dateApplied))}</small>`:''}
+      ${application.secondaryStatus?`<small><br>${esc(application.secondaryStatus)}</small>`:''}
+      ${application.comments?`<small><br>${esc(application.comments)}</small>`:''}</div>`).join('<hr>');
+    return `<tr><td>${esc(job.company)}</td><td><a href="${esc(job.applyLink)}" target="_blank" rel="noopener noreferrer">Apply ↗</a></td>
+      <td>${job.deadline?esc(dateOnly(job.deadline)):'—'}</td><td>${esc(job.position)}</td><td>${esc(job.type||'—')}</td><td>${esc(daysLabel(job.deadline))}</td>
+      <td><form class="job-track" data-job="${esc(job.id)}">
+        <select name="status" aria-label="Your status for ${esc(job.position)}">${jobStatuses.map(status=>`<option ${mine?.status===status?'selected':''}>${status}</option>`).join('')}</select>
+        <input name="dateApplied" type="date" aria-label="Date applied" value="${esc(dateOnly(mine?.dateApplied))}">
+        <input name="secondaryStatus" maxlength="120" placeholder="Status 2 / next step" aria-label="Follow-up status" value="${esc(mine?.secondaryStatus||'')}">
+        <textarea name="comments" maxlength="1000" placeholder="Comments" aria-label="Comments">${esc(mine?.comments||'')}</textarea>
+        <button class="btn" type="submit">${mine?'Save my status':'Start tracking'}</button><small class="job-status" role="status"></small></form></td>
+      <td>${applicants||'<small>No one is tracking this role yet.</small>'}</td></tr>`;
+  }).join('');
+  shell(`<h2>Shared job board</h2><p>Everyone can browse this opportunity list. Track your own application and see other members' names, statuses, follow-up notes, and comments. Each person can edit only their own status.</p>
+    <div class="card"><h3>Add an opportunity</h3><form id="job-create"><div class="form-grid">
+      <label>Company name<input name="company" maxlength="120" required></label>
+      <label>Position<input name="position" maxlength="150" required></label>
+      <label>Apply link<input name="applyLink" type="url" maxlength="2000" placeholder="https://" required></label>
+      <label>Last date<input name="deadline" type="date"></label>
+      <label>Type<input name="type" maxlength="80" placeholder="Bank, Internship, Remote..."></label></div>
+      <button class="btn" type="submit">Add job</button><small id="job-create-status" role="status"></small></form></div>
+    <div class="sheet-wrap"><table class="sheet" style="min-width:1500px"><thead><tr>
+      <th>Company</th><th>Apply link</th><th>Last date</th><th>Position</th><th>Type</th><th>Days left</th>
+      <th>Your application</th><th>Who is applying / status</th></tr></thead><tbody>${rows||'<tr><td colspan="8">No jobs yet. Add the first opportunity above.</td></tr>'}</tbody></table></div>`);
+  document.querySelectorAll('.job-track').forEach(form=>form.onsubmit=async event=>{
+    event.preventDefault();
+    const data=new FormData(form),button=form.querySelector('button'),status=form.querySelector('.job-status');
+    const payload={status:data.get('status'),dateApplied:data.get('dateApplied'),secondaryStatus:data.get('secondaryStatus'),comments:data.get('comments')};
+    button.disabled=true;status.textContent='';
+    try{await api(`/jobs/${form.dataset.job}/application`,payload);await jobsView()}
+    catch(error){status.textContent=error.message;button.disabled=false}
+  });
+  $('#job-create').onsubmit=async event=>{
+    event.preventDefault();
+    const form=event.currentTarget,data=new FormData(form),button=form.querySelector('button'),status=$('#job-create-status');
+    button.disabled=true;status.textContent='';
+    try{await api('/jobs',{company:data.get('company'),position:data.get('position'),applyLink:data.get('applyLink'),deadline:data.get('deadline'),type:data.get('type')});await jobsView()}
+    catch(error){status.textContent=error.message;button.disabled=false}
+  };
+}
+async function jobDashboard(){
+  const jobs=await api('/jobs');
+  const applications=jobs.flatMap(job=>job.applications.map(application=>({...application,job})));
+  const tracked=applications.length;
+  const applied=applications.filter(application=>!['Not applied','Interested'].includes(application.status)).length;
+  const inProgress=applications.filter(application=>['Applied','Assessment','Interview'].includes(application.status)).length;
+  const offers=applications.filter(application=>application.status==='Offer').length;
+  const upcoming=jobs.filter(job=>daysLeft(job.deadline)!==null&&daysLeft(job.deadline)>=0).sort((a,b)=>daysLeft(a.deadline)-daysLeft(b.deadline)).slice(0,5);
+  const recent=applications.sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt));
+  const activity=recent.map(application=>`<tr><td>${esc(application.name)}</td><td>${esc(application.job.company)}</td>
+    <td>${esc(application.job.position)}</td><td>${esc(application.status)}</td><td>${application.dateApplied?esc(dateOnly(application.dateApplied)):'—'}</td>
+    <td>${esc(application.secondaryStatus||'—')}</td><td>${esc(application.comments||'—')}</td></tr>`).join('');
+  shell(`<h2>Application dashboard</h2><p>Shared snapshot of job opportunities, applicant names, statuses, follow-up notes, and comments visible to signed-in members.</p>
+    <div class="grid"><div class="card stat"><small>Opportunities listed</small><b>${jobs.length}</b></div>
+    <div class="card stat"><small>People tracking</small><b>${tracked}</b></div>
+    <div class="card stat"><small>Applications in progress</small><b>${inProgress}</b></div>
+    <div class="card stat"><small>Submitted / decided</small><b>${applied}</b></div>
+    <div class="card stat"><small>Offers</small><b>${offers}</b></div></div>
+    <div class="card"><h3>Upcoming deadlines</h3>${upcoming.length?`<div class="sheet-wrap"><table class="sheet" style="min-width:550px"><thead><tr><th>Company</th><th>Position</th><th>Last date</th><th>Days left</th></tr></thead><tbody>
+      ${upcoming.map(job=>`<tr><td>${esc(job.company)}</td><td>${esc(job.position)}</td><td>${esc(dateOnly(job.deadline))}</td><td>${esc(daysLabel(job.deadline))}</td></tr>`).join('')}</tbody></table></div>`:'<p>No upcoming deadlines on the board.</p>'}
+      <a class="btn alt" href="#/jobs">Go to job board</a></div>
+    <div class="card"><h3>Community application activity</h3><div class="sheet-wrap"><table class="sheet" style="min-width:900px"><thead><tr>
+      <th>Name</th><th>Company</th><th>Position</th><th>Status</th><th>Date applied</th><th>Status 2 / next step</th><th>Comments</th></tr></thead>
+      <tbody>${activity||'<tr><td colspan="7">No one has started tracking a job yet.</td></tr>'}</tbody></table></div></div>`);
 }
 
 async function dayView(n){
@@ -310,7 +386,7 @@ async function route(){
   clearInterval(window.tick);
   if(!token)return authView();
   const h=location.hash.slice(1).split('/');
-  try{if(h[1]==='day')await dayView(+h[2]);else if(h[1]==='practice')await practice(+h[2],h[3]);else if(h[1]==='vocab')await vocabView();else if(h[1]==='review')await reviewVocab();else if(h[1]==='quizzes')await quizSetsView();else if(h[1]==='quiz'&&h[2])await quizDetail(h[2]);else if(h[1]==='community')await communityView();else await dashboard()}
+  try{if(h[1]==='day')await dayView(+h[2]);else if(h[1]==='practice')await practice(+h[2],h[3]);else if(h[1]==='vocab')await vocabView();else if(h[1]==='review')await reviewVocab();else if(h[1]==='quizzes')await quizSetsView();else if(h[1]==='quiz'&&h[2])await quizDetail(h[2]);else if(h[1]==='community')await communityView();else if(h[1]==='jobs')await jobsView();else if(h[1]==='job-dashboard')await jobDashboard();else await dashboard()}
   catch(e){token?shell(`<p class="bad">${esc(e.message)}</p>`):authView()}}
 addEventListener('hashchange',route);route();
 </script></body></html>

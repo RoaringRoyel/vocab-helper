@@ -2,7 +2,7 @@ require('dotenv').config();
 
 const express = require('express'), mongoose = require('mongoose'), bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken'), path = require('path');
-const { plan, questions, vocab } = require('./data');
+const { plan, questions, vocab, jobs } = require('./data');
 const SECRET = process.env.JWT_SECRET || 'dev-secret';
 const app = express();
 app.use(express.json());
@@ -46,6 +46,22 @@ const QuizAttempt = mongoose.model('QuizAttempt', new S({
   submittedAt: { type: Date, default: null },
 }, { timestamps: true }));
 QuizAttempt.schema.index({ quizSet: 1, user: 1 }, { unique: true });
+const Job = mongoose.model('Job', new S({
+  company: { type: String, required: true, trim: true, maxlength: 120 },
+  applyLink: { type: String, required: true, trim: true, unique: true, maxlength: 2000 },
+  deadline: { type: Date, default: null },
+  position: { type: String, required: true, trim: true, maxlength: 150 },
+  type: { type: String, trim: true, maxlength: 80, default: '' },
+}, { timestamps: true }));
+const JobApplication = mongoose.model('JobApplication', new S({
+  job: { type: OID, ref: 'Job', required: true },
+  user: { type: OID, ref: 'User', required: true },
+  status: { type: String, enum: ['Not applied', 'Interested', 'Applied', 'Assessment', 'Interview', 'Offer', 'Rejected', 'Withdrawn'], required: true },
+  secondaryStatus: { type: String, trim: true, maxlength: 120, default: '' },
+  dateApplied: { type: Date, default: null },
+  comments: { type: String, trim: true, maxlength: 1000, default: '' },
+}, { timestamps: true }));
+JobApplication.schema.index({ job: 1, user: 1 }, { unique: true });
 
 const h = f => (req, res) => f(req, res).catch(e => res.status(500).json({ error: e.message }));
 const sign = u => jwt.sign({ id: u._id }, SECRET, { expiresIn: '30d' });
@@ -157,6 +173,96 @@ app.get('/api/community', auth, h(async (req, res) => {
     || b.questions.accuracy - a.questions.accuracy
     || b.questions.attempted - a.questions.attempted
     || a.name.localeCompare(b.name)));
+}));
+
+const applicationStatuses = ['Not applied', 'Interested', 'Applied', 'Assessment', 'Interview', 'Offer', 'Rejected', 'Withdrawn'];
+const validDateOnly = value => {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+};
+const validHttpUrl = value => {
+  try { return ['http:', 'https:'].includes(new URL(value).protocol); }
+  catch { return false; }
+};
+app.get('/api/jobs', auth, h(async (req, res) => {
+  const [jobRows, applicationRows] = await Promise.all([
+    Job.find().sort({ deadline: 1, company: 1 }).lean(),
+    JobApplication.find().populate('user', 'name').lean(),
+  ]);
+  const applicationsByJob = new Map();
+  applicationRows.forEach(application => {
+    const key = application.job.toString();
+    if (!applicationsByJob.has(key)) applicationsByJob.set(key, []);
+    applicationsByJob.get(key).push({
+      name: application.user?.name || 'Unknown',
+      status: application.status,
+      secondaryStatus: application.secondaryStatus,
+      dateApplied: application.dateApplied,
+      comments: application.comments,
+      updatedAt: application.updatedAt,
+    });
+  });
+  res.json(jobRows.map(job => {
+    const applications = applicationsByJob.get(job._id.toString()) || [];
+    return {
+      id: job._id,
+      company: job.company,
+      applyLink: job.applyLink,
+      deadline: job.deadline,
+      position: job.position,
+      type: job.type,
+      applications,
+      myApplication: applicationRows.find(application =>
+        application.job.toString() === job._id.toString() && application.user?._id.toString() === req.uid
+      ) || null,
+    };
+  }));
+}));
+app.post('/api/jobs', auth, h(async (req, res) => {
+  const { company, applyLink, deadline = '', position, type = '' } = req.body;
+  const cleanCompany = typeof company === 'string' ? company.trim() : '';
+  const cleanPosition = typeof position === 'string' ? position.trim() : '';
+  const cleanType = typeof type === 'string' ? type.trim() : '';
+  const cleanLink = typeof applyLink === 'string' ? applyLink.trim() : '';
+  const deadlineDate = deadline ? new Date(`${deadline}T00:00:00.000Z`) : null;
+  if (!cleanCompany || cleanCompany.length > 120 || !cleanPosition || cleanPosition.length > 150 ||
+      cleanType.length > 80 || cleanLink.length > 2000 || !validHttpUrl(cleanLink) ||
+      (deadline && !validDateOnly(deadline)))
+    return res.status(400).json({ error: 'Enter a company, position, valid HTTP(S) apply link, optional deadline, and type within the listed limits' });
+  try {
+    const job = await Job.create({ company: cleanCompany, applyLink: cleanLink, deadline: deadlineDate, position: cleanPosition, type: cleanType });
+    res.status(201).json({ id: job._id });
+  } catch (error) {
+    if (error.code === 11000) return res.status(409).json({ error: 'That apply link is already on the job board' });
+    throw error;
+  }
+}));
+app.post('/api/jobs/:id/application', auth, h(async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ error: 'Job not found' });
+  const { status, secondaryStatus = '', dateApplied = '', comments = '' } = req.body;
+  if (!applicationStatuses.includes(status) ||
+      typeof secondaryStatus !== 'string' || secondaryStatus.length > 120 ||
+      typeof comments !== 'string' || comments.length > 1000 ||
+      (dateApplied && !validDateOnly(dateApplied)))
+    return res.status(400).json({ error: 'Check the application status, date, follow-up status (120 characters), and comments (1000 characters)' });
+  if (!(await Job.exists({ _id: req.params.id }))) return res.status(404).json({ error: 'Job not found' });
+  const filter = { job: req.params.id, user: req.uid };
+  const updates = {
+    $set: {
+      status, secondaryStatus: secondaryStatus.trim(),
+      dateApplied: dateApplied ? new Date(`${dateApplied}T00:00:00.000Z`) : null,
+      comments: comments.trim(),
+    },
+  };
+  let application;
+  try {
+    application = await JobApplication.findOneAndUpdate(filter, updates, { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true });
+  } catch (error) {
+    if (error.code !== 11000) throw error;
+    application = await JobApplication.findOneAndUpdate(filter, updates, { new: true, runValidators: true });
+  }
+  res.json({ ok: true, id: application._id });
 }));
 
 // 10-day plan + this user's progress per day
@@ -384,6 +490,13 @@ if (!process.env.MONGODB_URI) {
 }
 
 mongoose.connect(process.env.MONGODB_URI).then(async () => {
+  await Job.bulkWrite(jobs.map(job => ({
+    updateOne: {
+      filter: { applyLink: job.applyLink },
+      update: { $setOnInsert: { ...job, deadline: job.deadline ? new Date(`${job.deadline}T00:00:00.000Z`) : null } },
+      upsert: true,
+    },
+  })));
   await VocabEntry.bulkWrite(vocab.map(entry => ({
     updateOne: {
       filter: { wordKey: entry.w.toLowerCase() },

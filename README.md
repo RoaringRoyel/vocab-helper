@@ -27,6 +27,9 @@ If startup reports a MongoDB connection error, check that `MONGODB_URI` is corre
 ## Community progress
 Progress sharing is private by default. From the dashboard, users can opt in to show their display name, 10-day plan completion, question accuracy, section scores, and study time to signed-in users. Email addresses and passwords are never shared. Open **Community** in the navigation to see opted-in progress.
 
+## Shared job board
+Open **Job board** to browse the seeded opportunities, add a job, and track your own application status, applied date, follow-up status, and comments. Names, statuses, follow-up notes, and comments for tracked applications are visible to signed-in members on the board and **Apply dashboard**. Each application record belongs to its user; users can update only their own record. Seeded jobs are added automatically on startup without overwriting existing job details.
+
 ## Shared vocabulary and quiz sets
 The **Vocab** section is a shared word bank for all signed-in users. Each entry can include a meaning, practice sentence, memory note, importance rating, and comma-separated tags such as `IBA`, `GRE`, or `High-level vocab`. New entries are available to everyone and duplicate words are rejected regardless of capitalization. Existing seeded words are added to the shared bank automatically on startup.
 
