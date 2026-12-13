@@ -1,0 +1,507 @@
+{
+ "exam": {
+  "note": "Compiled from coaching-centre and news sources, not the official circular. Mark splits and negative marking change between years, so always confirm on the latest IBA admission circular.",
+  "facts": [
+   [
+    "Written test",
+    "About 2 hours, 100 marks: MCQ part plus a descriptive writing part"
+   ],
+   [
+    "MCQ part",
+    "About 90 minutes, 70 marks in the 2025-26 pattern reported by one coaching site (English 30, Math 25, Analytical 15). Older patterns: English 30, Math 30, Analytical 15-20"
+   ],
+   [
+    "Writing part",
+    "Reported as two short essay-type write-ups (about 30 marks in total in the recent pattern, 20-25 in older ones)"
+   ],
+   [
+    "Negative marking",
+    "Reported as 0.25 per wrong answer by one source and 0.2 by another. Treat it as a penalty and never guess blindly"
+   ],
+   [
+    "Section cut-offs",
+    "Each MCQ section has its own cut-off, so a very weak section can fail you even with a high total"
+   ],
+   [
+    "Syllabus level",
+    "English and Math are roughly up to O-level. Analytical has no fixed syllabus: puzzles and critical reasoning"
+   ],
+   [
+    "After the written test",
+    "Shortlisted candidates sit a viva (interview)"
+   ],
+   [
+    "What decides results",
+    "Students report that Math is usually the deciding factor and Analytical is the easiest section to score in"
+   ],
+   [
+    "Writing time",
+    "A DU admission announcement for the IBA unit (undergraduate) gave 90 minutes for MCQs and 30 minutes for the descriptive part. Confirm the MBA timing in your own circular"
+   ]
+  ]
+ },
+ "tips": [
+  [
+   "Time budget",
+   "90 minutes for about 70 MCQs is roughly 1.2 minutes each. Practise with the timer on. The Day 10 mock is built for this.",
+   "time"
+  ],
+  [
+   "Two-pass rule",
+   "Pass 1: answer everything you can in under a minute. Pass 2: return to the skipped ones. Never sink 4 minutes into one question.",
+   "time"
+  ],
+  [
+   "Protect every section",
+   "Because of section cut-offs, spend your last practice days on your weakest section, not your favourite one. Your Insights page shows which that is.",
+   "plan"
+  ],
+  [
+   "Guess smartly",
+   "With a penalty, guess only after you remove at least two options.",
+   "marks"
+  ],
+  [
+   "Math",
+   "Learn shortcuts for percentage, ratio, interest, speed and work. Write units and check the question again before bubbling.",
+   "math"
+  ],
+  [
+   "English",
+   "Most grammar items test a small set of rules: agreement, tense, parallelism, comparison, pronouns, subjunctive. Learn the rule, then spot the pattern.",
+   "english"
+  ],
+  [
+   "Analytical",
+   "For puzzles always draw a diagram first. For critical reasoning find the conclusion, then the gap between premise and conclusion.",
+   "analytical"
+  ],
+  [
+   "Writing",
+   "Practise two short essays a week with a 15-minute limit: clear opening, two points with examples, a closing line. Check grammar last.",
+   "writing"
+  ],
+  [
+   "Review mistakes",
+   "Re-solve every wrong answer from your Mistake notebook after 24 hours and again after a week.",
+   "plan"
+  ],
+  [
+   "Vocabulary",
+   "Ten words a day with a sentence you write yourself beats long lists you only read.",
+   "english"
+  ],
+  [
+   "Exam day",
+   "Sleep well, carry the admit card and spare pens, and read the OMR instructions carefully before you start.",
+   "time"
+  ],
+  [
+   "Write twice a week",
+   "Use the Writing Lab with the timer. After each draft, tick the checklist and fix one mistake type at a time.",
+   "writing"
+  ],
+  [
+   "Mix your practice",
+   "Do one section per sitting, then finish the week with a mixed mock so you train switching between sections under time pressure.",
+   "plan"
+  ],
+  [
+   "Sleep and rest",
+   "Memory is consolidated during sleep. A rested 60 minutes beats a tired 3 hours.",
+   "plan"
+  ]
+ ],
+ "cheats": {
+  "Math": [
+   [
+    "Percentage and profit",
+    [
+     "Percent change = (new - old) / old x 100",
+     "Profit % = profit / cost price x 100",
+     "Successive change a% then b% = a + b + ab/100",
+     "Selling price = cost x (1 + profit%)"
+    ]
+   ],
+   [
+    "Ratio and averages",
+    [
+     "Average = sum / number of terms",
+     "If a:b = 2:3 then a = 2k and b = 3k. Use k.",
+     "A ratio of parts must be a divisor-friendly sum of the total",
+     "Mixture: (cheap quantity) : (dear quantity) = (dear price - mean) : (mean - cheap price)"
+    ]
+   ],
+   [
+    "Interest",
+    [
+     "Simple interest = P x r x t / 100",
+     "Compound amount = P x (1 + r/100)^n",
+     "Two years at r% compound: P x (1 + r/100)^2"
+    ]
+   ],
+   [
+    "Speed, work, time",
+    [
+     "Distance = speed x time. Convert km/h to m/s by multiplying by 5/18",
+     "Average speed over equal distances = 2ab / (a + b)",
+     "Train crossing a bridge: distance = train length + bridge length",
+     "Upstream = boat - stream, downstream = boat + stream",
+     "Work: combined rate = 1/a + 1/b, so time = ab / (a + b)"
+    ]
+   ],
+   [
+    "Number properties",
+    [
+     "LCM x HCF = product of the two numbers",
+     "Number leaving remainder r when divided by a, b, c: LCM x k + r",
+     "2 is the only even prime. There are 25 primes below 100",
+     "Odd number of negatives gives a negative product",
+     "Sum of first n integers = n(n+1)/2"
+    ]
+   ],
+   [
+    "Counting and probability",
+    [
+     "Handshakes among n people = n(n-1)/2",
+     "Permutation nPr = n! / (n-r)!, combination nCr = n! / (r!(n-r)!)",
+     "Probability = favourable / total. P(not A) = 1 - P(A)",
+     "Pigeonhole: for k colours, k+1 items guarantee a pair of one colour"
+    ]
+   ],
+   [
+    "Geometry",
+    [
+     "Triangle angles add to 180. Exterior angle = sum of two remote interior angles",
+     "Triangle rule: |a - b| < c < a + b",
+     "Pythagoras: a^2 + b^2 = c^2 (3-4-5, 5-12-13, 8-15-17)",
+     "Polygon interior angle sum = (n-2) x 180. Each angle of a regular polygon = (n-2) x 180 / n",
+     "Circle: area = pi r^2, circumference = 2 pi r",
+     "Cube: volume a^3, surface 6a^2. Cylinder volume = pi r^2 h"
+    ]
+   ],
+   [
+    "Coordinates and clock",
+    [
+     "Distance = sqrt((x2-x1)^2 + (y2-y1)^2)",
+     "Midpoint = ((x1+x2)/2, (y1+y2)/2)",
+     "Slope = (y2-y1)/(x2-x1)",
+     "Clock angle = |30H - 5.5M|"
+    ]
+   ],
+   [
+    "Fraction to percent table",
+    [
+     "1/2 = 50%",
+     "1/3 = 33.33%",
+     "1/4 = 25%",
+     "1/5 = 20%",
+     "1/6 = 16.67%",
+     "1/7 = 14.28%",
+     "1/8 = 12.5%",
+     "1/9 = 11.11%",
+     "1/10 = 10%",
+     "1/12 = 8.33%"
+    ]
+   ],
+   [
+    "Divisibility rules",
+    [
+     "By 3: digit sum divisible by 3. By 9: digit sum divisible by 9",
+     "By 4: last two digits divisible by 4. By 8: last three digits divisible by 8",
+     "By 6: divisible by both 2 and 3",
+     "By 11: (sum of odd-place digits) minus (sum of even-place digits) is 0 or a multiple of 11"
+    ]
+   ],
+   [
+    "Squares and cubes",
+    [
+     "11^2=121, 12^2=144, 13^2=169, 14^2=196, 15^2=225, 16^2=256, 17^2=289, 18^2=324, 19^2=361, 20^2=400, 25^2=625",
+     "Cubes: 2^3=8, 3^3=27, 4^3=64, 5^3=125, 6^3=216, 7^3=343, 8^3=512, 9^3=729, 10^3=1000"
+    ]
+   ],
+   [
+    "Algebra identities",
+    [
+     "(a+b)^2 = a^2 + 2ab + b^2 and (a-b)^2 = a^2 - 2ab + b^2",
+     "a^2 - b^2 = (a+b)(a-b)",
+     "Quadratic ax^2+bx+c=0: x = (-b ± sqrt(b^2-4ac)) / 2a",
+     "Sum of roots = -b/a, product of roots = c/a"
+    ]
+   ]
+  ],
+  "English": [
+   [
+    "Determiners",
+    [
+     "Count nouns: few, a few, many, several, a number of",
+     "Non-count nouns: little, a little, much, an amount of",
+     "Few and little mean almost none. A few and a little mean some"
+    ]
+   ],
+   [
+    "Subject-verb agreement",
+    [
+     "The number of ... takes a singular verb. A number of ... takes a plural verb",
+     "Each, every, either, neither and one of take a singular verb",
+     "Periods of time, money and distance used as a total take a singular verb",
+     "With either/or and neither/nor, the verb agrees with the nearer subject"
+    ]
+   ],
+   [
+    "Tenses",
+    [
+     "Present perfect: have/has + past participle, for unfinished or recent actions",
+     "Future perfect: will have + past participle, done before a future time",
+     "After 'since' use present perfect in the main clause",
+     "Avoid, enjoy, mind, finish, suggest take a gerund (-ing)"
+    ]
+   ],
+   [
+    "Comparison and parallelism",
+    [
+     "Compare like with like: novels with novels ('those of'), not novels with a writer",
+     "Comparative for two, superlative for three or more",
+     "Keep a list in the same form: swimming, hiking and running",
+     "Both ... and, either ... or, not only ... but also need the same structure after each part"
+    ]
+   ],
+   [
+    "Subjunctive and conditionals",
+    [
+     "Demand, insist, suggest, recommend, require + that + base verb: 'I suggest that he go'",
+     "It is important/essential that + base verb",
+     "Present unreal: If I were ..., I would ...",
+     "Past unreal: If I had known, I would have gone",
+     "Wish about the present uses the past: I wish I had time",
+     "As if / as though about an unreal situation uses past"
+    ]
+   ],
+   [
+    "Modifiers and participles",
+    [
+     "A modifier at the start must describe the subject that follows it",
+     "Feelings: bored, tired, excited (-ed). Cause of feeling: boring, tiring, exciting (-ing)",
+     "Causative: have/get + object + past participle ('had the car repaired')"
+    ]
+   ],
+   [
+    "Pronouns and word choice",
+    [
+     "Subject pronoun after than/as when the verb is understood: 'better than they (are)'",
+     "So + adjective + that; such + a/an + adjective + noun + that",
+     "Because + clause; because of + noun phrase",
+     "Hyphenated number adjectives stay singular: a three-minute call"
+    ]
+   ],
+   [
+    "Linking words",
+    [
+     "Add: moreover, furthermore, in addition",
+     "Contrast: however, nevertheless, whereas, although",
+     "Cause: because, since, as. Result: therefore, consequently, thus",
+     "Example: for instance, such as. Conclude: in conclusion, overall"
+    ]
+   ],
+   [
+    "Commonly confused words",
+    [
+     "affect (verb) / effect (noun)",
+     "accept (receive) / except (exclude)",
+     "principal (head, main) / principle (rule)",
+     "lose (verb) / loose (not tight)",
+     "fewer (count) / less (non-count)",
+     "between (two) / among (three or more)",
+     "its (belongs to it) / it's (it is)"
+    ]
+   ],
+   [
+    "One-word substitutes",
+    [
+     "One who hates mankind: misanthrope",
+     "One who loves books: bibliophile",
+     "One who walks in sleep: somnambulist",
+     "Fear of closed spaces: claustrophobia",
+     "That cannot be read: illegible",
+     "That cannot be avoided: inevitable",
+     "Present everywhere: ubiquitous",
+     "All-knowing: omniscient"
+    ]
+   ]
+  ],
+  "Analytical": [
+   [
+    "Puzzle method",
+    [
+     "1. Read all rules first. 2. Draw a table or line. 3. Write each rule as a short symbol. 4. Place certain facts, then test the 'if' cases.",
+     "Never assume anything the rules do not say"
+    ]
+   ],
+   [
+    "Data Sufficiency",
+    [
+     "Answer scheme: (1) alone, (2) alone, together, each alone, or not sufficient",
+     "Test each statement alone first, then together. Do not solve for the number, only decide if it can be found",
+     "Try easy numbers including 0, 1, negatives and fractions to break a statement",
+     "If a yes/no question has both a yes and a no example, the statement is not sufficient"
+    ]
+   ],
+   [
+    "Critical reasoning",
+    [
+     "Find the conclusion, then the premises, then the gap",
+     "Assumption: use the denial test. If the negated option destroys the argument, it is the assumption",
+     "Weaken: attack the link, offer another cause, or show the sample is unfair",
+     "Strengthen: confirm the link or rule out other causes",
+     "Flaw patterns: correlation as cause, part-whole, necessary versus sufficient, unrepresentative sample"
+    ]
+   ],
+   [
+    "Logic traps",
+    [
+     "'Only A are B' means every B is A, not every A is B",
+     "'All A are B' does not mean all B are A",
+     "A prerequisite is necessary but not sufficient",
+     "No A is B and some B is C gives: some C is not A"
+    ]
+   ]
+  ],
+  "Writing": [
+   [
+    "Essay skeleton (120-150 words)",
+    [
+     "Line 1: state your position clearly",
+     "Point 1 with a real example",
+     "Point 2 with a real example",
+     "Optional: one counter-view and your reply",
+     "Closing line: restate and give a verdict. No new ideas"
+    ]
+   ],
+   [
+    "Useful phrases",
+    [
+     "It is widely believed that ...",
+     "On the one hand ..., on the other hand ...",
+     "A clear example of this is ...",
+     "This leads to ... which in turn ...",
+     "Therefore, the best way forward is ..."
+    ]
+   ],
+   [
+    "Mistakes that cost marks",
+    [
+     "Very long sentences and comma splices",
+     "Switching tense in the middle",
+     "Claims with no example",
+     "Repeating the same word or idea",
+     "No conclusion because time ran out. Plan 2 minutes first"
+    ]
+   ]
+  ],
+  "Vocabulary roots": [
+   [
+    "Roots that unlock words",
+    [
+     "bene = good (benefit, benevolent). mal = bad (malice, malfunction)",
+     "dict = say (predict, verdict). scrib/script = write (describe, manuscript)",
+     "spec/spect = look (inspect, spectator). port = carry (transport, portable)",
+     "cred = believe (credible, incredible). chron = time (chronic, chronology)",
+     "vert/vers = turn (convert, reverse). omni = all (omnipresent)",
+     "anti/contra = against (antidote, contradict). pre = before, post = after"
+    ]
+   ]
+  ]
+ },
+ "links": [
+  {
+   "title": "Mastering the MBA admission journey (The Financial Express)",
+   "url": "https://thefinancialexpress.com.bd/education/article/mastering-mba-admission-journey",
+   "desc": "Section-wise advice, negative marking and cut-off strategy from a Bangladesh news report.",
+   "tag": "Strategy"
+  },
+  {
+   "title": "IBA admission test guide (PIE Academy)",
+   "url": "https://blog.mypiebd.com/iba-admission-test/",
+   "desc": "Explains the MCQ and writing structure and the syllabus level.",
+   "tag": "Exam format"
+  },
+  {
+   "title": "IBA admission test, time split guide",
+   "url": "https://pk.mypiebd.com/iba-admission-test/",
+   "desc": "Suggests how to divide your 90 minutes across English, Math and Analytical.",
+   "tag": "Time"
+  },
+  {
+   "title": "IBA DU MBA admission circular 2025-26 summary (Magnus IBA)",
+   "url": "https://old.magnusiba.com/blog/iba-du-mba-admission-circular-2025-26-pdf-download",
+   "desc": "A coaching-centre summary of the recent mark split. Compare with the official circular.",
+   "tag": "Exam format"
+  },
+  {
+   "title": "Khan Academy",
+   "url": "https://www.khanacademy.org",
+   "desc": "Free lessons for arithmetic, algebra and geometry revision.",
+   "tag": "Math"
+  },
+  {
+   "title": "Mentors: IBA admission test structure",
+   "url": "https://mentors.com.bd/education/iba_bba",
+   "desc": "Course page listing the MCQ sections and the written English part for IBA.",
+   "tag": "Exam format"
+  },
+  {
+   "title": "DU admission announcement: IBA unit exam format (BSS News)",
+   "url": "https://www.bssnews.net/others/411034",
+   "desc": "News report giving the MCQ and descriptive mark and time split for the IBA unit.",
+   "tag": "Exam format"
+  },
+  {
+   "title": "100 essay topics for MBA admissions (Hitbullseye)",
+   "url": "https://gdpi.hitbullseye.com/essay-writing-topics-2025.php",
+   "desc": "Large list of essay prompts. India-focused, but good for practising structure.",
+   "tag": "Writing"
+  },
+  {
+   "title": "Group discussion and essay topics (Careers360)",
+   "url": "https://bschool.careers360.com/articles/latest-essay-writing-and-group-discussion-topics",
+   "desc": "Explains how essay and discussion topics overlap and lists important themes.",
+   "tag": "Writing"
+  },
+  {
+   "title": "Written Ability Test topics and how to answer (Career Launcher)",
+   "url": "https://www.careerlauncher.com/cat-mba/written-ability-test/topics",
+   "desc": "Types of topics, answer structure and timing advice for timed essays.",
+   "tag": "Writing"
+  }
+ ],
+ "faq": [
+  [
+   "How many hours should I study per day?",
+   "The plan targets 60 to 100 minutes of focused work per day for 10 days. If you have more time, add the Mistake notebook and vocab."
+  ],
+  [
+   "I am weak at Math. Where do I start?",
+   "Start with arithmetic (percentage, ratio, interest, speed). These give the most marks per hour. Then do geometry formulas. Use the Weak-topic drill daily."
+  ],
+  [
+   "How do I know I am ready?",
+   "Score above your target on two Day 10 mocks in a row with every section above your own cut-off and under the time limit."
+  ],
+  [
+   "Should I leave questions blank?",
+   "If the exam has a penalty, skip only the ones you cannot narrow down. Narrow to two options and guess if you can."
+  ],
+  [
+   "How do I use this site every day?",
+   "1) Daily challenge, 2) that day's plan, 3) Mistake notebook, 4) 10 vocab words, 5) check Insights."
+  ],
+  [
+   "How do I practise the writing section?",
+   "Open Writing Lab, pick a topic, set 15 minutes and write about 120 to 150 words. Re-read with the checklist, then fix one weakness next time."
+  ],
+  [
+   "Can I use my phone?",
+   "Yes. The site works on phones. Keyboard shortcuts (A-E, Enter) work on a laptop."
+  ]
+ ]
+}

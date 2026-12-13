@@ -68,7 +68,7 @@ textarea{min-height:76px;resize:vertical}
 .practice-head{display:flex;justify-content:space-between;gap:10px;color:var(--mute)}.practice-question{font-size:21px;margin:18px 0}.practice-options{display:grid;gap:8px}.practice-feedback{min-height:52px;margin-top:12px}.practice-actions{display:flex;justify-content:space-between;margin-top:12px}
 @media(max-width:600px){header{align-items:flex-start;gap:8px;flex-direction:column}nav a{margin:0 12px 0 0}main{padding:14px}.form-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.math-deck{grid-template-columns:1fr}.module-layout{grid-template-columns:1fr}.topic-list{grid-template-columns:repeat(2,minmax(0,1fr))}.check-grid{grid-template-columns:1fr}}
-</style></head><body><div id="app"></div>
+</style><link rel="stylesheet" href="/theme.css"></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s);let token=localStorage.getItem('t');
 const SECS=['english','math','analytical'];
@@ -80,7 +80,7 @@ async function api(p,body){
   if(r.status===401){token=null;localStorage.removeItem('t')}
   if(!r.ok)throw new Error(j.error||'Something went wrong');return j}
 function shell(inner){
-  $('#app').innerHTML=`<header><b>IBA MBA Prep</b><nav><a href="#/">Dashboard</a><a href="#/math">Math</a><a href="#/jobs">Job board</a><a href="#/job-dashboard">Apply dashboard</a><a href="#/community">Community</a><a href="#/vocab">Vocab</a><a href="#/quizzes">Quiz sets</a><a href="#" id="lo">Logout</a></nav></header><main>${inner}</main>`;
+  $('#app').innerHTML=`<header><b>IBA MBA Prep</b><nav><a href="#/">Dashboard</a><a href="#/math">Math</a><a href="#/jobs">Job board</a><a href="#/job-dashboard">Apply dashboard</a><a href="#/community">Community</a><a href="#/writing">Writing</a><a href="#/insights">Insights</a><a href="#/resources">Resources</a><a href="#/vocab">Vocab</a><a href="#/quizzes">Quiz sets</a><a href="#" id="lo">Logout</a></nav></header><main>${inner}</main>`;
   $('#lo').onclick=e=>{e.preventDefault();localStorage.removeItem('t');token=null;route()}}
 
 function authView(mode='login'){
@@ -243,7 +243,7 @@ async function practice(day,section){
   let i=0,right=0,locked=false,t0=Date.now(),qs0=Date.now();
   window.tick=setInterval(()=>{const a=$('#qt'),b=$('#tt');if(a)a.textContent=fmt((Date.now()-qs0)/1000);if(b)b.textContent=fmt((Date.now()-t0)/1000)},1000);
   const show=()=>{const q=qs[i];qs0=Date.now();locked=false;
-    shell(`<div class="top"><span>${section==='mock'||day===10?'Mock test':`Day ${day} · ${section}`} · Q${i+1}/${qs.length}</span><span>Question <b id="qt">0s</b> · Total <b id="tt">0s</b></span></div>
+    shell(`<div class="top"><span>${section==='mock'||day===10?'Mock test':`${day?'Day '+day+' · ':''}${({mistakes:'Mistake notebook',weak:'Weak-topic drill',daily:'Daily challenge'})[section]||section}`} · Q${i+1}/${qs.length}</span><span>Question <b id="qt">0s</b> · Total <b id="tt">0s</b></span></div>
     <div class="card"><span class="tag" style="background:var(--${q.section})">${q.section}</span> <small>${esc(q.topic)}</small>
     <p class="q">${esc(q.text).replace(/\n/g,'<br>')}</p>${q.options.map((o,k)=>`<button class="opt" data-k="${k}"><b>${'ABCDE'[k]}.</b> ${esc(o)}</button>`).join('')}<div id="fb"></div></div>`);
     document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k))};
@@ -504,7 +504,7 @@ async function route(){
   clearInterval(window.tick);
   if(!token)return authView();
   const h=location.hash.slice(1).split('/');
-  try{if(h[1]==='math')h[2]?mathModuleView(+h[2]):mathView();else if(h[1]==='day')await dayView(+h[2]);else if(h[1]==='practice')await practice(+h[2],h[3]);else if(h[1]==='vocab')await vocabView();else if(h[1]==='review')await reviewVocab(h[2]?+h[2]:null);else if(h[1]==='quizzes')await quizSetsView();else if(h[1]==='quiz'&&h[2])await quizDetail(h[2]);else if(h[1]==='community')await communityView();else if(h[1]==='jobs')await jobsView();else if(h[1]==='job-dashboard')await jobDashboard();else await dashboard()}
+  try{if(h[1]==='math')h[2]?mathModuleView(+h[2]):mathView();else if(h[1]==='day')await dayView(+h[2]);else if(h[1]==='practice')await practice(+h[2],h[3]);else if(h[1]==='vocab')await vocabView();else if(h[1]==='review')await reviewVocab(h[2]?+h[2]:null);else if(h[1]==='quizzes')await quizSetsView();else if(h[1]==='quiz'&&h[2])await quizDetail(h[2]);else if(h[1]==='community')await communityView();else if(h[1]==='jobs')await jobsView();else if(h[1]==='job-dashboard')await jobDashboard();else if(!(window.extraRoute&&await window.extraRoute(h)))await dashboard()}
   catch(e){token?shell(`<p class="bad">${esc(e.message)}</p>`):authView()}}
 addEventListener('hashchange',route);route();
-</script></body></html>
+</script><script src="/extras.js"></script><script src="/theme.js"></script></body></html>

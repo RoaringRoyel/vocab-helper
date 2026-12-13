@@ -494,6 +494,8 @@ if (!process.env.MONGODB_URI) {
   process.exit(1);
 }
 
+require('./extras')(app, { auth, h, oid, Attempt, Question, Session });
+
 mongoose.connect(process.env.MONGODB_URI).then(async () => {
   await Job.bulkWrite(jobs.map(job => ({
     updateOne: {
