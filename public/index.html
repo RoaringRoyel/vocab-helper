@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IBA MBA Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#1d2433;--mute:#6b7280;--line:#e2d9c6;--acc:#b4321f;--ok:#1f7a4d;--no:#b4321f;--english:#2a5db0;--math:#b4321f;--analytical:#2f7d6d}
+@media (prefers-color-scheme:dark){:root{--bg:#161a22;--card:#1e2430;--ink:#eee8da;--mute:#9aa3b2;--line:#323a4a;--acc:#ec7a63;--ok:#5fcf97;--no:#ec7a63;--english:#7fa8ee;--math:#ec7a63;--analytical:#6fcbb8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'IBM Plex Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:.2em 0}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:2px solid var(--ink)}
+header b{font:800 20px Fraunces,serif}nav a{margin-left:16px;color:var(--ink);text-decoration:none;font-weight:600}
+main{max-width:980px;margin:0 auto;padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.stat b{font:800 28px Fraunces,serif;display:block}.stat small,small{color:var(--mute)}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:10px 16px;font:600 15px inherit;cursor:pointer;text-decoration:none;display:inline-block;margin:4px 6px 4px 0}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+input{width:100%;padding:11px;margin:6px 0;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.auth{max-width:380px;margin:10vh auto}.auth a{color:var(--acc)}
+.row{display:grid;grid-template-columns:90px 1fr 48px;gap:10px;align-items:center;margin:12px 0;text-transform:capitalize}
+.row small{grid-column:2/4;text-transform:none}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.day{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px}
+.day h3{font-size:17px}.day.done{border-color:var(--ok)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ink)}.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 15%,transparent)}
+.q{font-size:18px;font-weight:500}.top{display:flex;justify-content:space-between;color:var(--mute)}
+.good{color:var(--ok);font-weight:600}.bad{color:var(--no);font-weight:600}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;color:#fff}
+.flash{min-height:170px;text-align:center;display:flex;flex-direction:column;justify-content:center}.flash h2{font-size:34px}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s);let token=localStorage.getItem('t');
+const SECS=['english','math','analytical'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>{s=Math.round(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}h ${m}m`:m?`${m}m ${s%60}s`:`${s}s`};
+async function api(p,body){
+  const r=await fetch('/api'+p,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body&&JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401){token=null;localStorage.removeItem('t')}
+  if(!r.ok)throw new Error(j.error||'Something went wrong');return j}
+function shell(inner){
+  $('#app').innerHTML=`<header><b>IBA MBA Prep</b><nav><a href="#/">Dashboard</a><a href="#/community">Community</a><a href="#/vocab">Vocab</a><a href="#" id="lo">Logout</a></nav></header><main>${inner}</main>`;
+  $('#lo').onclick=e=>{e.preventDefault();localStorage.removeItem('t');token=null;route()}}
+
+function authView(mode='login'){
+  const reg=mode==='reg';
+  $('#app').innerHTML=`<div class="card auth"><h2>${reg?'Create account':'Welcome back'}</h2><small>10-day IBA MBA admission prep</small>
+  <form id="auth-form">${reg?'<input id="n" placeholder="Name" autocomplete="name" maxlength="100" required>':''}
+  <input id="e" type="email" placeholder="Email" autocomplete="email" required>
+  <input id="p" type="password" placeholder="${reg?'Password (6+ characters)':'Password'}" autocomplete="${reg?'new-password':'current-password'}" ${reg?'minlength="6"':''} required>
+  <button class="btn" id="go" type="submit">${reg?'Sign up':'Log in'}</button></form>
+  <p class="bad" id="err"></p><a href="#" id="sw">${reg?'Have an account? Log in':'New here? Create account'}</a></div>`;
+  $('#sw').onclick=e=>{e.preventDefault();authView(reg?'login':'reg')};
+  $('#auth-form').onsubmit=async e=>{
+    e.preventDefault();
+    const button=$('#go');
+    button.disabled=true;
+    $('#err').textContent='';
+    try{
+      const r=await api(reg?'/register':'/login',{name:reg?$('#n').value:undefined,email:$('#e').value,password:$('#p').value});
+      token=r.token;localStorage.setItem('t',token);location.hash='#/';route()
+    }catch(error){$('#err').textContent=error.message}
+    finally{button.disabled=false}
+  }}
+
+async function dashboard(){
+  const [s,pl,me]=await Promise.all([api('/stats'),api('/plan'),api('/me')]);
+  const acc=k=>{const x=s.sections[k]||{attempted:0,correct:0,seconds:0};return{...x,pct:x.attempted?Math.round(100*x.correct/x.attempted):0}};
+  const bars=SECS.map(k=>{const x=acc(k);return`<div class="row"><span>${k}</span><div class="bar"><i style="width:${x.pct}%;background:var(--${k})"></i></div><b>${x.pct}%</b>
+   <small>${x.correct}/${x.attempted} correct · avg ${x.attempted?Math.round(x.seconds/x.attempted):0}s per question · ${fmt(x.seconds)} total</small></div>`}).join('');
+  const weakest=SECS.filter(k=>acc(k).attempted).sort((a,b)=>acc(a).pct-acc(b).pct)[0];
+  const next=pl.find(p=>p.total&&p.done<p.total)||pl[0];
+  shell(`<h2>Dashboard</h2>
+  <div class="grid"><div class="card stat"><small>Studied today</small><b>${fmt(s.todaySeconds)}</b></div>
+  <div class="card stat"><small>Total study time</small><b>${fmt(s.totalSeconds)}</b></div>
+  <div class="card stat"><small>Sessions</small><b>${s.sessions}</b></div>
+  <div class="card stat"><small>Vocab known</small><b>${s.vocab.known}/${s.vocab.total}</b></div></div>
+  <div class="card"><h3>Progress sharing</h3><p>When enabled, signed-in users can see your name, plan completion, question accuracy, section scores, and study time. Email and password are never shared.</p>
+  <button class="btn alt" id="sharing-toggle">${me.shareProgress?'Stop sharing progress':'Share my progress'}</button> <small id="sharing-status">${me.shareProgress?'Your progress is visible to signed-in users.':'Your progress is private.'}</small></div>
+  <div class="card"><h3>Section-wise score</h3>${bars}${weakest?`<small>Weakest so far: <b>${weakest}</b>. Revise it first.</small>`:'<small>Finish a practice set to see your scores.</small>'}</div>
+  <div class="card"><h3>Up next: Day ${next.day} · ${esc(next.title)}</h3><a class="btn" href="#/day/${next.day}">Open Day ${next.day}</a><a class="btn alt" href="#/vocab">Vocab practice</a></div>
+  <h3>10-day plan</h3><div class="grid">${pl.map(p=>`<a class="day ${p.total&&p.done>=p.total?'done':''}" href="#/day/${p.day}"><small>DAY ${p.day} · ${p.minutes} min goal</small><h3>${esc(p.title)}</h3>
+   <div class="bar"><i style="width:${p.total?100*p.done/p.total:0}%"></i></div><small>${p.done}/${p.total} done · ${p.done?Math.round(100*p.right/p.done)+'% right · ':''}${fmt(p.seconds)}</small></a>`).join('')}</div>`);
+  $('#sharing-toggle').onclick=async()=>{
+    const button=$('#sharing-toggle'),status=$('#sharing-status');
+    button.disabled=true;
+    try{
+      const result=await api('/progress-sharing',{enabled:!me.shareProgress});
+      me.shareProgress=result.shareProgress;
+      button.textContent=me.shareProgress?'Stop sharing progress':'Share my progress';
+      status.textContent=me.shareProgress?'Your progress is visible to signed-in users.':'Your progress is private.';
+    }catch(error){status.textContent=error.message}
+    finally{button.disabled=false}
+  };
+}
+
+async function communityView(){
+  const members=await api('/community');
+  const cards=members.map(member=>{
+    const sections=SECS.map(section=>{
+      const score=member.sections[section]||{attempted:0,correct:0,accuracy:0};
+      return `<small>${section}: ${score.correct}/${score.attempted} correct (${score.accuracy}%)</small>`;
+    }).join('<br>');
+    return `<div class="card"><h3>${esc(member.name)}</h3>
+      <p><b>Plan completed:</b> ${member.planCompletion.completedDays}/${member.planCompletion.totalDays} days</p>
+      <p><b>Questions:</b> ${member.questions.attempted} answered · ${member.questions.accuracy}% accuracy</p>
+      <p><b>Section scores</b><br>${sections}</p>
+      <p><b>Study time:</b> ${fmt(member.studySeconds)}</p></div>`;
+  }).join('');
+  shell(`<h2>Community progress</h2><p>Only members who chose to share are listed. Emails and passwords are never shown.</p>
+    ${members.length?`<div class="grid">${cards}</div>`:'<div class="card"><p>No one is sharing progress yet. You can opt in from your dashboard.</p></div>'}`);
+}
+
+async function dayView(n){
+  const p=(await api('/plan')).find(x=>x.day===n);if(!p)return location.hash='#/';
+  const btns=n===10?`<a class="btn" href="#/practice/10/mock">Start timed mock (20 Qs)</a>`:
+    SECS.filter(k=>p.counts[k]).map(k=>`<a class="btn" href="#/practice/${n}/${k}">${k} (${p.counts[k]})</a>`).join('')+`<a class="btn alt" href="#/practice/${n}/all">All sections</a>`;
+  shell(`<a href="#/">&larr; Dashboard</a><h2>Day ${n}: ${esc(p.title)}</h2><small>Goal: ${p.minutes} minutes · studied so far: ${fmt(p.seconds)}</small>
+  <div class="card"><h3>Study (from your PDFs)</h3><ol>${p.materials.map(m=>`<li>${esc(m)}</li>`).join('')}</ol></div>
+  <div class="card"><h3>Practice</h3><p>Each question is timed. Your accuracy and time are saved.</p>${btns}</div>
+  <div class="card"><h3>Vocab for today</h3><a class="btn alt" href="#/vocab">10 min of vocab</a></div>`)}
+
+async function practice(day,section){
+  const qs=await api(`/practice?day=${day}&section=${section}`);
+  if(!qs.length)return shell('<p>No questions here yet.</p><a href="#/">Back</a>');
+  let i=0,right=0,locked=false,t0=Date.now(),qs0=Date.now();
+  window.tick=setInterval(()=>{const a=$('#qt'),b=$('#tt');if(a)a.textContent=fmt((Date.now()-qs0)/1000);if(b)b.textContent=fmt((Date.now()-t0)/1000)},1000);
+  const show=()=>{const q=qs[i];qs0=Date.now();locked=false;
+    shell(`<div class="top"><span>${section==='mock'||day===10?'Mock test':`Day ${day} · ${section}`} · Q${i+1}/${qs.length}</span><span>Question <b id="qt">0s</b> · Total <b id="tt">0s</b></span></div>
+    <div class="card"><span class="tag" style="background:var(--${q.section})">${q.section}</span> <small>${esc(q.topic)}</small>
+    <p class="q">${esc(q.text).replace(/\n/g,'<br>')}</p>${q.options.map((o,k)=>`<button class="opt" data-k="${k}"><b>${'ABCDE'[k]}.</b> ${esc(o)}</button>`).join('')}<div id="fb"></div></div>`);
+    document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k))};
+  const pick=async k=>{if(locked)return;locked=true;const sec=(Date.now()-qs0)/1000,q=qs[i];
+    const r=await api('/answer',{questionId:q._id,choice:k,seconds:sec,day});if(r.correct)right++;
+    document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===r.answer)b.classList.add('ok');else if(j===k)b.classList.add('no')});
+    $('#fb').innerHTML=`<p class="${r.correct?'good':'bad'}">${r.correct?'Correct':'Incorrect'} · ${Math.round(sec)}s</p><p>${esc(r.explain||'')}</p><button class="btn" id="nx">${i+1<qs.length?'Next':'Finish'}</button>`;
+    $('#nx').onclick=()=>{i++;i<qs.length?show():finish()}};
+  const finish=async()=>{clearInterval(window.tick);const sec=(Date.now()-t0)/1000;
+    await api('/session',{day,section,seconds:sec,correct:right,total:qs.length});
+    shell(`<div class="card"><h2>Set complete</h2><div class="grid"><div class="stat"><small>Score</small><b>${right}/${qs.length}</b></div><div class="stat"><small>Time</small><b>${fmt(sec)}</b></div><div class="stat"><small>Avg / question</small><b>${Math.round(sec/qs.length)}s</b></div></div>
+    <a class="btn" href="#/practice/${day}/${section}">Retry</a><a class="btn alt" href="#/">Dashboard</a></div>`)};
+  show()}
+
+async function vocabView(){
+  let words=await api('/vocab'),i=0,show=false;
+  const queue=()=>words.filter(w=>!w.known);
+  const draw=()=>{const q=queue(),known=words.length-q.length;
+    if(!q.length)return shell(`<div class="card"><h2>All ${words.length} words known 🎉</h2><button class="btn" id="rs">Review all again</button></div>`),$('#rs').onclick=()=>{words.forEach(w=>{w.known=false;api('/vocab',{w:w.w,known:false})});i=0;draw()};
+    const w=q[i%q.length];
+    shell(`<h2>Vocab practice</h2><small>${known}/${words.length} known · ${q.length} to go</small><div class="bar"><i style="width:${100*known/words.length}%"></i></div>
+    <div class="card flash"><h2>${esc(w.w)}</h2>${show?`<p><b>${esc(w.m)}</b></p><p><small><i>${esc(w.e)}</i></small></p>`:'<p><small>Recall the meaning, then reveal.</small></p>'}</div>
+    ${show?`<button class="btn" id="k">I know it</button><button class="btn alt" id="r">Review later</button>`:'<button class="btn" id="sh">Show meaning</button>'}`);
+    if(show){$('#k').onclick=async()=>{w.known=true;show=false;await api('/vocab',{w:w.w,known:true});draw()};$('#r').onclick=()=>{show=false;i++;draw()}}
+    else $('#sh').onclick=()=>{show=true;draw()}};
+  draw()}
+
+async function route(){
+  clearInterval(window.tick);
+  if(!token)return authView();
+  const h=location.hash.slice(1).split('/');
+  try{if(h[1]==='day')await dayView(+h[2]);else if(h[1]==='practice')await practice(+h[2],h[3]);else if(h[1]==='vocab')await vocabView();else if(h[1]==='community')await communityView();else await dashboard()}
+  catch(e){token?shell(`<p class="bad">${esc(e.message)}</p>`):authView()}}
+addEventListener('hashchange',route);route();
+</script></body></html>
