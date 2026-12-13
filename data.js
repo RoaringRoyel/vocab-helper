@@ -1,4 +1,6 @@
 // ---------- 10-DAY PLAN (mapped to your PDF lectures) ----------
+const gregmatVocab = require('./gregmat-vocab.json');
+
 const plan = [
   { day: 1, title: 'Foundations', minutes: 90, materials: ['Math Lecture 1 – Algebra basics, primes, averages, ratios', 'English Lecture 1 – Determiners, nouns, pronouns'] },
   { day: 2, title: 'Inequalities & Agreement', minutes: 90, materials: ['Math Lecture 2 – Inequalities, exponents, LCM/HCF, fractions, %', 'English Lecture 2 – Adjectives, adverbs, so/such, subject-verb agreement'] },
@@ -86,7 +88,7 @@ const questions = [
 ];
 
 // ---------- VOCAB: word | meaning | example ----------
-const vocab = `ubiquitous|present everywhere|Smartphones are ubiquitous in cities today.
+const baseVocab = `ubiquitous|present everywhere|Smartphones are ubiquitous in cities today.
 ephemeral|lasting a very short time|Fame can be ephemeral.
 pragmatic|practical rather than theoretical|She took a pragmatic approach to the budget.
 ambiguous|open to more than one meaning|The contract wording was ambiguous.
@@ -126,6 +128,13 @@ superfluous|unnecessary, more than needed|Delete superfluous words.
 laconic|using very few words|His laconic reply ended the talk.
 zealous|full of energy for a cause|A zealous campaigner.
 corroborate|confirm with evidence|Witnesses corroborated his story.`.split('\n').map(l => { const [w, m, e] = l.split('|'); return { w, m, e }; });
+
+const vocab = [
+  ...baseVocab,
+  ...gregmatVocab.map(({ word, meaning, lists, picture }) => ({
+    w: word, m: meaning, e: '', lists, picture,
+  })),
+];
 
 const jobs = [
   { company: 'Remote Integrity', applyLink: 'https://careers.remoteintegrity.com/?job=6b0e510978d4855a21311cfd', position: 'AI Engineer', type: 'Remote' },

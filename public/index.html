@@ -29,6 +29,11 @@ input{width:100%;padding:11px;margin:6px 0;border:1px solid var(--line);border-r
 .good{color:var(--ok);font-weight:600}.bad{color:var(--no);font-weight:600}
 .tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;color:#fff}
 .flash{min-height:170px;text-align:center;display:flex;flex-direction:column;justify-content:center}.flash h2{font-size:34px}
+.vocab-list-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.vocab-list-card{text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card)}
+.vocab-list-card:hover{border-color:var(--acc)}
+.vocab-list-card .bar{margin:8px 0}
+.vocab-picture{display:inline-grid;place-items:center;min-width:42px;min-height:42px;font-size:30px}
 textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
 textarea{min-height:76px;resize:vertical}
 .sheet-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
@@ -234,23 +239,39 @@ async function practice(day,section){
 
 async function vocabView(){
   const words=await api('/vocabulary');
+  const listCounts=Array.from({length:27},(_,index)=>{
+    const list=index+1,entries=words.filter(word=>word.lists.includes(list));
+    return{list,entries,known:entries.filter(word=>word.known).length};
+  });
+  const renderListCards=()=>listCounts.map(({list,entries})=>{
+    const known=entries.filter(word=>word.known).length;
+    return`<a class="vocab-list-card" href="#/review/${list}">
+      <b>List ${list}</b><div class="bar"><i style="width:${entries.length?100*known/entries.length:0}%"></i></div>
+      <small>${known}/${entries.length} known · Practice list →</small></a>`;
+  }).join('');
   const renderRows=()=>{
     const query=($('#vocab-search')?.value||'').trim().toLowerCase();
-    const rows=words.filter(word=>[word.word,word.meaning,word.practiceLine,word.memoryNote,...word.tags].join(' ').toLowerCase().includes(query));
-    $('#vocab-rows').innerHTML=rows.map(word=>`<tr><td>${esc(word.word)}</td><td>${esc(word.meaning)}</td>
+    const selectedList=Number($('#vocab-list-filter')?.value||0);
+    const rows=words.filter(word=>(!selectedList||word.lists.includes(selectedList))&&
+      [word.word,word.meaning,word.practiceLine,word.memoryNote,...word.tags,...word.lists.map(list=>`list ${list}`)].join(' ').toLowerCase().includes(query));
+    $('#vocab-rows').innerHTML=rows.map(word=>`<tr><td><span class="vocab-picture" role="img" aria-label="Visual cue for ${esc(word.word)}">${esc(word.picture||'📖')}</span></td>
+      <td>${esc(word.word)}</td><td>${esc(word.meaning)}</td>
       <td>${esc(word.practiceLine||'—')}</td><td>${esc(word.memoryNote||'—')}</td>
       <td class="importance">${'★'.repeat(word.importance)}${'☆'.repeat(5-word.importance)}</td>
       <td><div class="chips">${word.tags.map(tag=>`<span class="chip">${esc(tag)}</span>`).join('')||'—'}</div></td>
+      <td><div class="chips">${word.lists.map(list=>`<span class="chip">List ${list}</span>`).join('')||'—'}</div></td>
       <td class="known-cell"><input type="checkbox" data-word="${esc(word.word)}" ${word.known?'checked':''} aria-label="Mark ${esc(word.word)} known"></td></tr>`).join('')
-      ||'<tr><td colspan="7">No matching words. Add the first one above.</td></tr>';
+      ||'<tr><td colspan="9">No matching words. Add the first one above.</td></tr>';
     $('#vocab-count').textContent=`${words.length} shared words · ${words.filter(word=>word.known).length} marked known`;
+    $('#vocab-list-progress').innerHTML=renderListCards();
     document.querySelectorAll('#vocab-rows input').forEach(box=>box.onchange=async()=>{
       const word=words.find(entry=>entry.word===box.dataset.word);
       try{await api('/vocab',{w:word.word,known:box.checked});word.known=box.checked;renderRows()}
       catch(error){box.checked=!box.checked;$('#vocab-status').textContent=error.message}
     });
   };
-  shell(`<h2>Global vocabulary</h2><p>One shared word bank for everyone. Add a clear meaning, an example to practise, a memory note, importance, and exam tags.</p>
+  shell(`<h2>Global vocabulary</h2><p>Study all 27 GregMAT word lists with visual memory cues, list-by-list progress, and flashcard practice.</p>
+    <div class="card"><h3>Practice by list</h3><div class="grid vocab-list-grid" id="vocab-list-progress"></div></div>
     <div class="card"><h3>Add a word to the shared sheet</h3><form id="vocab-form">
       <div class="form-grid"><label>Word<input name="word" maxlength="100" required></label>
       <label>Meaning<input name="meaning" maxlength="500" required></label>
@@ -260,11 +281,13 @@ async function vocabView(){
       <label>Tags<input name="tags" placeholder="IBA, GRE, High-level vocab"></label></div>
       <button class="btn" type="submit">Add to global sheet</button><small id="vocab-status" role="status"></small>
     </form></div>
-    <div class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h3>Shared word sheet</h3><a class="btn alt" href="#/review">Study flashcards</a></div>
-      <small id="vocab-count"></small><input id="vocab-search" placeholder="Search words, meanings, examples, notes, or tags">
-      <div class="sheet-wrap"><table class="sheet"><thead><tr><th>Word</th><th>Meaning</th><th>Practice line</th><th>Remember it</th><th>Importance</th><th>Tags</th><th>Known</th></tr></thead><tbody id="vocab-rows"></tbody></table></div></div>`);
+    <div class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h3>Shared word sheet</h3><a class="btn alt" href="#/review">Study unlearned flashcards</a></div>
+      <small id="vocab-count"></small><div class="form-grid"><label>Filter by list<select id="vocab-list-filter"><option value="">All lists</option>${listCounts.map(({list,entries})=>`<option value="${list}">List ${list} · ${entries.length} words</option>`).join('')}</select></label>
+      <label>Search<input id="vocab-search" placeholder="Search words, meanings, or tags"></label></div>
+      <div class="sheet-wrap"><table class="sheet"><thead><tr><th>Picture</th><th>Word</th><th>Meaning</th><th>Practice line</th><th>Remember it</th><th>Importance</th><th>Tags</th><th>List</th><th>Known</th></tr></thead><tbody id="vocab-rows"></tbody></table></div></div>`);
   renderRows();
   $('#vocab-search').oninput=renderRows;
+  $('#vocab-list-filter').onchange=renderRows;
   $('#vocab-form').onsubmit=async event=>{
     event.preventDefault();
     const form=new FormData(event.currentTarget),status=$('#vocab-status');
@@ -274,23 +297,39 @@ async function vocabView(){
       tags:String(form.get('tags')).split(',').map(tag=>tag.trim()).filter(Boolean),
     };
     const button=event.currentTarget.querySelector('button');button.disabled=true;status.textContent='';
-    try{await api('/vocabulary',payload);words.push({...payload,id:'',known:false});words.sort((a,b)=>a.word.localeCompare(b.word));event.currentTarget.reset();renderRows();status.textContent='Added to the shared vocabulary.'}
+    try{await api('/vocabulary',payload);words.push({...payload,id:'',known:false,lists:[],picture:''});words.sort((a,b)=>a.word.localeCompare(b.word));event.currentTarget.reset();renderRows();status.textContent='Added to the shared vocabulary.'}
     catch(error){status.textContent=error.message}
     finally{button.disabled=false}
   };
 }
 
-async function reviewVocab(){
-  let words=await api('/vocab'),i=0,show=false;
-  const queue=()=>words.filter(w=>!w.known);
-  const draw=()=>{const q=queue(),known=words.length-q.length;
-    if(!q.length)return shell(`<div class="card"><h2>All ${words.length} words known</h2><a class="btn" href="#/vocab">Back to vocabulary sheet</a></div>`);
-    const w=q[i%q.length];
-    shell(`<h2>Vocab flashcards</h2><a href="#/vocab">← Global vocabulary sheet</a><p><small>${known}/${words.length} known · ${q.length} to go</small></p><div class="bar"><i style="width:${100*known/words.length}%"></i></div>
-    <div class="card flash"><h2>${esc(w.w)}</h2>${show?`<p><b>${esc(w.m)}</b></p><p><small><i>${esc(w.e||'')}</i></small></p>`:'<p><small>Recall the meaning, then reveal.</small></p>'}</div>
-    ${show?`<button class="btn" id="k">I know it</button><button class="btn alt" id="r">Review later</button>`:'<button class="btn" id="sh">Show meaning</button>'}`);
-    if(show){$('#k').onclick=async()=>{w.known=true;show=false;await api('/vocab',{w:w.w,known:true});draw()};$('#r').onclick=()=>{show=false;i++;draw()}}
-    else $('#sh').onclick=()=>{show=true;draw()}};
+async function reviewVocab(list){
+  const words=await api('/vocab'),listNumber=Number.isInteger(list)&&list>=1&&list<=27?list:null;
+  const selected=listNumber?words.filter(word=>word.lists.includes(listNumber)):words.filter(word=>!word.known);
+  let i=0,show=false;
+  const draw=()=>{
+    const title=listNumber?`List ${listNumber} practice`:'Vocab flashcards';
+    const known=words.filter(word=>word.known).length;
+    const total=listNumber?selected.length:words.length;
+    if(i>=selected.length){
+      shell(`<div class="card"><h2>${listNumber?`List ${listNumber} practice complete`:'All unlearned words reviewed'}</h2>
+        <p>${known}/${total} known · ${selected.length} cards practised</p>
+        ${listNumber?'<button class="btn" id="practice-again">Practice this list again</button>':''}<a class="btn alt" href="#/vocab">Back to vocabulary</a></div>`);
+      if(listNumber)$('#practice-again').onclick=()=>{i=0;show=false;draw()};
+      return;
+    }
+    const word=selected[i];
+    shell(`<h2>${title}</h2><a href="#/vocab">← Global vocabulary sheet</a><p><small>Card ${i+1}/${selected.length} · ${known}/${total} known</small></p>
+      <div class="bar"><i style="width:${total?100*known/total:0}%"></i></div>
+      <div class="card flash"><span class="vocab-picture" role="img" aria-label="Visual cue for ${esc(word.w)}">${esc(word.picture||'📖')}</span>
+      <h2>${esc(word.w)}</h2>${show?`<p><b>${esc(word.m)}</b></p>${word.e?`<p><small><i>${esc(word.e)}</i></small></p>`:''}`:'<p><small>Recall the meaning, then reveal.</small></p>'}</div>
+      <small id="review-status" role="status"></small>
+      ${show?`<button class="btn" id="k">I know it</button><button class="btn alt" id="r">Review later</button>`:'<button class="btn" id="sh">Show meaning</button>'}`);
+    if(show){
+      $('#k').onclick=async()=>{const button=$('#k');button.disabled=true;try{if(!word.known)await api('/vocab',{w:word.w,known:true});word.known=true;i++;show=false;draw()}catch(error){$('#review-status').textContent=error.message;button.disabled=false}};
+      $('#r').onclick=async()=>{const button=$('#r');button.disabled=true;try{if(listNumber&&word.known)await api('/vocab',{w:word.w,known:false});if(listNumber)word.known=false;i++;show=false;draw()}catch(error){$('#review-status').textContent=error.message;button.disabled=false}};
+    }else $('#sh').onclick=()=>{show=true;draw()};
+  };
   draw();
 }
 
@@ -386,7 +425,7 @@ async function route(){
   clearInterval(window.tick);
   if(!token)return authView();
   const h=location.hash.slice(1).split('/');
-  try{if(h[1]==='day')await dayView(+h[2]);else if(h[1]==='practice')await practice(+h[2],h[3]);else if(h[1]==='vocab')await vocabView();else if(h[1]==='review')await reviewVocab();else if(h[1]==='quizzes')await quizSetsView();else if(h[1]==='quiz'&&h[2])await quizDetail(h[2]);else if(h[1]==='community')await communityView();else if(h[1]==='jobs')await jobsView();else if(h[1]==='job-dashboard')await jobDashboard();else await dashboard()}
+  try{if(h[1]==='day')await dayView(+h[2]);else if(h[1]==='practice')await practice(+h[2],h[3]);else if(h[1]==='vocab')await vocabView();else if(h[1]==='review')await reviewVocab(h[2]?+h[2]:null);else if(h[1]==='quizzes')await quizSetsView();else if(h[1]==='quiz'&&h[2])await quizDetail(h[2]);else if(h[1]==='community')await communityView();else if(h[1]==='jobs')await jobsView();else if(h[1]==='job-dashboard')await jobDashboard();else await dashboard()}
   catch(e){token?shell(`<p class="bad">${esc(e.message)}</p>`):authView()}}
 addEventListener('hashchange',route);route();
 </script></body></html>

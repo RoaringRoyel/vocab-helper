@@ -26,6 +26,8 @@ const VocabEntry = mongoose.model('VocabEntry', new S({
   practiceLine: { type: String, trim: true, maxlength: 500, default: '' },
   memoryNote: { type: String, trim: true, maxlength: 500, default: '' },
   importance: { type: Number, min: 1, max: 5, default: 3 },
+  lists: { type: [{ type: Number, min: 1, max: 27 }], default: [] },
+  picture: { type: String, trim: true, maxlength: 20, default: '' },
   tags: { type: [String], default: ['IBA'] },
   creator: { type: OID, ref: 'User', default: null },
 }, { timestamps: true }));
@@ -323,6 +325,7 @@ app.get('/api/vocab', auth, h(async (req, res) => {
   ]);
   res.json(entries.map(entry => ({
     w: entry.word, m: entry.meaning, e: entry.practiceLine || entry.memoryNote,
+    lists: entry.lists || [], picture: entry.picture || '',
     known: (u?.vocabKnown || []).includes(entry.word),
   })));
 }));
@@ -342,6 +345,8 @@ app.get('/api/vocabulary', auth, h(async (req, res) => {
     practiceLine: entry.practiceLine,
     memoryNote: entry.memoryNote,
     importance: entry.importance,
+    lists: entry.lists || [],
+    picture: entry.picture || '',
     tags: entry.tags,
     known: (u?.vocabKnown || []).includes(entry.word),
   })));
@@ -500,10 +505,15 @@ mongoose.connect(process.env.MONGODB_URI).then(async () => {
   await VocabEntry.bulkWrite(vocab.map(entry => ({
     updateOne: {
       filter: { wordKey: entry.w.toLowerCase() },
-      update: { $setOnInsert: {
-        word: entry.w, wordKey: entry.w.toLowerCase(), meaning: entry.m,
-        practiceLine: entry.e, memoryNote: '', importance: 3, tags: ['IBA', 'High-level vocab'],
-      } },
+      update: {
+        ...(entry.lists?.length ? { $set: { lists: entry.lists, picture: entry.picture || '' } } : {}),
+        $setOnInsert: {
+          word: entry.w, wordKey: entry.w.toLowerCase(), meaning: entry.m,
+          practiceLine: entry.e, memoryNote: '', importance: 3,
+          ...(!entry.lists?.length ? { lists: [], picture: '' } : {}),
+          tags: entry.lists?.length ? ['GRE', 'GregMAT'] : ['IBA', 'High-level vocab'],
+        },
+      },
       upsert: true,
     },
   })));
