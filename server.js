@@ -7,6 +7,21 @@ const { plan, questions, vocab, jobs } = require('./data');
 const module2Questions = require('./module2-questions.json');
 const SECRET = process.env.JWT_SECRET || 'dev-secret';
 const allowRegistration = process.env.ALLOW_REGISTRATION === 'true';
+const activityPageLabels = {
+  dashboard: 'Dashboard',
+  study_plan: 'Study plan',
+  practice: 'Practice',
+  math: 'Math',
+  vocabulary: 'Vocabulary',
+  vocabulary_review: 'Vocabulary review',
+  quizzes: 'Quiz sets',
+  quiz: 'Quiz',
+  community: 'Community',
+  profile: 'Member profile',
+  jobs: 'Job board',
+  writing: 'Writing',
+  resources: 'Resources',
+};
 const app = express();
 app.use(express.json({ limit: '500kb' }));
 app.use('/vendor/katex', express.static(path.join(__dirname, 'node_modules', 'katex', 'dist')));
@@ -28,6 +43,11 @@ const User = mongoose.model('User', new S({
   },
   vocabKnown: [String],
 }, { timestamps: true }));
+const ActivityLog = mongoose.model('ActivityLog', new S({
+  user: { type: OID, ref: 'User', required: true, index: true },
+  page: { type: String, enum: Object.keys(activityPageLabels), required: true },
+}, { timestamps: true }));
+ActivityLog.schema.index({ createdAt: 1 }, { expireAfterSeconds: 30 * 24 * 60 * 60 });
 const Question = mongoose.model('Question', new S({
   day: Number, section: String, topic: String, type: String, text: String, options: [String], answer: Number, explain: String,
   module: { type: Number, default: 0, index: true },
@@ -151,6 +171,18 @@ app.get('/api/me', auth, h(async (req, res) => {
   const u = await User.findById(req.uid).select('publicProfileId name email bio profilePicture socials');
   if (!u) return res.status(404).json({ error: 'User not found' });
   res.json({ id: u.publicProfileId, name: u.name, email: u.email, bio: u.bio || '', profilePicture: u.profilePicture || '', socials: u.socials || {} });
+}));
+app.post('/api/activity', auth, h(async (req, res) => {
+  const { page } = req.body;
+  if (typeof page !== 'string' || !Object.prototype.hasOwnProperty.call(activityPageLabels, page))
+    return res.status(400).json({ error: 'Choose a valid site section' });
+  const recent = await ActivityLog.findOne({
+    user: req.uid,
+    page,
+    createdAt: { $gte: new Date(Date.now() - 60 * 1000) },
+  }).select('_id').lean();
+  if (!recent) await ActivityLog.create({ user: req.uid, page });
+  res.json({ ok: true });
 }));
 app.post('/api/profile', auth, h(async (req, res) => {
   if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body))
@@ -324,7 +356,7 @@ app.get('/api/profiles/:publicProfileId', auth, h(async (req, res) => {
   const member = await User.findOne({ publicProfileId }).select('_id publicProfileId name bio profilePicture socials vocabKnown').lean();
   if (!member) return res.status(404).json({ error: 'Member not found' });
   const userId = member._id;
-  const [vocabularyTotal, applicationsTracked, applicationsApplied, practice, study, quizzes, todos] = await Promise.all([
+  const [vocabularyTotal, applicationsTracked, applicationsApplied, practice, study, quizzes, todos, activity] = await Promise.all([
     VocabEntry.countDocuments(),
     JobApplication.countDocuments({ user: userId }),
     JobApplication.countDocuments({
@@ -348,6 +380,8 @@ app.get('/api/profiles/:publicProfileId', auth, h(async (req, res) => {
       { $match: { user: userId } },
       { $group: { _id: null, total: { $sum: 1 }, completed: { $sum: { $cond: ['$completed', 1, 0] } } } },
     ]),
+    ActivityLog.find({ user: userId, createdAt: { $gte: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) } })
+      .sort({ createdAt: -1 }).limit(30).select('page createdAt').lean(),
   ]);
   const practiceStats = practice[0] || { attempted: 0, correct: 0 };
   const quizStats = quizzes[0] || { completed: 0, correct: 0, total: 0 };
@@ -376,6 +410,7 @@ app.get('/api/profiles/:publicProfileId', auth, h(async (req, res) => {
       studySeconds: study[0]?.seconds || 0,
       todos: { completed: todoStats.completed, total: todoStats.total },
     },
+    activity: activity.map(entry => ({ page: entry.page, at: entry.createdAt })),
   });
 }));
 

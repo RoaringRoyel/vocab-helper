@@ -116,6 +116,9 @@ main.community-main{width:100%;max-width:none;margin:0;padding:clamp(16px,2.4vw,
 .community-profile-id{display:block;margin:8px 0;color:var(--mute);overflow-wrap:anywhere}
 .community-profile-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
 .community-profile-stat{margin:0}.community-profile-stat b{display:block;font:800 22px Fraunces,Georgia,serif}.community-profile-stat small{display:block}
+.community-activity-list{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.community-activity-item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.community-activity-item:last-child{border-bottom:0}.community-activity-item time{flex:none;color:var(--mute);font-size:13px}
 @media(max-width:900px){.community-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){main.community-main{padding:14px}.community-page{gap:15px}.community-hero{padding:22px;align-items:flex-start}.community-trophy{width:58px;height:58px;border-radius:17px;font-size:29px}.community-chart-grid{grid-template-columns:1fr}.community-podium{grid-template-columns:1fr}.community-section-head{align-items:flex-start;flex-direction:column}.community-section-head label{width:100%}.community-chart-row{grid-template-columns:minmax(70px,115px) minmax(45px,1fr) minmax(65px,90px);gap:7px}.community-subject-row{grid-template-columns:85px minmax(0,1fr) 75px;gap:7px}}
 @media(max-width:480px){.community-stat-grid{grid-template-columns:1fr 1fr;gap:8px}.community-stat-card{min-height:95px;padding:12px}.community-stat-icon{width:36px;height:36px;font-size:18px}.community-hero{gap:10px}.community-trophy{width:46px;height:46px;font-size:24px}.community-chart-name{font-size:12px}.community-chart-value{font-size:11px}}
@@ -144,6 +147,7 @@ main.module-page-main{width:100%;max-width:none;margin:0;padding:20px clamp(16px
 <script>
 const $=s=>document.querySelector(s);let token=localStorage.getItem('t');
 const SECS=['english','math','analytical'];
+const activityLabels={dashboard:'Dashboard',study_plan:'Study plan',practice:'Practice',math:'Math',vocabulary:'Vocabulary',vocabulary_review:'Vocabulary review',quizzes:'Quiz sets',quiz:'Quiz',community:'Community',profile:'Member profile',jobs:'Job board',writing:'Writing',resources:'Resources'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const renderMathText=value=>String(value).split(/(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\))/g).map(part=>{
   if(part.startsWith('\\(')||part.startsWith('\\[')){
@@ -644,6 +648,12 @@ async function personView(id){
         <div class="card community-profile-stat"><small>To-dos completed</small><b>${stats.todos.completed}/${stats.todos.total}</b></div>
       </div>
     </section>`);
+  const activity=person.activity||[];
+  $('main').insertAdjacentHTML('beforeend',`<section class="community-section">
+    <div class="community-section-head"><div><h2>Recent site activity</h2>
+      <p>Page visits from the last 30 days. Visible to signed-in community members; IP addresses and devices are not tracked.</p></div></div>
+    ${activity.length?`<ol class="card community-activity-list">${activity.map(entry=>`<li class="community-activity-item"><b>${esc(activityLabels[entry.page]||entry.page)}</b><time datetime="${esc(entry.at)}">${esc(new Date(entry.at).toLocaleString())}</time></li>`).join('')}</ol>`:'<div class="card"><small>No recent activity recorded.</small></div>'}
+  </section>`);
 }
 
 const jobStatuses=['Not applied','Interested','Applied','Assessment','Interview','Offer','Rejected','Withdrawn'];
@@ -1262,6 +1272,28 @@ function mathModuleView(number,requestedView='theory'){
   if(activeView==='quiz')module2QuizView($('#module-quiz-content'));
 }
 
+const activityPageForRoute=route=>{
+  const pages={
+    '':'dashboard','day':'study_plan','practice':'practice','math':'math',
+    'vocab':'vocabulary','review':'vocabulary_review','quizzes':'quizzes','quiz':'quiz',
+    'community':'community','person':'profile','jobs':'jobs','writing':'writing','resources':'resources',
+    'job-dashboard':'dashboard',
+  };
+  return pages[route[1]]||'dashboard';
+};
+async function recordPageVisit(page){
+  try{await api('/activity',{page})}
+  catch(error){
+    if(!token){authView();return}
+    const main=document.querySelector('main');
+    if(main){
+      const notice=document.createElement('p');
+      notice.className='bad';notice.setAttribute('role','status');
+      notice.textContent=`Could not save your site activity: ${error.message}`;
+      main.prepend(notice);
+    }else console.error('Could not save site activity:',error);
+  }
+}
 async function route(){
   clearInterval(window.tick);
   clearInterval(window.module2TimerTick);
@@ -1272,7 +1304,21 @@ async function route(){
     return;
   }
   const h=location.hash.slice(1).split('/');
-  try{if(h[1]==='math')h[2]?mathModuleView(+h[2],h[3]):mathView();else if(h[1]==='day')await dayView(+h[2]);else if(h[1]==='practice')await practice(+h[2],h[3]);else if(h[1]==='vocab')await vocabView();else if(h[1]==='review')await reviewVocab(h[2]?+h[2]:null);else if(h[1]==='quizzes')await quizSetsView(h[2]);else if(h[1]==='quiz'&&h[2])await quizDetail(h[2]);else if(h[1]==='community')await communityView();else if(h[1]==='person'&&h[2])await personView(h[2]);else if(h[1]==='jobs')await jobsView();else if(h[1]==='job-dashboard')await dashboard();else if(!(window.extraRoute&&await window.extraRoute(h)))await dashboard()}
+  try{
+    if(h[1]==='math')h[2]?mathModuleView(+h[2],h[3]):mathView();
+    else if(h[1]==='day')await dayView(+h[2]);
+    else if(h[1]==='practice')await practice(+h[2],h[3]);
+    else if(h[1]==='vocab')await vocabView();
+    else if(h[1]==='review')await reviewVocab(h[2]?+h[2]:null);
+    else if(h[1]==='quizzes')await quizSetsView(h[2]);
+    else if(h[1]==='quiz'&&h[2])await quizDetail(h[2]);
+    else if(h[1]==='community')await communityView();
+    else if(h[1]==='person'&&h[2])await personView(h[2]);
+    else if(h[1]==='jobs')await jobsView();
+    else if(h[1]==='job-dashboard')await dashboard();
+    else if(!(window.extraRoute&&await window.extraRoute(h)))await dashboard();
+    await recordPageVisit(activityPageForRoute(h));
+  }
   catch(e){token?shell(`<p class="bad">${esc(e.message)}</p>`):authView()}}
 addEventListener('hashchange',route);route();
 </script><script src="/extras.js"></script><script src="/theme.js"></script></body></html>
