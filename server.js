@@ -1,5 +1,6 @@
 require('dotenv').config();
 
+const { randomUUID } = require('crypto');
 const express = require('express'), mongoose = require('mongoose'), bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken'), path = require('path');
 const { plan, questions, vocab, jobs } = require('./data');
@@ -13,6 +14,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 const S = mongoose.Schema, OID = S.Types.ObjectId;
 const User = mongoose.model('User', new S({
+  publicProfileId: { type: String, default: () => randomUUID(), unique: true, sparse: true, immutable: true },
   name: { type: String, required: true, trim: true, maxlength: 100 },
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   hash: { type: String, required: true },
@@ -85,7 +87,7 @@ const JobApplication = mongoose.model('JobApplication', new S({
 }, { timestamps: true }));
 JobApplication.schema.index({ job: 1, user: 1 }, { unique: true });
 const PersonalItem = mongoose.model('PersonalItem', new S({
-  user: { type: OID, required: true, index: true },
+  user: { type: OID, ref: 'User', required: true, index: true },
   title: { type: String, required: true, trim: true, maxlength: 140 },
   kind: { type: String, enum: ['goal', 'daily', 'todo'], required: true },
   dueDate: { type: String, default: '' },
@@ -146,9 +148,9 @@ app.post('/api/login', h(async (req, res) => {
   res.json({ token: sign(u), name: u.name });
 }));
 app.get('/api/me', auth, h(async (req, res) => {
-  const u = await User.findById(req.uid).select('name email bio profilePicture socials');
+  const u = await User.findById(req.uid).select('publicProfileId name email bio profilePicture socials');
   if (!u) return res.status(404).json({ error: 'User not found' });
-  res.json({ id: u._id, name: u.name, email: u.email, bio: u.bio || '', profilePicture: u.profilePicture || '', socials: u.socials || {} });
+  res.json({ id: u.publicProfileId, name: u.name, email: u.email, bio: u.bio || '', profilePicture: u.profilePicture || '', socials: u.socials || {} });
 }));
 app.post('/api/profile', auth, h(async (req, res) => {
   if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body))
@@ -203,12 +205,12 @@ app.post('/api/profile', auth, h(async (req, res) => {
   if (hasPicture) user.profilePicture = profilePicture;
   await user.save();
   res.json({
-    id: user._id, name: user.name, email: user.email,
+    id: user.publicProfileId, name: user.name, email: user.email,
     bio: user.bio || '', profilePicture: user.profilePicture || '', socials: user.socials || {},
   });
 }));
 app.get('/api/community', auth, h(async (req, res) => {
-  const members = await User.find().select('_id name vocabKnown bio profilePicture socials').lean();
+  const members = await User.find().select('_id publicProfileId name vocabKnown bio profilePicture socials').lean();
   if (!members.length) return res.json([]);
   const userIds = members.map(member => member._id);
   const [questionCounts, sectionStats, questionProgress, studyTimes, quizStats, quizWinners] = await Promise.all([
@@ -289,6 +291,7 @@ app.get('/api/community', auth, h(async (req, res) => {
     }
     if ((stats.questionsByDay[10] || 0) >= 20) completedDays++;
     return {
+      id: member.publicProfileId,
       name: member.name,
       isMe: member._id.toString() === req.uid,
       bio: member.bio || '',
@@ -314,6 +317,67 @@ app.get('/api/community', auth, h(async (req, res) => {
     || b.questions.attempted - a.questions.attempted
     || a.name.localeCompare(b.name)));
 }));
+app.get('/api/profiles/:publicProfileId', auth, h(async (req, res) => {
+  const publicProfileId = req.params.publicProfileId;
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(publicProfileId))
+    return res.status(404).json({ error: 'Member not found' });
+  const member = await User.findOne({ publicProfileId }).select('_id publicProfileId name bio profilePicture socials vocabKnown').lean();
+  if (!member) return res.status(404).json({ error: 'Member not found' });
+  const userId = member._id;
+  const [vocabularyTotal, applicationsTracked, applicationsApplied, practice, study, quizzes, todos] = await Promise.all([
+    VocabEntry.countDocuments(),
+    JobApplication.countDocuments({ user: userId }),
+    JobApplication.countDocuments({
+      user: userId,
+      $or: [
+        { dateApplied: { $ne: null } },
+        { status: { $in: ['Applied', 'Assessment', 'Interview', 'Offer', 'Rejected', 'Withdrawn'] } },
+      ],
+    }),
+    Attempt.aggregate([
+      { $match: { user: userId } },
+      { $group: { _id: null, attempted: { $sum: 1 }, correct: { $sum: { $cond: ['$correct', 1, 0] } } } },
+    ]),
+    Session.aggregate([{ $match: { user: userId } }, { $group: { _id: null, seconds: { $sum: '$seconds' } } }]),
+    QuizAttempt.aggregate([
+      { $match: { user: userId, submittedAt: { $ne: null } } },
+      { $project: { score: 1, total: { $size: { $ifNull: ['$questions', []] } } } },
+      { $group: { _id: null, completed: { $sum: 1 }, correct: { $sum: '$score' }, total: { $sum: '$total' } } },
+    ]),
+    PersonalItem.aggregate([
+      { $match: { user: userId } },
+      { $group: { _id: null, total: { $sum: 1 }, completed: { $sum: { $cond: ['$completed', 1, 0] } } } },
+    ]),
+  ]);
+  const practiceStats = practice[0] || { attempted: 0, correct: 0 };
+  const quizStats = quizzes[0] || { completed: 0, correct: 0, total: 0 };
+  const todoStats = todos[0] || { total: 0, completed: 0 };
+  res.json({
+    id: member.publicProfileId,
+    name: member.name,
+    bio: member.bio || '',
+    profilePicture: member.profilePicture || '',
+    socials: member.socials || {},
+    stats: {
+      vocabulary: {
+        known: (member.vocabKnown || []).length,
+        total: vocabularyTotal,
+      },
+      jobs: { applied: applicationsApplied, tracked: applicationsTracked },
+      practice: {
+        attempted: practiceStats.attempted,
+        correct: practiceStats.correct,
+        accuracy: practiceStats.attempted ? Math.round(100 * practiceStats.correct / practiceStats.attempted) : 0,
+      },
+      quizzes: {
+        completed: quizStats.completed,
+        accuracy: quizStats.total ? Math.round(100 * quizStats.correct / quizStats.total) : 0,
+      },
+      studySeconds: study[0]?.seconds || 0,
+      todos: { completed: todoStats.completed, total: todoStats.total },
+    },
+  });
+}));
 
 const applicationStatuses = ['Not applied', 'Interested', 'Applied', 'Assessment', 'Interview', 'Offer', 'Rejected', 'Withdrawn'];
 const validDateOnly = value => {
@@ -328,14 +392,31 @@ const validHttpUrl = value => {
 app.get('/api/personal-items', auth, h(async (req, res) => {
   res.json(await PersonalItem.find({ user: req.uid }).sort({ dueDate: 1, createdAt: -1 }).lean());
 }));
+app.get('/api/community/todos', auth, h(async (req, res) => {
+  const items = await PersonalItem.find()
+    .populate('user', 'name publicProfileId')
+    .sort({ createdAt: -1 })
+    .lean();
+  res.json(items.map(item => ({
+    id: item._id,
+    title: item.title,
+    kind: item.kind,
+    dueDate: item.dueDate || '',
+    completed: item.completed,
+    owner: {
+      id: item.user?.publicProfileId,
+      name: item.user?.name || 'Unknown member',
+    },
+  })));
+}));
 app.get('/api/users', auth, h(async (req, res) => {
-  const users = await User.find().select('name').sort({ name: 1 }).lean();
-  res.json(users.map(user => ({ id: user._id, name: user.name, isMe: user._id.toString() === req.uid })));
+  const users = await User.find().select('_id publicProfileId name').sort({ name: 1 }).lean();
+  res.json(users.map(user => ({ id: user.publicProfileId, name: user.name, isMe: user._id.toString() === req.uid })));
 }));
 app.get('/api/shared-tasks', auth, h(async (req, res) => {
   const tasks = await SharedTask.find()
-    .populate('assignedTo', 'name')
-    .populate('createdBy', 'name')
+    .populate('assignedTo', 'name publicProfileId')
+    .populate('createdBy', 'name publicProfileId')
     .sort({ dueDate: 1, createdAt: -1 })
     .lean();
   res.json(tasks.map(task => ({
@@ -343,21 +424,23 @@ app.get('/api/shared-tasks', auth, h(async (req, res) => {
     title: task.title,
     dueDate: task.dueDate,
     completed: task.completed,
-    assignee: { id: task.assignedTo?._id, name: task.assignedTo?.name || 'Unknown' },
-    creator: { id: task.createdBy?._id, name: task.createdBy?.name || 'Unknown' },
+    assignee: { id: task.assignedTo?.publicProfileId, name: task.assignedTo?.name || 'Unknown' },
+    creator: { id: task.createdBy?.publicProfileId, name: task.createdBy?.name || 'Unknown' },
     canComplete: task.assignedTo?._id.toString() === req.uid,
     canDelete: task.createdBy?._id.toString() === req.uid,
   })));
 }));
 app.post('/api/shared-tasks', auth, h(async (req, res) => {
   const title = typeof req.body.title === 'string' ? req.body.title.trim() : '';
-  const assignedTo = req.body.assignedTo;
+  const assignedProfileId = req.body.assignedTo;
   const dueDate = req.body.dueDate || '';
-  if (!title || title.length > 140 || typeof assignedTo !== 'string' ||
-      !mongoose.isValidObjectId(assignedTo) || (dueDate && !validDateOnly(dueDate)))
+  if (!title || title.length > 140 || typeof assignedProfileId !== 'string' ||
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(assignedProfileId) ||
+      (dueDate && !validDateOnly(dueDate)))
     return res.status(400).json({ error: 'Enter a task title, valid assignee, and valid due date' });
-  if (!(await User.exists({ _id: assignedTo }))) return res.status(404).json({ error: 'Assignee not found' });
-  const task = await SharedTask.create({ title, assignedTo, createdBy: req.uid, dueDate });
+  const assignee = await User.findOne({ publicProfileId: assignedProfileId }).select('_id');
+  if (!assignee) return res.status(404).json({ error: 'Assignee not found' });
+  const task = await SharedTask.create({ title, assignedTo: assignee._id, createdBy: req.uid, dueDate });
   res.status(201).json({ id: task._id });
 }));
 app.post('/api/shared-tasks/:id/completion', auth, h(async (req, res) => {
@@ -795,6 +878,19 @@ if (!process.env.MONGODB_URI) {
 require('./extras')(app, { auth, h, oid, Attempt, Question, Session });
 
 mongoose.connect(process.env.MONGODB_URI).then(async () => {
+  const usersWithoutPublicProfileId = await User.find({
+    $or: [
+      { publicProfileId: { $exists: false } },
+      { publicProfileId: null },
+      { publicProfileId: '' },
+    ],
+  }).select('_id').lean();
+  for (const user of usersWithoutPublicProfileId) {
+    await User.collection.updateOne(
+      { _id: user._id, $or: [{ publicProfileId: { $exists: false } }, { publicProfileId: null }, { publicProfileId: '' }] },
+      { $set: { publicProfileId: randomUUID() } },
+    );
+  }
   await Job.bulkWrite(jobs.map(job => ({
     updateOne: {
       filter: { applyLink: job.applyLink },

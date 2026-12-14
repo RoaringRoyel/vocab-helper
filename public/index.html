@@ -103,6 +103,19 @@ main.community-main{width:100%;max-width:none;margin:0;padding:clamp(16px,2.4vw,
 .community-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.community-podium-card{margin:0;text-align:center;border-radius:15px;background:linear-gradient(145deg,var(--card),color-mix(in srgb,var(--acc) 6%,var(--card)))}.community-podium-card.rank-1{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 8px 24px color-mix(in srgb,var(--acc) 12%,transparent)}.community-podium-medal{font-size:25px}.community-podium-card h3{margin:5px 0;font-size:19px}.community-podium-card p{margin:3px 0;color:var(--mute);font-size:13px}.community-podium-score{font:800 21px Fraunces,Georgia,serif;color:var(--acc)}.community-member-cell{min-width:240px}.community-member-row{display:flex;align-items:flex-start;gap:9px}.community-member-avatar{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:50%;background:color-mix(in srgb,var(--acc) 15%,var(--card));color:var(--acc);font-weight:700}.community-member-info small{display:block;max-width:320px;white-space:normal;font-weight:400}.community-member-info .profile-social-links{margin-top:4px}
 .community-podium-avatar{width:58px;height:58px;margin:5px auto;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 15%,var(--card));color:var(--acc);font-weight:700}.community-podium-avatar img,.community-member-avatar img{width:100%;height:100%;object-fit:cover}.community-member-avatar{overflow:hidden}.quiz-sets-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}.quiz-sets-sidebar{position:sticky;top:82px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 8px 22px color-mix(in srgb,var(--ink) 5%,transparent)}.quiz-sets-sidebar h2{font-size:18px;margin:3px 8px 10px}.quiz-sets-nav{display:grid;gap:5px}.quiz-sets-nav a{margin:0;padding:11px;border-radius:9px;color:var(--ink);font-weight:600;text-decoration:none}.quiz-sets-nav a:hover,.quiz-sets-nav a.active{background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc)}.quiz-sets-content{min-width:0}.quiz-sets-content>h1{font-size:30px;margin:0 0 4px}.quiz-sets-content>.grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:14px 0}.quiz-kind-panel{margin:12px 0}.quiz-kind-panel[hidden]{display:none}
 .community-subject-row{display:grid;grid-template-columns:110px minmax(0,1fr) 90px;align-items:center;gap:12px;margin:14px 0}.community-subject-row>span:first-child{text-transform:capitalize;font-weight:600}.community-subject-row small{text-align:right}
+.community-section-links{display:flex;flex-wrap:wrap;gap:8px}.community-section-links .btn{margin:0}
+.community-todo-grid,.community-people-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.community-todo-owner,.community-person-card{margin:0}.community-todo-owner h3{margin:0 0 10px}
+.community-todo-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.community-todo-row:first-child{border-top:0}.community-todo-row small{display:block;color:var(--mute)}
+.community-todo-state{flex:none;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--no) 12%,var(--card));color:var(--no);font-size:12px;font-weight:700}
+.community-todo-state.complete{background:color-mix(in srgb,var(--ok) 13%,var(--card));color:var(--ok)}
+.community-person-head{display:flex;align-items:center;gap:12px}.community-person-avatar{width:50px;height:50px;display:grid;place-items:center;flex:none;overflow:hidden;border-radius:50%;background:color-mix(in srgb,var(--acc) 15%,var(--card));color:var(--acc);font-weight:700}
+.community-person-avatar img{width:100%;height:100%;object-fit:cover}.community-person-card p{color:var(--mute);white-space:pre-wrap;overflow-wrap:anywhere}
+.community-person-card .btn{margin-top:8px}
+.community-profile-id{display:block;margin:8px 0;color:var(--mute);overflow-wrap:anywhere}
+.community-profile-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.community-profile-stat{margin:0}.community-profile-stat b{display:block;font:800 22px Fraunces,Georgia,serif}.community-profile-stat small{display:block}
 @media(max-width:900px){.community-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){main.community-main{padding:14px}.community-page{gap:15px}.community-hero{padding:22px;align-items:flex-start}.community-trophy{width:58px;height:58px;border-radius:17px;font-size:29px}.community-chart-grid{grid-template-columns:1fr}.community-podium{grid-template-columns:1fr}.community-section-head{align-items:flex-start;flex-direction:column}.community-section-head label{width:100%}.community-chart-row{grid-template-columns:minmax(70px,115px) minmax(45px,1fr) minmax(65px,90px);gap:7px}.community-subject-row{grid-template-columns:85px minmax(0,1fr) 75px;gap:7px}}
 @media(max-width:480px){.community-stat-grid{grid-template-columns:1fr 1fr;gap:8px}.community-stat-card{min-height:95px;padding:12px}.community-stat-icon{width:36px;height:36px;font-size:18px}.community-hero{gap:10px}.community-trophy{width:46px;height:46px;font-size:24px}.community-chart-name{font-size:12px}.community-chart-value{font-size:11px}}
@@ -480,7 +493,7 @@ async function dashboard(){
 }
 
 async function communityView(){
-  const members=await api('/community');
+  const [members,todos]=await Promise.all([api('/community'),api('/community/todos')]);
   const metrics=[
     {key:'words',label:'Words learned',value:member=>member.vocabulary.wordsCompleted,format:value=>`${value} words`},
     {key:'wins',label:'Quizzes won',value:member=>member.quizzes.wins,format:value=>`${value} wins`},
@@ -494,10 +507,32 @@ async function communityView(){
   const totalWords=members.reduce((total,member)=>total+member.vocabulary.wordsCompleted,0);
   const totalWins=members.reduce((total,member)=>total+member.quizzes.wins,0);
   const totalQuestions=members.reduce((total,member)=>total+member.questions.attempted,0);
+  const todoGroups=new Map();
+  todos.forEach(todo=>{
+    const key=String(todo.owner.id||'unknown');
+    if(!todoGroups.has(key))todoGroups.set(key,{owner:todo.owner,items:[]});
+    todoGroups.get(key).items.push(todo);
+  });
+  const todoCards=[...todoGroups.values()].map(group=>`<article class="card community-todo-owner">
+    <h3>${group.owner.id?`<a href="#/person/${encodeURIComponent(group.owner.id)}">${esc(group.owner.name)}</a>`:esc(group.owner.name)}</h3>
+    ${group.items.map(todo=>`<div class="community-todo-row"><div><b>${esc(todo.title)}</b><small>${({goal:'Goal',daily:'Daily goal',todo:'To-do'})[todo.kind]||'Task'}${todo.dueDate?` · Due ${esc(todo.dueDate)}`:''}</small></div>
+      <span class="community-todo-state ${todo.completed?'complete':''}">${todo.completed?'Completed':'Not completed'}</span></div>`).join('')}
+  </article>`).join('');
+  const peopleCards=members.map(member=>`<article class="card community-person-card">
+    <div class="community-person-head"><div class="community-person-avatar">${profileAvatar(member.name,member.profilePicture)}</div>
+      <div><h3>${esc(member.name)}${member.isMe?' (you)':''}</h3><small>Community member</small></div></div>
+    ${member.bio?`<p>${esc(member.bio)}</p>`:'<p>No bio added.</p>'}
+    ${socialLinks(member.socials)}
+    <a class="btn alt" href="#/person/${encodeURIComponent(member.id)}">Visit profile</a>
+  </article>`).join('');
   shell(`<section class="community-page">
     <div class="community-hero"><div><span class="community-eyebrow">IBA PREP COMMUNITY</span><h1>Progress, together.</h1>
       <p>Celebrate the words learned, quizzes won, and study milestones reached across the community. Member photos, bios, and shared social links help you recognize and connect with other learners; email addresses and passwords are never shown.</p></div>
       <div class="community-trophy" aria-hidden="true">🏆</div></div>
+    <div class="community-section-links" aria-label="Community sections">
+      <button class="btn alt" type="button" data-community-target="community-todos">Member to-dos</button>
+      <button class="btn alt" type="button" data-community-target="community-people">People</button>
+    </div>
     <div class="community-stat-grid" aria-label="Community totals">
       <div class="card community-stat-card"><div><small>Community members</small><b>${members.length.toLocaleString()}</b></div><span class="community-stat-icon" aria-hidden="true">👥</span></div>
       <div class="card community-stat-card"><div><small>Words learned</small><b>${totalWords.toLocaleString()}</b></div><span class="community-stat-icon" aria-hidden="true">📚</span></div>
@@ -521,6 +556,14 @@ async function communityView(){
       <div class="card" style="margin-top:14px"><div class="sheet-wrap"><table class="sheet community-table"><thead><tr>
         <th>Rank</th><th>Member</th><th>Words learned</th><th>Quiz wins</th><th>Quizzes completed</th><th>Quiz accuracy</th><th>Questions answered</th><th>Practice accuracy</th><th>Study time</th><th>Plan days</th>
       </tr></thead><tbody id="community-rows"></tbody></table></div></div>
+    </section>
+    <section class="community-section" id="community-todos">
+      <div class="community-section-head"><div><h2>Member to-dos</h2><p>See each member’s goals and to-dos and whether they have completed them. Only the owner can change or remove their items.</p></div></div>
+      ${todoCards?`<div class="community-todo-grid">${todoCards}</div>`:'<div class="card"><small>No community to-dos yet.</small></div>'}
+    </section>
+    <section class="community-section" id="community-people">
+      <div class="community-section-head"><div><h2>People</h2><p>Visit a member’s public profile, including their photo, bio, and shared social links.</p></div></div>
+      ${peopleCards?`<div class="community-people-grid">${peopleCards}</div>`:'<div class="card"><small>No community members yet.</small></div>'}
     </section>
   </section>`);
   $('main').classList.add('community-main');
@@ -568,12 +611,39 @@ async function communityView(){
       <p>${esc(metric.label)}</p></article>`).join(''):'<div class="card community-podium-card"><p>No community members yet.</p></div>';
     $('#community-rows').innerHTML=ranked.map((member,index)=>`<tr>
       <td>${index+1}</td><td class="community-member-cell ${member.isMe?'community-self':''}"><div class="community-member-row"><span class="community-member-avatar" aria-hidden="true">${profileAvatar(member.name,member.profilePicture)}</span>
-        <div class="community-member-info"><b>${esc(member.name)}${member.isMe?' (you)':''}</b>${member.bio?`<small>${esc(member.bio)}</small>`:''}${socialLinks(member.socials)}</div></div></td>
+        <div class="community-member-info"><b><a href="#/person/${encodeURIComponent(member.id)}">${esc(member.name)}${member.isMe?' (you)':''}</a></b>${member.bio?`<small>${esc(member.bio)}</small>`:''}${socialLinks(member.socials)}</div></div></td>
       <td>${member.vocabulary.wordsCompleted}</td><td>${member.quizzes.wins}</td><td>${member.quizzes.completed}</td><td>${member.quizzes.accuracy}%</td>
       <td>${member.questions.attempted}</td><td>${member.questions.accuracy}%</td><td>${fmt(member.studySeconds)}</td><td>${member.planCompletion.completedDays}/10</td></tr>`).join('');
   };
   $('#community-metric').onchange=render;
   render();
+  document.querySelectorAll('[data-community-target]').forEach(button=>button.onclick=()=>{
+    document.getElementById(button.dataset.communityTarget)?.scrollIntoView({
+      behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',
+      block:'start',
+    });
+  });
+}
+
+async function personView(id){
+  const person=await api(`/profiles/${encodeURIComponent(id)}`);
+  const stats=person.stats;
+  shell(`<p><a href="#/community">&larr; Back to Community</a></p>
+    <section class="card">
+      <div class="profile-card"><div class="profile-avatar">${profileAvatar(person.name,person.profilePicture)}</div>
+        <div><h1>${esc(person.name)}</h1><small>Community member</small></div></div>
+      <p>${person.bio?esc(person.bio):'This member has not added a bio yet.'}</p>
+      ${socialLinks(person.socials)||'<small>No public social links added.</small>'}
+      <small class="community-profile-id">Public profile ID: <code>${esc(person.id)}</code></small>
+      <div class="community-profile-stats">
+        <div class="card community-profile-stat"><small>Vocabulary learned</small><b>${stats.vocabulary.known}/${stats.vocabulary.total}</b></div>
+        <div class="card community-profile-stat"><small>Jobs applied</small><b>${stats.jobs.applied}</b><small>${stats.jobs.tracked} applications tracked</small></div>
+        <div class="card community-profile-stat"><small>Practice accuracy</small><b>${stats.practice.accuracy}%</b><small>${stats.practice.correct}/${stats.practice.attempted} correct</small></div>
+        <div class="card community-profile-stat"><small>Quizzes</small><b>${stats.quizzes.completed}</b><small>${stats.quizzes.accuracy}% accuracy</small></div>
+        <div class="card community-profile-stat"><small>Study time</small><b>${fmt(stats.studySeconds)}</b></div>
+        <div class="card community-profile-stat"><small>To-dos completed</small><b>${stats.todos.completed}/${stats.todos.total}</b></div>
+      </div>
+    </section>`);
 }
 
 const jobStatuses=['Not applied','Interested','Applied','Assessment','Interview','Offer','Rejected','Withdrawn'];
@@ -1202,7 +1272,7 @@ async function route(){
     return;
   }
   const h=location.hash.slice(1).split('/');
-  try{if(h[1]==='math')h[2]?mathModuleView(+h[2],h[3]):mathView();else if(h[1]==='day')await dayView(+h[2]);else if(h[1]==='practice')await practice(+h[2],h[3]);else if(h[1]==='vocab')await vocabView();else if(h[1]==='review')await reviewVocab(h[2]?+h[2]:null);else if(h[1]==='quizzes')await quizSetsView(h[2]);else if(h[1]==='quiz'&&h[2])await quizDetail(h[2]);else if(h[1]==='community')await communityView();else if(h[1]==='jobs')await jobsView();else if(h[1]==='job-dashboard')await dashboard();else if(!(window.extraRoute&&await window.extraRoute(h)))await dashboard()}
+  try{if(h[1]==='math')h[2]?mathModuleView(+h[2],h[3]):mathView();else if(h[1]==='day')await dayView(+h[2]);else if(h[1]==='practice')await practice(+h[2],h[3]);else if(h[1]==='vocab')await vocabView();else if(h[1]==='review')await reviewVocab(h[2]?+h[2]:null);else if(h[1]==='quizzes')await quizSetsView(h[2]);else if(h[1]==='quiz'&&h[2])await quizDetail(h[2]);else if(h[1]==='community')await communityView();else if(h[1]==='person'&&h[2])await personView(h[2]);else if(h[1]==='jobs')await jobsView();else if(h[1]==='job-dashboard')await dashboard();else if(!(window.extraRoute&&await window.extraRoute(h)))await dashboard()}
   catch(e){token?shell(`<p class="bad">${esc(e.message)}</p>`):authView()}}
 addEventListener('hashchange',route);route();
 </script><script src="/extras.js"></script><script src="/theme.js"></script></body></html>
