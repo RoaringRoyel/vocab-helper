@@ -941,7 +941,7 @@ async function quizDetail(id){
   },1000);
 }
 async function startQuiz(id,kind='vocabulary'){
-  const attempt=await api(`/quiz-sets/${id}/start`);
+  const attempt=await api(`/quiz-sets/${id}/start`,{});
   if(attempt.submitted)return location.hash=`#/quiz/${id}`;
   const answers=attempt.questions.map(question=>question.choice>=0?question.choice:null);
   let quizTitle='Quiz';
@@ -954,7 +954,7 @@ async function startQuiz(id,kind='vocabulary'){
     $('#quiz-answers').onsubmit=async event=>{
       event.preventDefault();
       if(answers.some(answer=>answer===null))return $('#quiz-error').textContent='Answer every question before submitting.';
-      await finishQuiz(id,answers);
+      await finishQuiz(id,answers,kind);
     };
   };
   const detail=await api(`/quiz-sets/${id}`);quizTitle=detail.title;
@@ -962,11 +962,11 @@ async function startQuiz(id,kind='vocabulary'){
   const updateClock=()=>{
     const left=Math.max(0,Math.ceil((new Date(attempt.endsAt)-Date.now())/1000));
     const clock=$('#quiz-clock');if(clock)clock.textContent=fmt(left);
-    if(left===0){clearInterval(window.tick);finishQuiz(id,answers.map(answer=>answer===null?0:answer))}
+    if(left===0){clearInterval(window.tick);finishQuiz(id,answers.map(answer=>answer===null?0:answer),kind)}
   };
   updateClock();window.tick=setInterval(updateClock,1000);
 }
-async function finishQuiz(id,answers){
+async function finishQuiz(id,answers,kind='vocabulary'){
   clearInterval(window.tick);
   try{
     const result=await api(`/quiz-sets/${id}/submit`,{answers});
