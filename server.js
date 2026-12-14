@@ -246,7 +246,7 @@ app.get('/api/community', auth, h(async (req, res) => {
   const members = await User.find().select('_id publicProfileId name vocabKnown bio profilePicture socials').lean();
   if (!members.length) return res.json([]);
   const userIds = members.map(member => member._id);
-  const [questionCounts, sectionStats, questionProgress, studyTimes, quizStats, quizWinners] = await Promise.all([
+  const [questionCounts, sectionStats, questionProgress, studyTimes, quizStats, quizWinners, mathQuizStats] = await Promise.all([
     Question.aggregate([{ $group: { _id: '$day', total: { $sum: 1 } } }]),
     Attempt.aggregate([
       { $match: { user: { $in: userIds } } },
@@ -271,6 +271,14 @@ app.get('/api/community', auth, h(async (req, res) => {
       { $group: { _id: '$quizSet', winner: { $first: '$user' } } },
       { $group: { _id: '$winner', wins: { $sum: 1 } } },
     ]),
+    QuizAttempt.aggregate([
+      { $match: { user: { $in: userIds }, submittedAt: { $ne: null } } },
+      { $lookup: { from: QuizSet.collection.name, localField: 'quizSet', foreignField: '_id', as: 'quizDetails' } },
+      { $unwind: '$quizDetails' },
+      { $match: { 'quizDetails.kind': 'module2' } },
+      { $project: { user: 1, score: 1, total: { $size: { $ifNull: ['$questions', []] } } } },
+      { $group: { _id: '$user', completed: { $sum: 1 }, correct: { $sum: '$score' }, total: { $sum: '$total' } } },
+    ]),
   ]);
   const goals = new Map(questionCounts.map(item => [item._id, item.total]));
   const statsByUser = new Map(members.map(member => [member._id.toString(), {
@@ -283,6 +291,9 @@ app.get('/api/community', auth, h(async (req, res) => {
     quizCorrect: 0,
     quizQuestions: 0,
     quizWins: 0,
+    mathQuizzesCompleted: 0,
+    mathQuizCorrect: 0,
+    mathQuizQuestions: 0,
   }]));
   sectionStats.forEach(item => {
     const stats = statsByUser.get(item._id.user.toString());
@@ -315,6 +326,13 @@ app.get('/api/community', auth, h(async (req, res) => {
     const stats = statsByUser.get(item._id.toString());
     if (stats) stats.quizWins = item.wins;
   });
+  mathQuizStats.forEach(item => {
+    const stats = statsByUser.get(item._id.toString());
+    if (!stats) return;
+    stats.mathQuizzesCompleted = item.completed;
+    stats.mathQuizCorrect = item.correct;
+    stats.mathQuizQuestions = item.total;
+  });
   res.json(members.map(member => {
     const stats = statsByUser.get(member._id.toString());
     let completedDays = 0;
@@ -335,6 +353,8 @@ app.get('/api/community', auth, h(async (req, res) => {
         completed: stats.quizzesCompleted,
         wins: stats.quizWins,
         accuracy: stats.quizQuestions ? Math.round(100 * stats.quizCorrect / stats.quizQuestions) : 0,
+        mathCompleted: stats.mathQuizzesCompleted,
+        mathAccuracy: stats.mathQuizQuestions ? Math.round(100 * stats.mathQuizCorrect / stats.mathQuizQuestions) : 0,
       },
       planCompletion: { completedDays, totalDays: 10 },
       questions: {
@@ -760,6 +780,7 @@ app.post('/api/vocabulary', auth, h(async (req, res) => {
 }));
 
 const quizEnd = quiz => new Date(new Date(quiz.scheduledAt).getTime() + quiz.durationMinutes * 60000);
+const quizSubmissionGraceMs = 10_000;
 const shuffled = values => {
   const result = [...values];
   for (let i = result.length - 1; i > 0; i--) {
@@ -828,9 +849,11 @@ app.get('/api/quiz-sets/:id', auth, h(async (req, res) => {
   ]);
   const users = await User.find({ _id: { $in: attempts.map(attempt => attempt.user) } }).select('name').lean();
   const names = new Map(users.map(user => [user._id.toString(), user.name]));
+  const status = quizStatus(quiz);
+  const wordNames = new Map(quiz.words.map(word => [word._id.toString(), word.word]));
   res.json({
     id: quiz._id, title: quiz.title, description: quiz.description, scheduledAt: quiz.scheduledAt,
-    endsAt: quizEnd(quiz), durationMinutes: quiz.durationMinutes, status: quizStatus(quiz),
+    endsAt: quizEnd(quiz), durationMinutes: quiz.durationMinutes, status,
     kind, creator: quiz.creator?.name || 'Unknown',
     items: items.map(item => kind === 'module2' ? item.topic : item.word),
     words: quiz.words.map(word => word.word),
@@ -840,6 +863,18 @@ app.get('/api/quiz-sets/:id', auth, h(async (req, res) => {
       score: attempt.score, total: attempt.questions.length,
       seconds: attempt.elapsedSeconds,
     })),
+    reports: status === 'ended' ? attempts.map(attempt => ({
+      name: names.get(attempt.user.toString()) || 'Unknown',
+      score: attempt.score,
+      total: attempt.questions.length,
+      seconds: attempt.elapsedSeconds,
+      questions: attempt.questions.map((question, index) => ({
+        question: question.prompt || wordNames.get(question.entry?.toString()) || `Question ${index + 1}`,
+        selectedAnswer: question.choice >= 0 ? question.options[question.choice] : null,
+        correctAnswer: question.options[question.correctIndex] ?? null,
+        correct: question.choice === question.correctIndex,
+      })),
+    })) : [],
   });
 }));
 app.post('/api/quiz-sets/:id/start', auth, h(async (req, res) => {
@@ -893,10 +928,11 @@ app.post('/api/quiz-sets/:id/submit', auth, h(async (req, res) => {
   const attempt = await QuizAttempt.findOne({ quizSet: quiz._id, user: req.uid });
   if (!attempt) return res.status(400).json({ error: 'Start the quiz before submitting' });
   if (attempt.submittedAt) return res.json({ score: attempt.score, total: attempt.questions.length });
-  if (Date.now() > quizEnd(quiz).getTime()) return res.status(410).json({ error: 'The quiz deadline has passed' });
+  if (Date.now() > quizEnd(quiz).getTime() + quizSubmissionGraceMs)
+    return res.status(410).json({ error: 'The quiz deadline has passed' });
   const answers = req.body.answers;
   if (!Array.isArray(answers) || answers.length !== attempt.questions.length ||
-      answers.some((choice, index) => !Number.isInteger(choice) || choice < 0 || choice >= attempt.questions[index].options.length))
+      answers.some((choice, index) => !Number.isInteger(choice) || (choice !== -1 && (choice < 0 || choice >= attempt.questions[index].options.length))))
     return res.status(400).json({ error: 'Submit one valid answer for each question' });
   attempt.questions.forEach((question, index) => { question.choice = answers[index]; });
   attempt.score = attempt.questions.filter(question => question.choice === question.correctIndex).length;
