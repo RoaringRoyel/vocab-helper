@@ -11,6 +11,7 @@ const activityPageLabels = {
   dashboard: 'Dashboard',
   study_plan: 'Study plan',
   practice: 'Practice',
+  computer_science: 'Computer Science',
   math: 'Math',
   vocabulary: 'Vocabulary',
   vocabulary_review: 'Vocabulary review',
@@ -911,6 +912,7 @@ if (!process.env.MONGODB_URI) {
 }
 
 require('./extras')(app, { auth, h, oid, Attempt, Question, Session });
+require('./cs')(app, { auth, h, oid });
 
 mongoose.connect(process.env.MONGODB_URI).then(async () => {
   const usersWithoutPublicProfileId = await User.find({
